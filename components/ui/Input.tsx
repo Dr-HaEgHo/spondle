@@ -1,0 +1,103 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TextInputProps,
+  StyleSheet,
+  TouchableOpacity,
+  ViewStyle,
+  TextStyle,
+} from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { Colors } from "@/constants/Colors";
+
+type InputProps = TextInputProps & {
+  label?: string;
+  error?: string;
+  secureText?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  containerStyle?: ViewStyle;
+  inputStyle?: TextStyle;
+};
+
+export const Input: React.FC<InputProps> = ({
+  label,
+  error,
+  secureText = false,
+  leftIcon,
+  rightIcon,
+  containerStyle,
+  inputStyle,
+  ...props
+}) => {
+  const [hide, setHide] = useState(secureText);
+
+  return (
+    <View style={[n.container, containerStyle]}>
+      {label && <Text style={n.label}>{label}</Text>}
+
+      <View style={[n.inputWrapper, error && n.inputError]}>
+        {leftIcon && <View style={n.icon}>{leftIcon}</View>}
+
+        <TextInput
+          style={[n.input, inputStyle]}
+          secureTextEntry={hide}
+          placeholderTextColor="#999"
+          {...props}
+        />
+
+        {secureText ? (
+          <TouchableOpacity onPress={() => setHide(!hide)} style={n.icon}>
+            <Feather name={hide ? "eye-off" : "eye"} size={18} color="#666" />
+          </TouchableOpacity>
+        ) : (
+          rightIcon && <View style={n.icon}>{rightIcon}</View>
+        )}
+      </View>
+
+      {error && <Text style={n.errorText}>{error}</Text>}
+    </View>
+  );
+};
+
+const n = StyleSheet.create({
+  container: {
+    marginVertical: 8,
+    width: "100%",
+  },
+  label: {
+    marginBottom: 6,
+    color: "#333",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  inputWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    // backgroundColor: "#f2f2f2",
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: Colors['light'].borderGray
+  },
+  input: {
+    flex: 1,
+    color: "#000",
+    fontSize: 16,
+  },
+  icon: {
+    marginLeft: 6,
+  },
+  inputError: {
+    borderWidth: 1,
+    borderColor: "crimson",
+  },
+  errorText: {
+    marginTop: 4,
+    color: "crimson",
+    fontSize: 12,
+  },
+});

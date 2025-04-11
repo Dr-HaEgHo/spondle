@@ -1,0 +1,77 @@
+import { Colors } from "@/constants/Colors";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ViewStyle,
+  TextStyle,
+} from "react-native";
+
+type Props = {
+  // checked: boolean;
+  // onToggle: () => void;
+  label: string;
+  containerStyle?: ViewStyle;
+  labelStyle?: TextStyle;
+};
+
+export const CheckInput: React.FC<Props> = ({
+  // checked,
+  // onToggle,
+  label,
+  containerStyle,
+  labelStyle,
+}) => {
+
+  const [checked, setChecked ] = useState(false);
+
+  const onToggle = () => {
+    setChecked(!checked)
+  }
+  return (
+    <TouchableOpacity
+      style={[styles.wrapper, containerStyle]}
+      onPress={onToggle}
+      activeOpacity={0.8}
+    >
+      <View style={styles.checkbox}>
+        {checked && <View style={styles.innerSquare} />}
+      </View>
+      <Text style={[styles.label, labelStyle]}>{label}</Text>
+    </TouchableOpacity>
+  );
+};
+
+const styles = StyleSheet.create({
+  wrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderColor: "#ccc",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 17,
+  },
+  checkbox: {
+    width: 22,
+    height: 22,
+    borderWidth: 1.5,
+    borderColor: Colors['light'].borderCheck,
+    backgroundColor: Colors['light'].bgCheck,
+    borderRadius: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 10,
+  },
+  innerSquare: {
+    width: 12,
+    height: 12,
+    backgroundColor: Colors['light'].primary,
+    borderRadius: 2,
+  },
+  label: {
+    fontSize: 16,
+    color: Colors['light'].borderGray,
+  },
+});

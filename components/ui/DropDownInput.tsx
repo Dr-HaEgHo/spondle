@@ -1,0 +1,166 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Modal,
+  FlatList,
+  ViewStyle,
+  TextStyle,
+} from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { Colors } from "@/constants/Colors";
+
+type Option = {
+  label: string;
+  value: string;
+};
+
+type DropdownProps = {
+  label?: string;
+  error?: string;
+  options: Option[];
+  value?: string;
+  onSelect: (value: string) => void;
+  placeholder?: string;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  containerStyle?: ViewStyle;
+  inputStyle?: TextStyle;
+};
+
+export const Dropdown: React.FC<DropdownProps> = ({
+  label,
+  error,
+  options,
+  value,
+  onSelect,
+  placeholder = "Select an option",
+  leftIcon,
+  rightIcon,
+  containerStyle,
+  inputStyle,
+}) => {
+  const [open, setOpen] = useState(false);
+
+  const handleSelect = (selectedValue: string) => {
+    onSelect(selectedValue);
+    setOpen(false);
+  };
+
+  const selectedLabel =
+    options.find((opt) => opt.value === value)?.label || placeholder;
+
+  return (
+    <View style={[styles.container, containerStyle]}>
+      {label && <Text style={styles.label}>{label}</Text>}
+
+      <TouchableOpacity
+        style={[styles.inputWrapper, error && styles.inputError]}
+        onPress={() => setOpen(true)}
+        activeOpacity={0.8}
+      >
+        {leftIcon && <View style={styles.icon}>{leftIcon}</View>}
+
+        <Text style={[styles.input, !value && { color: "#999" }, inputStyle]}>
+          {selectedLabel}
+        </Text>
+
+        {rightIcon ? (
+          <View style={styles.icon}>{rightIcon}</View>
+        ) : (
+          <Feather
+            name={open ? "chevron-up" : "chevron-down"}
+            size={20}
+            color="#666"
+            style={styles.icon}
+          />
+        )}
+      </TouchableOpacity>
+
+      {error && <Text style={styles.errorText}>{error}</Text>}
+
+      <Modal visible={open} transparent animationType="fade">
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          onPress={() => setOpen(false)}
+          activeOpacity={1}
+        >
+          <View style={styles.modalContent}>
+            <FlatList
+              data={options}
+              keyExtractor={(item) => item.value}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.option}
+                  onPress={() => handleSelect(item.value)}
+                >
+                  <Text style={styles.optionText}>{item.label}</Text>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    marginVertical: 8,
+    width: "100%",
+  },
+  label: {
+    marginBottom: 6,
+    color: "#333",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  inputWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: Colors["light"].borderGray,
+  },
+  input: {
+    flex: 1,
+    fontSize: 16,
+    color: "#000",
+  },
+  icon: {
+    marginLeft: 6,
+  },
+  inputError: {
+    borderColor: "crimson",
+  },
+  errorText: {
+    marginTop: 4,
+    color: "crimson",
+    fontSize: 12,
+  },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: "center",
+    padding: 20,
+    backgroundColor: "rgba(0,0,0,0.4)",
+  },
+  modalContent: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    maxHeight: "60%",
+    padding: 10,
+  },
+  option: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  optionText: {
+    fontSize: 16,
+    color: "#333",
+  },
+});

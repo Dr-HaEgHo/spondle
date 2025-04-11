@@ -1,0 +1,114 @@
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  ViewStyle,
+  TextStyle,
+  ImageStyle,
+} from "react-native";
+
+type Avatar = {
+  uri: string;
+};
+
+type TodoCardProps = {
+  tag?: string;
+  date?: string;
+  title: string;
+  avatars?: Avatar[];
+  containerStyle?: ViewStyle;
+  tagStyle?: ViewStyle;
+  tagTextStyle?: TextStyle;
+  dateTextStyle?: TextStyle;
+  titleStyle?: TextStyle;
+  avatarStyle?: ImageStyle;
+};
+
+export const TaskCard: React.FC<TodoCardProps> = ({
+  tag = "Todo List",
+  date = "12-05-2025",
+  title,
+  avatars = [],
+  containerStyle,
+  tagStyle,
+  tagTextStyle,
+  dateTextStyle,
+  titleStyle,
+  avatarStyle,
+}) => {
+  return (
+    <View style={[styles.card, containerStyle]}>
+      {/* Tag and Date */}
+      <View style={styles.header}>
+        <View style={[styles.tag, tagStyle]}>
+          <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
+        </View>
+        <Text style={[styles.dateText, dateTextStyle]}>{date}</Text>
+      </View>
+
+      {/* Title */}
+      <Text style={[styles.title, titleStyle]}>{title}</Text>
+
+      {/* Avatars */}
+      <View style={styles.avatars}>
+        {avatars.map((avatar, index) => (
+          <Image
+            key={index}
+            source={{ uri: avatar.uri }}
+            style={[styles.avatar, avatarStyle]}
+          />
+        ))}
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: "#FFE6DB",
+    paddingTop: 6,
+    padding: 8,
+    borderRadius: 20,
+    width: "48%",
+    maxWidth: 320,
+    alignSelf: "center",
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 12,
+    alignItems:"center"
+  },
+  tag: {
+    backgroundColor: "#F5C8B4",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  tagText: {
+    color: "#B85A2B",
+    fontWeight: "500",
+    fontSize: 12,
+  },
+  dateText: {
+    color: "#555",
+    fontSize: 12,
+  },
+  title: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: "#FF4F00",
+    marginBottom: 16,
+  },
+  avatars: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  avatar: {
+    width: 25,
+    height: 25,
+    borderRadius: 18,
+  },
+});

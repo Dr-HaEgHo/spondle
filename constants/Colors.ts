@@ -8,19 +8,36 @@ const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
-    text: '#11181C',
+    primary: '#FF5400',
     background: '#fff',
+    text: "#7A7A7A",
+    textLight : "#6B7280",
+    textLighter : "#98A2B3",
+    labelText: "#111827",
+    tint: tintColorLight,
+    borderGray: "#9CA3AF", 
+    borderGrayLight: "#E5E7EB", 
+    bgCheck: "#D1D5DB",
+    borderCheck: "#F9FAFB",
+    softGray: "#F0F2F5",
+    icon: '#687076',
+    tabIconDefault: '#687076',
+    tabIconSelected: tintColorLight,
+
+
+
+    // DASHBOARD=======================
+    dashHead: "#1F2937",
+    purpleTag: "#BB91F3",
+    purple: "#8959C6",
+  },
+  dark: {
+    primary: '#FF5400',
+    background: '#fff',
+    text: "#7A7A7A",
     tint: tintColorLight,
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
   },
 };
