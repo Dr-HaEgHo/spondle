@@ -1,15 +1,20 @@
 import { Tabs } from "expo-router";
-import React from "react";
-import { Image, Platform, TouchableOpacity } from "react-native";
+import React, { useContext } from "react";
+import { Image, Platform, TouchableOpacity, View } from "react-native";
 
 import { HapticTab } from "@/components/HapticTab";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import TabBarBackground from "@/components/ui/TabBarBackground";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
+import { ThemedView } from "@/components/ThemedView";
+import { ThemedText } from "@/components/ThemedText";
+import { GlobalContext } from "@/context/context";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
+
+  const {seeHeader} = useContext(GlobalContext)
 
   return (
     <Tabs
@@ -30,17 +35,36 @@ export default function DashboardLayout() {
              <TouchableOpacity
                style={{ 
                    marginRight: 16,
+                   position: "relative",
                  }}
              >
                <Image
                  source={require("@/assets/images/bell.png")}
                  style={{
                    width: 24,
-                   height: 16,
+                   height: 24,
                    resizeMode: "contain",
                    transform: "rotateZ(-45deg) ",
                  }}
                />
+               <ThemedView style={{
+                width: 14,
+                height: 14,
+                borderRadius: 999,
+                backgroundColor: Colors["light"].notification,
+                alignItems: "center",
+                justifyContent: "center",
+                top:-8,
+                right: -2,
+                position: "absolute"
+               }}>
+                <ThemedText style={{
+                  fontSize: 8,
+                  color: "white",
+                  fontWeight: 700,
+                  lineHeight: 8
+                }}>1</ThemedText>
+               </ThemedView>
              </TouchableOpacity>
            ),
            headerShadowVisible: false,
@@ -55,48 +79,153 @@ export default function DashboardLayout() {
          <Tabs.Screen
            name="home"
            options={{
-             title: "Home",
-             tabBarIcon: ({ color }) => (
-               <IconSymbol size={28} name="house.fill" color={color} />
-             ),
-           }}
+            title: "Home",
+            tabBarIcon: ({ focused }) => (
+              <Image
+                source={
+                  focused
+                    ? require("@/assets/icons/Home-hi.png")
+                    : require("@/assets/icons/Home-lo.png")
+                }
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? Colors['light'].primary : Colors['light'].grayUnfocused, // optional
+                }}
+                resizeMode="contain"
+              />
+            ),
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
          />
          <Tabs.Screen
            name="prompt"
            options={{
-             title: "Prompt",
-             tabBarIcon: ({ color }) => (
-               <IconSymbol size={28} name="house.fill" color={color} />
-             ),
-           }}
+            title: "Prompt",
+            headerLeft: () => (
+              <View style={{marginLeft:16}}>
+                <ThemedText style={{
+                  fontSize: 22,
+                  fontWeight: 600,
+                  color: Colors['light'].primary
+                }}>
+                  Prompt
+                </ThemedText>
+              </View>
+            ),
+            tabBarIcon: ({ focused }) => (
+              <Image
+                source={
+                  focused
+                    ? require("@/assets/icons/Prompt-hi.png")
+                    : require("@/assets/icons/Prompt-lo.png")
+                }
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? Colors['light'].primary : Colors['light'].grayUnfocused, // optional
+                }}
+                resizeMode="contain"
+              />
+            ),
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
          />
          <Tabs.Screen
            name="tools"
            options={{
-             title: "Tools",
-             tabBarIcon: ({ color }) => (
-               <IconSymbol size={28} name="house.fill" color={color} />
-             ),
-           }}
+            title: "Tools",
+            tabBarIcon: ({ focused }) => (
+              <Image
+                source={
+                  focused
+                    ? require("@/assets/icons/Tools-hi.png")
+                    : require("@/assets/icons/Tools-lo.png")
+                }
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? Colors['light'].primary : Colors['light'].grayUnfocused, // optional
+                }}
+                resizeMode="contain"
+              />
+            ),
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
          />
          <Tabs.Screen
            name="messages"
            options={{
-             title: "Messages",
-             tabBarIcon: ({ color }) => (
-               <IconSymbol size={28} name="house.fill" color={color} />
-             ),
-           }}
+            title: "Messages",
+            headerLeft: () => (
+              <View style={{marginLeft:16}}>
+                <ThemedText style={{
+                  fontSize: 22,
+                  fontWeight: 600,
+                  color: Colors['light'].primary
+                }}>
+                  Messages
+                </ThemedText>
+              </View>
+            ),
+            tabBarIcon: ({ focused }) => (
+              <Image
+                source={
+                  focused
+                    ? require("@/assets/icons/Messages-hi.png")
+                    : require("@/assets/icons/Messages-lo.png")
+                }
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? Colors['light'].primary : Colors['light'].grayUnfocused, // optional
+                }}
+                resizeMode="contain"
+              />
+            ),
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
          />
          <Tabs.Screen
            name="profile"
            options={{
-             title: "Profile",
-             tabBarIcon: ({ color }) => (
-               <IconSymbol size={28} name="house.fill" color={color} />
-             ),
-           }}
+            title: "Profile",
+            tabBarIcon: ({ focused }) => (
+              <Image
+                source={
+                  focused
+                    ? require("@/assets/icons/Profile-hi.png")
+                    : require("@/assets/icons/Profile-lo.png")
+                }
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? Colors['light'].primary : Colors['light'].grayUnfocused, // optional
+                }}
+                resizeMode="contain"
+              />
+            ),
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
          />
+         
+         {/* <Tabs.Screen
+           name="see-prompt"
+           options={{
+            title: seeHeader,
+            tabBarIcon: () => null,
+            tabBarStyle:{
+              display: "none"
+            },
+            tabBarActiveTintColor: Colors['light'].primary,
+            tabBarInactiveTintColor: Colors['light'].grayUnfocused,
+          }}
+         /> */}
        </Tabs>
   );
 }

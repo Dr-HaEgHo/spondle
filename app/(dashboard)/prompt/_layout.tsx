@@ -15,37 +15,8 @@ export default function PromptLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerLeft: () => (
-          <Image
-            source={require("@/assets/images/logo-hifi.png")}
-            style={{
-              width: 96,
-              height: 16,
-              marginLeft: 16,
-              resizeMode: "contain",
-            }}
-          />
-        ),
-        headerRight: () => (
-          <TouchableOpacity
-            style={{ 
-                marginRight: 16,
-              }}
-          >
-            <Image
-              source={require("@/assets/images/bell.png")}
-              style={{
-                width: 24,
-                height: 16,
-                resizeMode: "contain",
-                transform: "rotateZ(-45deg) ",
-              }}
-            />
-          </TouchableOpacity>
-        ),
         headerShown: false,
         headerTitle: "",
-
         tabBarStyle: {
           display: "none",
         },
@@ -54,7 +25,7 @@ export default function PromptLayout() {
       <Tabs.Screen
         name="prompt"
         options={{
-          title: "Home",
+          title: "Prompt",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={28} name="house.fill" color={color} />
           ),

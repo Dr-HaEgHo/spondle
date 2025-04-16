@@ -1,0 +1,159 @@
+import { s } from "@/assets/styles/home/home.styles";
+import { ThemedText } from "@/components/ThemedText";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
+import { AntDesign, Entypo } from "@expo/vector-icons";
+import { router, Stack } from "expo-router";
+import React, { useContext, useEffect, useState } from "react";
+import {
+  FlatList,
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  useColorScheme,
+  View,
+} from "react-native";
+// import { View } from "react-native-safe-area-context";
+import { Icon } from "@iconify/react";
+import { TaskCard } from "@/components/home/TaskCard";
+import { PromptCard } from "@/components/home/PromptCard";
+import {
+  healthPrompts,
+  parentPrompts,
+  partnerPrompts,
+  tasks,
+} from "@/constants/data";
+import { chat, GlobalContext } from "@/context/context";
+import { useFindData } from "@/hooks/useFindData";
+
+const Prompt = () => {
+  const colorScheme = useColorScheme();
+  const { setChat, setChatTheme, setTopics, topics, seeHeader } =
+    useContext(GlobalContext);
+  const [idSelector, setSelector] = useState("");
+
+  const result = useFindData(partnerPrompts, "selector", idSelector);
+
+  const handleChats = (data: any, sel: string) => {
+    const result = data.find((item: chat) => item.selector === sel);
+    setChat(result);
+  };
+
+  return (
+    <>
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                position: "relative",
+              }}
+            >
+              <Entypo name="chevron-left" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+          headerShadowVisible: true,
+          headerTitle: seeHeader,
+          headerTitleAlign: "left",
+        }}
+      />
+
+      <View
+        style={[
+          styles.safeContainer,
+          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
+        ]}
+      >
+        <FlatList
+          data={topics}
+          numColumns={2}
+          // style={{flex:1}}
+          columnWrapperStyle={{
+            justifyContent: "space-between", // or 'flex-start' with margins
+            gap: 12, // optional if supported (RN 0.71+)
+            marginBottom: 16,
+            marginTop: 13,
+            flex: 1, // vertical gap
+            // backgroundColor: "pink"
+          }}
+          scrollEnabled={true}
+          keyExtractor={(_, idx: number) => idx.toString()}
+          contentContainerStyle={styles.flatContainer}
+          renderItem={({ item }) => (
+            <PromptCard
+              onPress={() => {
+                router.push("/(chat)/chat");
+                setChatTheme(item.id);
+                handleChats(partnerPrompts, item.selector);
+              }}
+              tag={item.tag}
+              question={item.title}
+              tagStyle={{ backgroundColor: item.colors.tagBg }}
+              tagTextStyle={{ color: item.colors.tag }}
+              containerStyle={{
+                width: "48%",
+                flexWrap: "wrap",
+                // display: idx > 1 ? "none" : "flex",
+                aspectRatio: 164 / 140,
+                backgroundColor: item.colors.bg,
+              }}
+              questionStyle={{
+                fontSize: 16,
+                fontWeight: 500,
+                maxWidth: "100%",
+                color: item.colors.title,
+              }}
+              backgroundImage={item.image}
+            />
+          )}
+        />
+      </View>
+    </>
+  );
+};
+
+export default Prompt;
+
+const styles = StyleSheet.create({
+  safeContainer: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 0,
+    // backgroundColor: "purple"
+  },
+  container: {
+    flex: 1,
+  },
+  flatContainer: {
+    flexDirection: "column",
+    justifyContent: "space-between",
+    gap: 0,
+    marginTop: 0,
+    width: "100%",
+    // backgroundColor: "brown",
+  },
+  seeAll: {
+    color: "#6B7280",
+    backgroundColor: "orange",
+    width: 100,
+    textAlign: "right",
+  },
+  item: {
+    margin: 8,
+    backgroundColor: "#eee",
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  text: {
+    fontWeight: "600",
+    fontSize: 16,
+  },
+});

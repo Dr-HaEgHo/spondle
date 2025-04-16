@@ -10,6 +10,7 @@ export const Colors = {
   light: {
     primary: '#FF5400',
     background: '#fff',
+    foreground: "#000",
     text: "#7A7A7A",
     textLight : "#6B7280",
     textLighter : "#98A2B3",
@@ -17,19 +18,22 @@ export const Colors = {
     tint: tintColorLight,
     borderGray: "#9CA3AF", 
     borderGrayLight: "#E5E7EB", 
+    grayUnfocused: "#9CA3AF",
     bgCheck: "#D1D5DB",
     borderCheck: "#F9FAFB",
     softGray: "#F0F2F5",
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
-
-
-
+    
+    
+    
     // DASHBOARD=======================
     dashHead: "#1F2937",
     purpleTag: "#BB91F3",
     purple: "#8959C6",
+    notification: "#DC2626",
+    chatDay: "#D1D5DB"
   },
   dark: {
     primary: '#FF5400',
@@ -41,3 +45,119 @@ export const Colors = {
     tabIconSelected: tintColorLight,
   },
 };
+
+
+export const chatThemes = [
+  {
+    primary: "#8959C6",
+    icon: "#ffffff",
+    emoji: "#9747FF",
+    bubble: "#E0CCFA",
+    bubbleText: "#111827",
+    placeholder: "#9CA3AF",
+    inputBg: "#F9FAFB",
+    inputBorder: "#E5E7EB",
+    avatarBg: "#D1D5DB",
+    sendButton: "#8959C6"
+  },
+  {
+    primary: "#EEF6FF",
+    icon: "#6275B0",
+    emoji: "#6275B0",
+    bubble: "#EEF6FF",
+    bubbleText: "#111827",
+    placeholder: "#9CA3AF",
+    inputBg: "#F9FAFB",
+    inputBorder: "#E5E7EB",
+    avatarBg: "#D1D5DB",
+    sendButton: "#6275B0"
+  },
+  {
+    primary: "#FFEEFF",
+    icon: "#B062AD",
+    emoji: "#B062AD",
+    bubble: "#FFEEFF",
+    bubbleText: "#111827",
+    placeholder: "#9CA3AF",
+    inputBg: "#F9FAFB",
+    inputBorder: "#E5E7EB",
+    avatarBg: "#D1D5DB",
+    sendButton: "#B062AD"
+  },
+  {
+    primary: "#EEFFEE",
+    icon: "#6FB062",
+    emoji: "#6FB062",
+    bubble: "#EEFFEE",
+    bubbleText: "#111827",
+    placeholder: "#9CA3AF",
+    inputBg: "#F9FAFB",
+    inputBorder: "#E5E7EB",
+    avatarBg: "#D1D5DB",
+    sendButton: "#6FB062"
+  },
+  {
+    primary: "#FEF4EF",
+    icon: "#FF5400",
+    emoji: "#FF5400",
+    bubble: "#FEF4EF",
+    bubbleText: "#111827",
+    placeholder: "#9CA3AF",
+    inputBg: "#F9FAFB",
+    inputBorder: "#E5E7EB",
+    avatarBg: "#D1D5DB",
+    sendButton: "#FF5400"
+  },
+]
+
+
+// export const chatThemes = {
+//   prompt: {
+//     primary: "#8959C6",
+//     icon: "#ffffff",
+//     emoji: "#9747FF",
+//     bubble: "#E0CCFA",
+//     bubbleText: "#111827",
+//     placeholder: "#9CA3AF",
+//     inputBg: "#F9FAFB",
+//     inputBorder: "#E5E7EB",
+//     avatarBg: "#D1D5DB",
+//     sendButton: "#8959C6"
+//   },
+//   partner: {
+//     primary: "#EEF6FF",
+//     icon: "#6275B0",
+//     emoji: "#6275B0",
+//     bubble: "#EEF6FF",
+//     bubbleText: "#111827",
+//     placeholder: "#9CA3AF",
+//     inputBg: "#F9FAFB",
+//     inputBorder: "#E5E7EB",
+//     avatarBg: "#D1D5DB",
+//     sendButton: "#6275B0"
+//   },
+//   parent: {
+//     primary: "#FFEEFF",
+//     icon: "#B062AD",
+//     emoji: "#B062AD",
+//     bubble: "##FFEEFF",
+//     bubbleText: "#111827",
+//     placeholder: "#9CA3AF",
+//     inputBg: "#F9FAFB",
+//     inputBorder: "#E5E7EB",
+//     avatarBg: "#D1D5DB",
+//     sendButton: "#B062AD"
+//   },
+//   health: {
+//     primary: "#EEFFEE",
+//     icon: "#6FB062",
+//     emoji: "#6FB062",
+//     bubble: "#EEFFEE",
+//     bubbleText: "#111827",
+//     placeholder: "#9CA3AF",
+//     inputBg: "#F9FAFB",
+//     inputBorder: "#E5E7EB",
+//     avatarBg: "#D1D5DB",
+//     sendButton: "#6FB062"
+//   },
+// }

@@ -8,6 +8,8 @@ import {
   ViewStyle,
   TextStyle,
   ImageStyle,
+  TouchableOpacity,
+  GestureResponderEvent,
 } from "react-native";
 
 type PromptCardProps = {
@@ -20,6 +22,7 @@ type PromptCardProps = {
   containerStyle?: ViewStyle;
   backgroundImage?: ImageSourcePropType;
   imageStyle?: ImageStyle;
+  onPress?: (event: GestureResponderEvent) => void;
 };
 
 export const PromptCard: React.FC<PromptCardProps> = ({
@@ -32,9 +35,14 @@ export const PromptCard: React.FC<PromptCardProps> = ({
   containerStyle,
   backgroundImage,
   imageStyle,
+  onPress,
 }) => {
   return (
-    <View style={[styles.card, { backgroundColor }, containerStyle]}>
+    <TouchableOpacity
+      style={[styles.card, { backgroundColor }, containerStyle]}
+      activeOpacity={0.9}
+      onPress={onPress}
+    >
       <View style={[styles.tag, tagStyle]}>
         <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
       </View>
@@ -48,28 +56,28 @@ export const PromptCard: React.FC<PromptCardProps> = ({
           resizeMode="contain"
         />
       )}
-    </View>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    padding: 16,
+    padding: 11,
+    paddingTop: 7,
     paddingBottom: 23,
     borderRadius: 20,
     width: "100%",
-    // maxWidth: 320,
     alignSelf: "center",
     overflow: "hidden",
     position: "relative",
   },
   tag: {
-    backgroundColor: "#B07CDB",
+    backgroundColor: "#BB91F3",
     alignSelf: "flex-start",
     paddingHorizontal: 10,
-    paddingVertical: 2,
+    paddingVertical: 4,
     borderRadius: 12,
-    marginBottom: 10,
+    marginBottom: 14,
   },
   tagText: {
     color: "#fff",
@@ -84,10 +92,10 @@ const styles = StyleSheet.create({
   },
   bgImage: {
     position: "absolute",
-    bottom: 0,
-    right: 0,
-    width: 80,
-    height: 80,
-    opacity: 0.3,
+    bottom: -20,
+    right: -10,
+    width: 97,
+    height: 99,
+    opacity: 1,
   },
 });

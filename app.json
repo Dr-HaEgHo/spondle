@@ -15,14 +15,18 @@
     },
     "ios": {
       "supportsTablet": true,
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/new-splash.png",
-        "resizeMode": "cover",
-        "backgroundColor": "black",
-        "imageWidth": 200
+      "splash": {
+        "image": "./assets/images/new-splash.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
       }
     },
     "android": {
+      "splash": {
+        "image": "./assets/images/new-splash.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ff5400"
+      },
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/new-splash.png",
         "backgroundColor": "#ff5400"
@@ -44,12 +48,22 @@
             "image": "./assets/images/new-splash.png",
             "backgroundColor": "#000000"
           },
-          "imageWidth": 200
+          "imageWidth": "100%",
+          "resizeMode": "contain"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7"
+      }
+    },
+    "owner": "teem.dev"
   }
 }

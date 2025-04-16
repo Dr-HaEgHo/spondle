@@ -40,16 +40,17 @@ export const TaskCard: React.FC<TodoCardProps> = ({
 }) => {
   return (
     <View style={[styles.card, containerStyle]}>
-      {/* Tag and Date */}
-      <View style={styles.header}>
-        <View style={[styles.tag, tagStyle]}>
-          <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
+      <View>
+        {/* Tag and Date */}
+        <View style={styles.header}>
+          <View style={[styles.tag, tagStyle]}>
+            <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
+          </View>
+          <Text style={[styles.dateText, dateTextStyle]}>{date}</Text>
         </View>
-        <Text style={[styles.dateText, dateTextStyle]}>{date}</Text>
+        {/* Title */}
+        <Text style={[styles.title, titleStyle]}>{title}</Text>
       </View>
-
-      {/* Title */}
-      <Text style={[styles.title, titleStyle]}>{title}</Text>
 
       {/* Avatars */}
       <View style={styles.avatars}>
@@ -72,14 +73,16 @@ const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 20,
     width: "48%",
+    aspectRatio: 165 / 141,
     maxWidth: 320,
     alignSelf: "center",
+    justifyContent: "space-between",
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 12,
-    alignItems:"center"
+    alignItems: "center",
   },
   tag: {
     backgroundColor: "#F5C8B4",
@@ -89,7 +92,7 @@ const styles = StyleSheet.create({
   },
   tagText: {
     color: "#B85A2B",
-    fontWeight: "500",
+    fontWeight: "400",
     fontSize: 12,
   },
   dateText: {
@@ -98,7 +101,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: "400",
     color: "#FF4F00",
     marginBottom: 16,
   },
