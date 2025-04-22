@@ -91,7 +91,7 @@ const Prompt = () => {
               onPress={() => {
                 router.push("/(chat)/chat");
                 setChatTheme(item.id);
-                handleChats(partnerPrompts, item.selector);
+                handleChats(topics, item.selector);
               }}
               tag={item.tag}
               question={item.title}

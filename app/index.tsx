@@ -1,9 +1,5 @@
 import { i } from "@/assets/styles/index.styles";
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
 import {Button} from "@/components/ui/Button";
-import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
@@ -14,7 +10,6 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
@@ -128,7 +123,7 @@ const Onboarding = () => {
                 marginBottom: 22,
               }}
               maskElement={
-                <Text
+                <Text 
                   style={[i.gradientPara, { backgroundColor: "transparent" }]}
                 >
                   bond between you and your partner

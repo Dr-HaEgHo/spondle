@@ -24,7 +24,7 @@ export const Colors = {
     softGray: "#F0F2F5",
     icon: '#687076',
     tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    tabIconSelected:tintColorLight,
     
     
     
@@ -33,7 +33,11 @@ export const Colors = {
     purpleTag: "#BB91F3",
     purple: "#8959C6",
     notification: "#DC2626",
-    chatDay: "#D1D5DB"
+    chatDay: "#D1D5DB",
+    profileTitle: "#4B5563",
+    profileBorder: "#F3F4F6",
+    profileBg: "#F9FAFB",
+    searchBg: "#F3F3F3"
   },
   dark: {
     primary: '#FF5400',

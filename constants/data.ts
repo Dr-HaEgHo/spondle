@@ -14,7 +14,7 @@ export const topics = [
 ];
 
 export const familyMembers = [
-  { label: "Grandpa", value: "grnadpa" },
+  { label: "Grandpa", value: "grandpa" },
   { label: "Grandma", value: "grandma" },
   { label: "Father", value: "father" },
   { label: "Mother", value: "mother" },
@@ -116,6 +116,19 @@ export const tasks = [
 ];
 
 export const chats = [
+  {
+    id: 12,
+    message: "Babe, i saw this prompt and i think we should have a conversation about it.",
+    sender: "me"
+  },
+  {
+    id: 1,
+    message: "Babe, i saw this prompt and i think we should have a conversation about it.",
+    sender: "partner"
+  },
+]
+
+export const feedbacks = [
   {
     id: 12,
     message: "Babe, i saw this prompt and i think we should have a conversation about it.",
@@ -474,5 +487,187 @@ export const LIST_DATA: ListItem[] = [
     tag:"Messages",
     chats: chats,
     icon: require('@/assets/images/david.png'),
+  },
+];
+
+
+const user = require("@/assets/icons/user.png");
+const family = require("@/assets/icons/family.png");
+const basic = require("@/assets/icons/basic.png");
+const premium = require("@/assets/icons/premium.png");
+const invite = require("@/assets/icons/invite.png");
+const details = require("@/assets/icons/details.png");
+const notification = require("@/assets/icons/notification.png");
+const phone = require("@/assets/icons/phone.png");
+const feedback = require("@/assets/icons/feedback.png");
+const right = require("@/assets/icons/right.png");
+const logout = require("@/assets/icons/logout.png");
+
+
+export const profileData = [
+  {
+    section: 'Account',
+    items: [
+      {
+        title: 'About you',
+        icon: user,
+        action: '/profile/about-you',
+      },
+      {
+        title: 'About your family',
+        icon: family,
+        action: '/profile/about-family',
+      },
+    ],
+  },
+  {
+    section: 'Subscription',
+    items: [
+      {
+        title: 'ParentCo Basic',
+        icon: basic,
+        action: '/profile/basic',
+      },
+      {
+        title: 'ParentCo Premium',
+        icon: premium,
+        action: '/profile/premium',
+      },
+    ],
+  },
+  {
+    section: 'Members and roles',
+    items: [
+      {
+        title: 'Invite Member',
+        icon: invite,
+        action: '/profile/invite-family',
+      },
+      {
+        title: 'Members details',
+        icon: details,
+        action: '/profile/member-details',
+      },
+    ],
+  },
+  {
+    section: 'Notification',
+    items: [
+      {
+        title: 'Notification preference',
+        icon: notification,
+        action: '/profile/notification',
+      },
+    ],
+  },
+  {
+    section: 'Help and support',
+    items: [
+      {
+        title: 'Contact support',
+        icon: phone,
+        action: '/profile/support',
+      },
+      {
+        title: 'Feedback',
+        icon: feedback,
+        action: '/profile/feedback',
+      },
+    ],
+  },
+  {
+    section: 'Sync Calendar',
+    icon: right,
+    action: 'syncCalendar',
+  },
+  {
+    section: 'Legal',
+    // icon: 'note',
+    action: 'legal',
+  },
+  {
+    section: 'Logout',
+    icon: logout,
+    action: 'logout',
+  },
+  
+];
+
+
+export const FamilySetup = [
+  { label: "Grandpa", value: "grandpa" },
+  { label: "Grandma", value: "grandma" },
+  { label: "Father", value: "father" },
+  { label: "Mother", value: "mother" },
+  { label: "Other", value: "other" },
+];
+
+export const basicFeatures = [
+  { id: 1, title: "Access to five prompts and prompt packs" },
+  { id: 2, title: "Access to three folder" },
+  { id: 3, title: "Access to task manager" },
+  { id: 4, title: "Calendar Sync (up to 1)" },
+  { id: 5, title: "Access to basic social network (Circles without prompts)" },
+  { id: 6, title: "Can invite 2 other members of the household" },
+  { id: 7, title: "Access to in-folder personalization" },
+  { id: 8, title: "Access to AI Integration (Ask parenting questions and get answers)" }
+];
+
+export const premiumFeatures = [
+  { id: 1, title: "Access to all prompt packs" },
+  { id: 2, title: "Access to journey's" },
+  { id: 3, title: "Access to all folders and can create new folders" },
+  { id: 4, title: "Access to tak manager" },
+  { id: 5, title: "Can create tasks from task manager into folders" },
+  { id: 6, title: "Can invite 5 other members of the household" },
+  { id: 7, title: "Access to in-folder personalization" },
+  { id: 8, title: "Calendar sync (up to 2)" },
+  { id: 9, title: "Access to basic AI Integration and AI-infused in prompts" },
+  { id: 10, title: "Access to basic social network (Circles without prompts)" },
+  { id: 11, title: "Access to form personalized circles with prompt." }
+];
+
+export const userProfiles = [
+  {
+    name: 'Emily Jones',
+    email: 'Emilyjones@gmail.com',
+    role: 'Mum',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'David Jones',
+    email: 'Emilyjones@gmail.com',
+    role: 'Dad',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'Tony Borch',
+    email: 'Emilyjones@gmail.com',
+    role: 'Nanny',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'Nana Fortune',
+    email: 'Emilyjones@gmail.com',
+    role: 'Guardian',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'Gideon Jones',
+    email: 'Emilyjones@gmail.com',
+    role: 'Grandpa',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'Simeon Jones',
+    email: 'Emilyjones@gmail.com',
+    role: 'Child',
+    avatar: require('@/assets/images/emily.png'),
+  },
+  {
+    name: 'Tim Jones',
+    email: 'Emilyjones@gmail.com',
+    role: 'Relative',
+    avatar: require('@/assets/images/emily.png'),
   },
 ];

@@ -194,6 +194,17 @@ export default function DashboardLayout() {
            name="profile"
            options={{
             title: "Profile",
+            headerLeft: () => (
+              <View style={{marginLeft:16}}>
+                <ThemedText style={{
+                  fontSize: 22,
+                  fontWeight: 600,
+                  color: Colors['light'].primary
+                }}>
+                  Profile
+                </ThemedText>
+              </View>
+            ),
             tabBarIcon: ({ focused }) => (
               <Image
                 source={

@@ -6,8 +6,11 @@ import {
   StyleSheet,
   TouchableOpacity,
   GestureResponderEvent,
+  ViewStyle,
+  TextStyle,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import { Image } from "react-native";
 
 type NotificationModalProps = {
   visible: boolean;
@@ -16,7 +19,10 @@ type NotificationModalProps = {
   children?: React.ReactNode;
   image?: React.ReactNode;
   title: string;
-  subtitle: string;
+  actionStyles?: ViewStyle;
+  subtitle?: string;
+  setClose?: Function;
+  titleStyles? : TextStyle;
 };
 
 export const NotificationModal: React.FC<NotificationModalProps> = ({
@@ -26,28 +32,37 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
   image,
   title,
   subtitle,
-  children
+  actionStyles,
+  setClose,
+  titleStyles,
+  children,
 }) => {
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-    >
+    <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
+        <View style={styles.align}>
         <View style={styles.modal}>
-          {
-            image && image
-          }
+          {image && image}
 
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.subtitle}>
-            {subtitle}
-          </Text>
+          <Text style={[styles.title, titleStyles]}>{title}</Text>
+          <Text style={styles.subtitle}>{subtitle}</Text>
 
-          <View style={styles.actions}>
-            {children}
-          </View>
+          <View style={[styles.actions, actionStyles]}>{children}</View>
+        </View>
+        {
+          setClose ? (
+            <TouchableOpacity onPress={() => setClose(false)} style={styles.close}>
+          <Image
+            source={require("@/assets/icons/closemodal.png")}
+            style={{
+              width: 24,
+              height: 24,
+              resizeMode: "contain",
+            }}
+          />
+        </TouchableOpacity>
+          ): null
+        }
         </View>
       </View>
     </Modal>
@@ -60,6 +75,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.4)",
     justifyContent: "center",
     alignItems: "center",
+    flexDirection: "row",
   },
   modal: {
     width: "80%",
@@ -71,6 +87,15 @@ const styles = StyleSheet.create({
   },
   icon: {
     marginBottom: 12,
+  },
+  close: {
+    alignSelf: "flex-start",
+  },
+  align:{
+    width: "100%",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 10
   },
   title: {
     fontSize: 18,
@@ -84,7 +109,7 @@ const styles = StyleSheet.create({
     color: "#1D1D1D",
     textAlign: "center",
     marginBottom: 20,
-    width: "80%"
+    width: "80%",
   },
   actions: {
     flexDirection: "row",

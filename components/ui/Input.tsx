@@ -20,6 +20,8 @@ type InputProps = TextInputProps & {
   rightIcon?: React.ReactNode;
   containerStyle?: ViewStyle;
   inputStyle?: TextStyle;
+  inputWrapperStyle?: ViewStyle;
+  labelStyle?: TextStyle;
 };
 
 export const Input: React.FC<InputProps> = ({
@@ -30,15 +32,17 @@ export const Input: React.FC<InputProps> = ({
   rightIcon,
   containerStyle,
   inputStyle,
+  inputWrapperStyle,
+  labelStyle,
   ...props
 }) => {
   const [hide, setHide] = useState(secureText);
 
   return (
     <View style={[n.container, containerStyle]}>
-      {label && <Text style={n.label}>{label}</Text>}
+      {label && <Text style={[n.label, labelStyle]}>{label}</Text>}
 
-      <View style={[n.inputWrapper, error && n.inputError]}>
+      <View style={[n.inputWrapper, error && n.inputError, inputWrapperStyle]}>
         {leftIcon && <View style={n.icon}>{leftIcon}</View>}
 
         <TextInput
