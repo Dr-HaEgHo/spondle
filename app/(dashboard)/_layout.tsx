@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import React, { useContext } from "react";
 import { Image, Platform, TouchableOpacity, View } from "react-native";
 
@@ -37,6 +37,7 @@ export default function DashboardLayout() {
                    marginRight: 16,
                    position: "relative",
                  }}
+                 onPress={() => router.push('/notifications/note')}
              >
                <Image
                  source={require("@/assets/images/bell.png")}

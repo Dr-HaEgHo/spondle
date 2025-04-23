@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import React, { useContext, useEffect, useState } from "react";
 import {
   Image,
@@ -63,7 +63,7 @@ const Support = () => {
             }}
           />
 
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push('/(dashboard)/profile/my-profile')}>
             <AntDesign name="close" size={26} color="#fff" />
           </TouchableOpacity>
         </View>

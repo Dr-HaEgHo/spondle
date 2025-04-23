@@ -55,6 +55,7 @@ const Prompt = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.back()}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>

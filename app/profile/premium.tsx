@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Entypo } from "@expo/vector-icons";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import React, { useContext, useState } from "react";
 import {
   Image,
@@ -41,6 +41,7 @@ const Premium = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.push('/(dashboard)/profile/my-profile')}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>

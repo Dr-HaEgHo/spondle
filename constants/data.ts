@@ -671,3 +671,13 @@ export const userProfiles = [
     avatar: require('@/assets/images/emily.png'),
   },
 ];
+
+export const notifications = [
+  {
+    name: 'Jones Emily',
+    email: 'Emilyjones@gmail.com',
+    message: "Your Partner just responded to your nudge",
+    role: 'Mum',
+    avatar: require('@/assets/images/emily.png'),
+  },
+];

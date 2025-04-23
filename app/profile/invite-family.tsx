@@ -19,6 +19,7 @@ import { useFindData } from "@/hooks/useFindData";
 import { Colors } from "@/constants/Colors";
 import { Dropdown } from "@/components/ui/DropDownInput";
 import { NotificationModal } from "@/components/ui/NotificationModal";
+import { router } from "expo-router";
 
 const InviteFamily = () => {
   const colorScheme = useColorScheme();
@@ -52,6 +53,7 @@ const InviteFamily = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.push('/(dashboard)/profile/my-profile')}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>

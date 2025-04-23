@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Entypo } from "@expo/vector-icons";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import React, { useContext, useEffect, useState } from "react";
 import {
   FlatList,
@@ -56,6 +56,7 @@ const MemberDetails = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.push('/(dashboard)/profile/my-profile')}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>

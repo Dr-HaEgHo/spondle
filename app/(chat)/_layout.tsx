@@ -10,7 +10,7 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 import { ThemedView } from "@/components/ThemedView";
 import { ThemedText } from "@/components/ThemedText";
 
-export default function DashboardLayout() {
+export default function ChatLayout() {
   const colorScheme = useColorScheme();
 
   return (

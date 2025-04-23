@@ -8,7 +8,7 @@ import {
   StyleSheet,
   ScrollView,
 } from "react-native";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { chatThemes, Colors } from "@/constants/Colors";
 import { GlobalContext } from "@/context/context";
 import { ChatBubble } from "@/components/chats/ChatBubble";
@@ -38,6 +38,7 @@ const Chat: React.FC = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.back()}
             >
               <Entypo
                 name="chevron-left"

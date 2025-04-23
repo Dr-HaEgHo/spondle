@@ -8,7 +8,7 @@ import {
   StyleSheet,
   ScrollView,
 } from "react-native";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { chatThemes, Colors } from "@/constants/Colors";
 import { GlobalContext } from "@/context/context";
 import { ChatBubble } from "@/components/chats/ChatBubble";
@@ -42,7 +42,7 @@ const Feedback: React.FC = () => {
           headerRight: () => (
             <TouchableOpacity style={{
               marginRight: 16
-            }}>
+            }} onPress={() => router.push('/(dashboard)/profile/my-profile')}>
               <AntDesign name="close" size={30} color={Colors['light'].primary} />
             </TouchableOpacity>
           ),

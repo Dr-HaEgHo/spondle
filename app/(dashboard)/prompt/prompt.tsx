@@ -68,7 +68,7 @@ const Prompt = () => {
       <ScrollView
         style={[
           styles.safeContainer,
-          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
+          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" , paddingBottom: 30},
         ]}
       >
         <View style={styles.container}>

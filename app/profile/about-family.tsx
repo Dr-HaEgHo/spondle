@@ -60,6 +60,7 @@ const AboutYourFamily = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
+              onPress={() => router.push('/(dashboard)/profile/my-profile')}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
