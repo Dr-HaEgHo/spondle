@@ -86,8 +86,6 @@ const AboutYourFamily = () => {
           onSelect={setMember}
           placeholder="Grandpar"
         />
-        <PasswordInput label="Current Password" placeholder="......" />
-        <PasswordInput label="New Password" placeholder="......" />
         <Text style={styles.label}>Select Topic of Interest</Text>
         <View style={{ gap: 24 }}>
           {topics &&

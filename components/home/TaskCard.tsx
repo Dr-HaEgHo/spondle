@@ -7,10 +7,11 @@ import {
   ViewStyle,
   TextStyle,
   ImageStyle,
+  ImageSourcePropType,
 } from "react-native";
 
 type Avatar = {
-  uri: string;
+  uri: ImageSourcePropType;
 };
 
 type TodoCardProps = {
@@ -57,7 +58,7 @@ export const TaskCard: React.FC<TodoCardProps> = ({
         {avatars.map((avatar, index) => (
           <Image
             key={index}
-            source={{ uri: avatar.uri }}
+            source={avatar.uri}
             style={[styles.avatar, avatarStyle]}
           />
         ))}

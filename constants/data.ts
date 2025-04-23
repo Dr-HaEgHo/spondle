@@ -1,4 +1,6 @@
 import { ImageSourcePropType } from "react-native";
+const emily = require("@/assets/images/emily.png")
+const john = require("@/assets/images/john.png")
 
 export const topics = [
   "Parenting and Education",
@@ -33,8 +35,8 @@ export const tasks = [
     date: "12-05-2025",
     title: "Organize Kids rooms before prepping for family trip",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   {
@@ -48,8 +50,8 @@ export const tasks = [
     date: "14-05-2025",
     title: "Clean out garage and donate unused items",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   {
@@ -63,8 +65,8 @@ export const tasks = [
     date: "16-05-2025",
     title: "Buy groceries for the camping trip",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   {
@@ -78,8 +80,8 @@ export const tasks = [
     date: "12-05-2025",
     title: "Organize Kids rooms before prepping for family trip",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   {
@@ -93,8 +95,8 @@ export const tasks = [
     date: "14-05-2025",
     title: "Clean out garage and donate unused items",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   {
@@ -108,8 +110,8 @@ export const tasks = [
     date: "16-05-2025",
     title: "Buy groceries for the camping trip",
     avatars: [
-      { uri: "https://s3-alpha-sig.figma.com/img/0c26/d887/ed060b47018885c4c6847048f8a83758?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=XXrMASJZn-~6oZ3gcuDRqMRGXOyyC3Pwt3VkKC87b5d9h79PafxpWaoUYyToXsnoLc3beNOUmGV4X4xFSnFsjdUgIhMSwIG~Tg~Kvgy02uqYbxSUwi78Jfu5M1TYxhvJcVjAZXx4AJEa9GzcjYHWq~sDMqvH2hN4TNduUNl1EhGSeCQyUeuH~uZLd5T-EeC1iNYPWGxP7pEGKiFucI8Dw3EwERpr-dyCO9DWGl-D2YtIt9N-YT81LTgn4xJTq5J8FIyRVKtimkeI3qsnhwV3Ou1FUdPg6BlzWC0P0UCj7Mu0bxuUEHdvalF2qchewQjZx06PciddspXyKnSqJruqRg__" },
-      { uri: "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=swWS4~hdzhVsLuef56P17h0abiV1UOTejo7I5U9WP-Gfs5LUbIS5A437g6kCCYjP0~7XqxBtMDOyQ~jgj8FfeRuGLfUo~D0L1Iq5GHlDu2tu8lz5JuEose2-itIoQT77d2uRWI9nB1KNR26X02f8iSa3PaJJwQfckiVe7ox0z0RR7CsHPSespY2XSAUxPxNwfmoIf4YxkFbllm1lhH32Cel-5HmnXgjtIN~-BBeAxuX7OIuy2cWVtwupT2YMOOE4YpCsly36z1z3EZAOHvVPTdlgdjRjxctbRu1XKLZXcEOP3YqC5HDojmAtlZhcCwt4~Ih~eyTmkCCEAvQ12CM7xg__" },
+      { uri: john },
+      { uri: emily },
     ],
   },
   
@@ -121,11 +123,11 @@ export const chats = [
     message: "Babe, i saw this prompt and i think we should have a conversation about it.",
     sender: "me"
   },
-  {
-    id: 1,
-    message: "Babe, i saw this prompt and i think we should have a conversation about it.",
-    sender: "partner"
-  },
+  // {
+  //   id: 1,
+  //   message: "Babe, i saw this prompt and i think we should have a conversation about it.",
+  //   sender: "partner"
+  // },
 ]
 
 export const feedbacks = [
