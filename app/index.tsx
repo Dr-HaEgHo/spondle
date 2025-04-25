@@ -142,7 +142,7 @@ const Onboarding = () => {
             <Button
               title="Get Started"
               icon={<AntDesign name="arrowright" size={22} color="white"/>}
-              onPress={() => {router.replace("/(dashboard)/home/home")}}
+              onPress={() => {router.replace("/(auth)/signup/signup")}}
               />
           </View>
         </ScrollView>

@@ -83,7 +83,7 @@ const AboutYou = () => {
               width: "48%",
             }}
             label="First Name"
-            placeholder="Jossie Joe"
+            placeholder=""
           />
 
           <Input
@@ -91,13 +91,13 @@ const AboutYou = () => {
               width: "48%",
             }}
             label="Last Name"
-            placeholder="Jossie Joe"
+            placeholder=""
           />
         </View>
         <Input label="Email Address" placeholder="JossieJoe@gmail.com" />
-        <Input label="Phone Number" placeholder="Birmingham, United Kingdom" />
-        <PasswordInput label="Current Password" placeholder="......" />
-        <PasswordInput label="New Password" placeholder="......" />
+        <Input label="Phone Number" placeholder="" />
+        <PasswordInput label="Current Password" placeholder="************" />
+        <PasswordInput label="New Password" placeholder="************" />
       </ScrollView>
 
         <View style={styles.buttons}>

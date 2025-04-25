@@ -1,12 +1,13 @@
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import React from "react";
-import { Image, Platform } from "react-native";
+import { Image, Platform, TouchableOpacity } from "react-native";
 
 import { HapticTab } from "@/components/HapticTab";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import TabBarBackground from "@/components/ui/TabBarBackground";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
+import { AntDesign, Entypo } from "@expo/vector-icons";
 
 export default function AuthLayout() {
   const colorScheme = useColorScheme();
@@ -15,10 +16,20 @@ export default function AuthLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-     
+        headerLeft: () => (
+          <TouchableOpacity
+            style={{
+              marginLeft: 24,
+              position: "relative",
+            }}
+            onPress={() => router.back()}
+          >
+            <AntDesign name="arrowleft" size={24} color="black" />
+          </TouchableOpacity>
+        ),
         headerShadowVisible: false,
         headerTitle: "",
-        headerShown: false,
+        // headerShown: false,
         
         // tabBarButton: HapticTab,
         // tabBarBackground: TabBarBackground,

@@ -34,7 +34,7 @@ const InterestTopic = () => {
           headerShadowVisible: false,
         }}
       />
-      <SafeAreaView
+      <View
         style={[
           s.safeContainer,
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
@@ -47,14 +47,14 @@ const InterestTopic = () => {
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ScrollView style={s.container}>
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
                   router.back();
                 }}
               >
                 <AntDesign name="arrowleft" size={24} color="black" />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
                   Select Topic of interest
@@ -75,10 +75,12 @@ const InterestTopic = () => {
                   ))}
               </View>
 
+            </ScrollView>
+          </TouchableWithoutFeedback>
               <Button
                 title="Continue"
                 buttonStyle={{
-                  marginTop: 24,
+                  marginVertical: 24,
                   width: "100%",
                   alignSelf: "center",
                 }}
@@ -86,10 +88,8 @@ const InterestTopic = () => {
                   router.push("/(auth)/signup/invite-spouse");
                 }}
               />
-            </ScrollView>
-          </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </>
   );
 };

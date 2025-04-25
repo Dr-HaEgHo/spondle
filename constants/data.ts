@@ -597,11 +597,8 @@ export const profileData = [
 
 
 export const FamilySetup = [
-  { label: "Grandpa", value: "grandpa" },
-  { label: "Grandma", value: "grandma" },
-  { label: "Father", value: "father" },
-  { label: "Mother", value: "mother" },
-  { label: "Other", value: "other" },
+  { label: "Partnered", value: "partnered" },
+  { label: "Parenting", value: "parenting" },
 ];
 
 export const basicFeatures = [

@@ -5,10 +5,11 @@ export const s = StyleSheet.create({
   safeContainer: {
     display: "flex",
     flex: 1,
-    paddingHorizontal: 24
+    paddingHorizontal: 24,
+    paddingVertical: 18
   },
   container: {
-
+    paddingVertical: 0
   },
   headContent:{
     display :"flex",

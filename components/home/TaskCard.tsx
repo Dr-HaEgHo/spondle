@@ -50,7 +50,13 @@ export const TaskCard: React.FC<TodoCardProps> = ({
           <Text style={[styles.dateText, dateTextStyle]}>{date}</Text>
         </View>
         {/* Title */}
-        <Text style={[styles.title, titleStyle]}>{title}</Text>
+        <Text
+          numberOfLines={3}
+          ellipsizeMode="tail"
+          style={[styles.title, titleStyle]}
+        >
+          {title}
+        </Text>
       </View>
 
       {/* Avatars */}
@@ -75,7 +81,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     width: "48%",
     aspectRatio: 165 / 141,
-    maxWidth: 320,
+    maxHeight: 141,
     alignSelf: "center",
     justifyContent: "space-between",
   },
@@ -104,7 +110,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "400",
     color: "#FF4F00",
-    marginBottom: 16,
+
+    // marginBottom:,
   },
   avatars: {
     flexDirection: "row",

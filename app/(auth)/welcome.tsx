@@ -33,10 +33,13 @@ const Welcome = () => {
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
         ]}
       >
-        <ScrollView style={w.scroll} contentContainerStyle={{
-          justifyContent: "center"
-        }}>
-          <Image 
+        <ScrollView
+          style={w.scroll}
+          contentContainerStyle={{
+            justifyContent: "center",
+          }}
+        >
+          <Image
             source={require("@/assets/images/logo-hifi.png")}
             alt="logo"
             style={{
@@ -44,31 +47,28 @@ const Welcome = () => {
               width: 177,
               height: 30,
               resizeMode: "contain",
-              marginTop: 198
+              marginTop: 198,
             }}
           />
 
           <View style={w.headContent}>
-                          <ThemedText style={w.headerText}>Welcome to ParentCo</ThemedText>
-                          <ThemedText style={w.subText}>
-                          Have fun while being Productive
-                          </ThemedText>
-                        </View>
-          <View style={{
-            
-          }}>
-
-          <Button
-            title="Go to Home"
-            buttonStyle={{
-              marginTop: 10,
-              width: "100%",
-              alignSelf: "center",
-            }}
-            onPress={() => {
-              router.replace("/")
-            }}
-          />
+            <ThemedText style={w.headerText}>Welcome to ParentCo</ThemedText>
+            <ThemedText style={w.subText}>
+              Have fun while being Productive
+            </ThemedText>
+          </View>
+          <View style={{}}>
+            <Button
+              title="Go to Home"
+              buttonStyle={{
+                marginTop: 10,
+                width: "100%",
+                alignSelf: "center",
+              }}
+              onPress={() => {
+                router.replace("/(auth)/signin/login");
+              }}
+            />
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -83,9 +83,9 @@ const w = StyleSheet.create({
     display: "flex",
     flex: 1,
     paddingHorizontal: 24,
-    justifyContent: "center"
+    justifyContent: "center",
   },
-  scroll:{
+  scroll: {
     paddingHorizontal: 24,
     // backgroundColor: "#ff7200"
   },
@@ -95,7 +95,7 @@ const w = StyleSheet.create({
     gap: 8,
     marginTop: 34,
     marginBottom: 24,
-    alignItems: "center"
+    alignItems: "center",
   },
   headerText: {
     color: "black",

@@ -15,6 +15,10 @@ import { ChatBubble } from "@/components/chats/ChatBubble";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFindData } from "@/hooks/useFindData";
+import { SocialShareModal } from "@/components/prompt/SocialShareModal";
+import { useFonts } from "expo-font";
+import { Button } from "@/components/ui/Button";
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 const uri =
   "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745798400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=GdVdtes1zT8cUV6hzU~cMXgqb2mtSmLGsk7KbNPK4haY0WFXjymIjKMKJnPd5XZTq88RB2tm20NyUunnB6tKk9OqemUFRXhh7gCPBPw~Qq0RVZtY6bswJjN9u6JItOGMLbaqf-nVtjXt~jFI3aXTnl2hHeblyh9Bcg2bGrIuNiJrX~HowulHtO3PXaNP~txWmF~mDYX0ZgTzWHKUIyZlVUAQqx7LivYMf8TD9V73QASHjkNIOkv10RvLlrgDpS8IHHTzAdJDe9MqxEqas-ZLOb3OlMzRdShjzVvbR3xgkdt0ZTF~Lv7-nQrPdceWQs5rQNBKLQm4L9ZsziHaw3XiAQ__";
@@ -22,6 +26,16 @@ const uri =
 const Chat: React.FC = () => {
   const [message, setMessage] = useState("");
   const { chatTheme, chat } = useContext(GlobalContext);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const [fontsLoaded] = useFonts({
+    Roboto: require('@/assets/fonts/Roboto-Regular.ttf'), // 👈 path to your font file
+    'Roboto-Bold': require('@/assets/fonts/Roboto-Bold.ttf'), // (optional) if you have bold version
+  });
+
+  if (!fontsLoaded) {
+    return null; // or a loading spinner
+  }
 
   return (
     <>
@@ -108,6 +122,37 @@ const Chat: React.FC = () => {
           </TouchableOpacity>
         )}
 
+        <Button
+          title="Share with more people"
+          onPress={() => setModalVisible(true)}
+          variant="outline"
+          buttonStyle={{
+            paddingHorizontal: 7,
+            paddingVertical: 5,
+            marginHorizontal: "auto",
+            borderColor:chatThemes[chatTheme].sendButton,
+            marginBottom: 38,
+            flexDirection: "row-reverse",
+          }}
+          icon={
+            <MaterialCommunityIcons name="share-outline" size={20} color={chatThemes[chatTheme].sendButton} />
+          // <Image
+          //   source={require('@/assets/icons/share.png')}
+          //   style={{
+          //     width: 14,
+          //     height: 14,
+          //     resizeMode: "contain"
+          //   }}
+          // />
+        }
+          textStyle={{
+            fontSize: 8,
+            fontWeight: 400,
+            color:chatThemes[chatTheme].sendButton
+          }}
+        />
+
+
         {/* Input Field */}
         <View
           style={[
@@ -137,6 +182,12 @@ const Chat: React.FC = () => {
             {/* <Codicon name="codicon-save" size={30} color="#000" /> */}
           </TouchableOpacity>
         </View>
+        <SocialShareModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        shareTitle={chat?.title as unknown as string}
+        shareLink="https://example.com/article/social-share-modal"
+      />
       </View>
     </>
   );
@@ -149,7 +200,7 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: 30,
-    marginBottom: 52,
+    marginBottom: 36,
   },
   headerText: {
     color: "#fff",
@@ -208,7 +259,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: "center",
     marginHorizontal: 34,
-    marginBottom: 78,
+    marginBottom: 8,
   },
   nudgeButtonText: {
     color: "#fff",

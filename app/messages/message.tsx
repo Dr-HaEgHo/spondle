@@ -91,7 +91,7 @@ const Chat: React.FC = () => {
         </ScrollView>
 
         {/* Nudge Button */}
-        {chat?.chats && chat?.chats.length <= 1 && (
+        {/* {chat?.chats && chat?.chats.length <= 1 && (
           <TouchableOpacity
             style={[
               styles.nudgeButton,
@@ -102,7 +102,7 @@ const Chat: React.FC = () => {
               Nudge your partner to give a response
             </Text>
           </TouchableOpacity>
-        )}
+        )} */}
 
         {/* Input Field */}
         <View

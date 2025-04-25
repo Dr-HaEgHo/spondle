@@ -32,7 +32,7 @@ const FamilyProfile = () => {
           headerShadowVisible: false,
         }}
       />
-      <SafeAreaView
+      <View
         style={[
           s.safeContainer,
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
@@ -45,14 +45,14 @@ const FamilyProfile = () => {
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ScrollView style={s.container}>
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
                   router.back();
                 }}
               >
                 <AntDesign name="arrowleft" size={24} color="black" />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
                   Create your family Profile
@@ -87,7 +87,7 @@ const FamilyProfile = () => {
             </ScrollView>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </>
   );
 };

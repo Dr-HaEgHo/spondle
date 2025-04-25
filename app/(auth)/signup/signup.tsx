@@ -24,7 +24,7 @@ const Signup = () => {
     <>
       <Stack.Screen
         options={{
-          // headerShown: false,
+          headerShown: false,
           headerShadowVisible: false,
         }}
       />
