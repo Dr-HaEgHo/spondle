@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   View,
   Text,
@@ -91,7 +91,6 @@ const n = StyleSheet.create({
     // backgroundColor: "#f2f2f2",
     borderRadius: 16,
     paddingHorizontal: 12,
-    paddingVertical: 10,
     borderWidth: 1,
     borderColor: Colors['light'].borderGray
   },
@@ -99,6 +98,7 @@ const n = StyleSheet.create({
     flex: 1,
     color: "#000",
     fontSize: 16,
+    paddingVertical: 10,
   },
   icon: {
     marginLeft: 6,

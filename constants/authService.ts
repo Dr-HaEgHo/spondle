@@ -188,7 +188,7 @@ export const registerFamily = async (payload: RegisterFamilyPayload) => {
 
 export const inviteSpouse = async (payload: RegisterFamilyPayload) => {
   try {
-    const response = await axiosInstance.post("/family/register", payload);
+    const response = await axiosInstance.post("/invite-spouse", payload);
     if (response) {
       navigationService.navigate("/(auth)/signup/invite-spouse");
     }

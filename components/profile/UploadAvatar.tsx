@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react";
+import { FC, useState } from "react";
 import { View, Text, Image, TouchableOpacity, StyleSheet, Platform, ViewStyle } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { Button } from "../ui/Button";

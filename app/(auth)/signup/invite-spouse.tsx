@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Keyboard,
@@ -20,9 +20,72 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "@iconify/react";
 import { FileUploadInput } from "@/components/ui/FileUploadInput";
+import { useAuthStore } from "@/store/auth";
+import { forgotPassword } from "@/constants/authService";
+import { emailSchema } from "@/schemas";
+import { useFormik } from "formik";
+import Toast from "react-native-toast-message";
 
 const InvviteSpouse = () => {
   const colorScheme = useColorScheme();
+
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  // const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  const { setUserEmail } = useAuthStore();
+
+  // const  { login } = useAuthStore()
+
+  const onSubmit = async () => {
+    setLoading(true);
+    // console.log("Registration Successful:", values);
+    try {
+      const newUser = {
+        email: values.email.toLowerCase(),
+      };
+
+      const response = await forgotPassword(newUser);
+      console.log("Invite Sent, Successful:", response.user.email);
+      if (response) {
+        // setUserEmail(response.user.email)
+        Toast.show({
+          type: "Success", // 'success' | 'error' | 'info'
+          text1: "Invite Sent",
+          // text2: error.toString(),
+        });
+        router.push("/(auth)/forgot-password/confirm-email");
+      }
+      setLoading(false);
+    } catch (error: any) {
+      Toast.show({
+        type: "error", // 'success' | 'error' | 'info'
+        text1: "An Error Occured",
+        text2: error.toString(),
+      });
+      setLoading(false);
+      console.error("Error registering user:", error.msg);
+    }
+  };
+
+  const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
+    useFormik({
+      initialValues: {
+        email: "",
+      },
+      validationSchema: emailSchema,
+      onSubmit,
+    });
+
+  useEffect(() => {
+    if (values.email !== "" && !errors.email && loading === false) {
+      setFormButtonDisabled(true);
+    } else if (loading === true) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [values, errors, loading]);
 
   return (
     <>
@@ -62,22 +125,27 @@ const InvviteSpouse = () => {
 
               <View>
                 <Input
+                  id="email"
+                  value={values.email}
+                  onChangeText={handleChange("email")}
+                  error={errors.email}
+                  onBlur={handleBlur}
+                  touched={touched.email}
                   label="Email Address"
-                  placeholder="Jossiejoe@gmail.com"
+                  placeholder="JossieJoe@gmail.com"
                 />
               </View>
 
               <Button
-                title="Invite Spouse"
+                title={loading ? "Loading..." : "Invite Spouse"}
+                disabled={loading || !formButtonDisabled}
                 buttonStyle={{
                   marginTop: 24,
                   width: "100%",
                   alignSelf: "center",
                 }}
-                onPress={() => {
-                  router.push("/(auth)/signup/invite-family");
-                }}
-                />
+                onPress={() => {}}
+              />
               <Button
                 title="Skip"
                 variant="ghost"

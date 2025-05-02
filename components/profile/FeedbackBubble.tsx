@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowDown2, Smileys } from "iconsax-react-native";
-import React, { useContext } from "react";
+import { useContext } from "react";
 import {
   View,
   Text,

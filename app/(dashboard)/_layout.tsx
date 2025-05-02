@@ -1,5 +1,5 @@
 import { router, Tabs } from "expo-router";
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { Image, Platform, TouchableOpacity, View } from "react-native";
 
 import { HapticTab } from "@/components/HapticTab";

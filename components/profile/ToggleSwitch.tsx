@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/Colors';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, Switch, StyleSheet, TextStyle, ViewStyle } from 'react-native';
 
 interface ToggleSwitchProps {

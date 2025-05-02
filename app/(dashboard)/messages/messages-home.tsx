@@ -1,5 +1,5 @@
 import { View, Text, SafeAreaView, StyleSheet, FlatList, TouchableOpacity } from "react-native";
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import CategorySelector from "@/components/messages/CategorySelector";
 import { Colors } from "@/constants/Colors";
 import { LIST_DATA } from "@/constants/data";

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   View,
   Text,
@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 16,
     paddingHorizontal: 12,
-    paddingVertical: 10,
     borderWidth: 1,
     borderColor: Colors["light"].borderGray,
   },
@@ -74,9 +73,14 @@ const styles = StyleSheet.create({
     flex: 1,
     color: "#000",
     fontSize: 16,
+    paddingVertical: 10,
   },
   icon: {
     marginLeft: 8,
+    height: 30,
+    width: 30,
+    alignItems: "center",
+    justifyContent: "center"
   },
   inputError: {
     borderColor: "crimson",

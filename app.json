@@ -1,80 +1,19 @@
 {
-  "expo": {
-    "name": "parentco",
-    "slug": "parentco",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/new-splash.png",
-    "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/new-splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "ios": {
-      "supportsTablet": true,
-      "splash": {
-        "image": "./assets/images/new-splash.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#ffffff"
-      },
-      "bundleIdentifier": "com.teem.dev.ios.parentco",
-      "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      }
-    },
-    "android": {
-      "splash": {
-        "image": "./assets/images/new-splash.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#ff5400"
-      },
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/new-splash.png",
-        "backgroundColor": "#ff5400"
-      },
-      "package": "com.teem.dev.parentco"
-    },
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
-    },
-    "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#232323",
-          "image": "./assets/images/new-splash.png",
-          "dark": {
-            "image": "./assets/images/new-splash.png",
-            "backgroundColor": "#000000"
-          },
-          "imageWidth": "100%",
-          "resizeMode": "contain"
-        }
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true
-    },
-    "extra": {
-      "router": {
-        "origin": false
-      },
-      "eas": {
-        "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7"
-      }
-    },
-    "owner": "teem.dev",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/ee439c1a-b7de-4d35-af34-26c88eaab1c7"
     }
-  }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "constants/navigationService.ts",
+    "expo-env.d.ts",
+    "types"
+  ]
 }

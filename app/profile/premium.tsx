@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Entypo } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import {
   Image,
   ScrollView,

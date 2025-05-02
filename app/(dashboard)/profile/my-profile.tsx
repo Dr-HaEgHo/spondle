@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import React, { useState } from "react";
+import { useState } from "react";
 import LinkComponent from "@/components/profile/LinkComponent";
 import { profileData } from "@/constants/data";
 import { Colors } from "@/constants/Colors";

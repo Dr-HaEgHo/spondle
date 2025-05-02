@@ -1,5 +1,5 @@
 import { router, Stack } from "expo-router";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   Image,
   StyleSheet,

@@ -1,5 +1,5 @@
 import { countryList } from '@/constants/data';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, TextInput, FlatList, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 type Country = typeof countryList[number];
