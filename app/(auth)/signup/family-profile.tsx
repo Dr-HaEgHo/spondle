@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Keyboard,
@@ -20,9 +20,51 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "@iconify/react";
 import { FileUploadInput } from "@/components/ui/FileUploadInput";
+import { useAuthStore } from "@/store/auth";
+import { useFormik } from "formik";
+import { familyNameSchema } from "@/schemas";
 
 const FamilyProfile = () => {
   const colorScheme = useColorScheme();
+  const { setup, setFamilyName } = useAuthStore();
+
+  const [isDisabled, setIsDisabled] = useState<boolean>(false);
+  // const [name, setName] = useState<string>("");
+
+  // const handleContinue = (value: string) => {
+  //   setFamilyName(value);
+  //   router.push("/(auth)/signup/family-profile");
+  // };
+
+  const onSubmit = async () => {
+    setFamilyName(values.name);
+    router.push("/(auth)/signup/interest-topic");
+  };
+
+  const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
+    useFormik({
+      initialValues: {
+        name: "",
+      },
+      validationSchema: familyNameSchema,
+      onSubmit,
+    });
+
+  useEffect(() => {
+    if (values.name !== "" && !errors.name) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [values, errors]);
+
+  useEffect(() => {
+    if (values.name === "") {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [values]);
 
   return (
     <>
@@ -30,6 +72,17 @@ const FamilyProfile = () => {
         options={{
           // headerShown: false,
           headerShadowVisible: false,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                position: "relative",
+              }}
+              onPress={() => router.back()}
+            >
+              <AntDesign name="arrowleft" size={24} color="black" />
+            </TouchableOpacity>
+          ),
         }}
       />
       <View
@@ -58,7 +111,7 @@ const FamilyProfile = () => {
                   Create your family Profile
                 </ThemedText>
                 <ThemedText style={s.subText}>
-                Fill details to create a profile for your family
+                  Fill details to create a profile for your family
                 </ThemedText>
               </View>
 
@@ -68,6 +121,12 @@ const FamilyProfile = () => {
                   onFileSelect={(file) => console.log("Selected file:", file)}
                 />
                 <Input
+                  id="name"
+                  value={values.name}
+                  onChangeText={handleChange("name")}
+                  error={errors.name}
+                  onBlur={handleBlur}
+                  touched={touched.name}
                   label="Family Name"
                   placeholder="The Joes"
                 />
@@ -75,14 +134,13 @@ const FamilyProfile = () => {
 
               <Button
                 title="Continue"
+                disabled={isDisabled}
                 buttonStyle={{
                   marginTop: 24,
                   width: "100%",
                   alignSelf: "center",
                 }}
-                onPress={() => {
-                  router.push("/(auth)/signup/interest-topic");
-                }}
+                onPress={() => handleSubmit()}
               />
             </ScrollView>
           </TouchableWithoutFeedback>

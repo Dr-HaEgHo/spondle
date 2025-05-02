@@ -13,11 +13,15 @@ import { Colors } from "@/constants/Colors";
 type PasswordInputProps = TextInputProps & {
   label?: string;
   error?: string;
+  id: string;
+  touched: boolean;
 };
 
 export const PasswordInput: React.FC<PasswordInputProps> = ({
   label,
   error,
+  id,
+  touched,
   ...props
 }) => {
   const [hidden, setHidden] = useState(true);
@@ -28,6 +32,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
 
       <View style={[styles.inputWrapper, error && styles.inputError]}>
         <TextInput
+          id={id}
           style={styles.input}
           secureTextEntry={hidden}
           placeholderTextColor="#999"
@@ -40,7 +45,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
         </TouchableOpacity>
       </View>
 
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error ? <Text style={styles.errorText}>{error}</Text> : ""}
     </View>
   );
 };

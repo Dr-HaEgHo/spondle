@@ -9,7 +9,7 @@ export const s = StyleSheet.create({
     paddingVertical: 18
   },
   container: {
-    paddingVertical: 0
+    paddingBottom: 20
   },
   headContent:{
     display :"flex",

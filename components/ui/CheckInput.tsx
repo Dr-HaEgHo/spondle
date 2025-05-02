@@ -11,7 +11,7 @@ import {
 
 type Props = {
   // checked: boolean;
-  // onToggle: () => void;
+  onToggle: () => void;
   label: string;
   containerStyle?: ViewStyle;
   labelStyle?: TextStyle;
@@ -19,7 +19,7 @@ type Props = {
 
 export const CheckInput: React.FC<Props> = ({
   // checked,
-  // onToggle,
+  onToggle,
   label,
   containerStyle,
   labelStyle,
@@ -27,13 +27,14 @@ export const CheckInput: React.FC<Props> = ({
 
   const [checked, setChecked ] = useState(false);
 
-  const onToggle = () => {
-    setChecked(!checked)
+  const onToggleCheck = () => {
+    setChecked(!checked);
+    onToggle()
   }
   return (
     <TouchableOpacity
       style={[styles.wrapper, containerStyle]}
-      onPress={onToggle}
+      onPress={onToggleCheck}
       activeOpacity={0.8}
     >
       <View style={styles.checkbox}>

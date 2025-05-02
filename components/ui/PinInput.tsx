@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   TextInput,
@@ -15,6 +15,8 @@ type PinInputProps = {
   containerStyle?: ViewStyle;
   inputStyle?: TextStyle;
   inputProps?: TextInputProps;
+  pin? :any;
+  setPin?: any;
 };
 
 export const PinInput: React.FC<PinInputProps> = ({
@@ -24,6 +26,9 @@ export const PinInput: React.FC<PinInputProps> = ({
   containerStyle,
   inputStyle,
   inputProps,
+  pin,
+  setPin
+  
 }) => {
   const [values, setValues] = useState<string[]>(Array(length).fill(""));
   const inputsRef = useRef<Array<TextInput | null>>([]);
@@ -40,6 +45,8 @@ export const PinInput: React.FC<PinInputProps> = ({
     if (newValues.every((v) => v !== "") && onComplete) {
       onComplete(newValues.join(""));
     }
+
+    return values
   };
 
   const handleKeyPress = (e: any, index: number) => {
@@ -47,6 +54,12 @@ export const PinInput: React.FC<PinInputProps> = ({
       inputsRef.current[index - 1]?.focus();
     }
   };
+
+  useEffect(() => {
+    const pin = values.join('')
+    setPin(pin)
+    // console.log("these are the values: ", pin)
+  },[values])
 
   return (
     <View style={[styles.container, containerStyle]}>

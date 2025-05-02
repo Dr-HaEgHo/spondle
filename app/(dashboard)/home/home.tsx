@@ -24,12 +24,15 @@ import { TaskCard } from "@/components/home/TaskCard";
 import { PromptCard } from "@/components/home/PromptCard";
 import { chats, tasks } from "@/constants/data";
 import { GlobalContext } from "@/context/context";
+import { useAuthStore } from "@/store/auth";
 
 
 const Home = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, setSeeHeader } =
     useContext(GlobalContext);
+
+  const { userDetails } = useAuthStore()
 
   const handleChats = (data?: any, sel?: string) => {
     const result = {
@@ -66,7 +69,7 @@ const Home = () => {
       >
         <View style={styles.container}>
           <View style={s.headContent}>
-            <ThemedText style={s.headerText}>Prompt of the day</ThemedText>
+            <ThemedText style={s.headerText}>Prompt of the day, {userDetails.firstName}</ThemedText>
             <PromptCard
               onPress={() => {
                 handleChats();

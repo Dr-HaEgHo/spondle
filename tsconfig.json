@@ -12,6 +12,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
+    "constants/navigationService.ts",
     "expo-env.d.ts",
     "types"
   ]

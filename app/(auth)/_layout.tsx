@@ -41,15 +41,7 @@ export default function AuthLayout() {
           ),
         }}
       /> */}
-      <Tabs.Screen
-        name="family-type"
-        options={{
-          title: "Family Type",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
-          ),
-        }}
-      />
+    
     </Tabs>
   );
 }

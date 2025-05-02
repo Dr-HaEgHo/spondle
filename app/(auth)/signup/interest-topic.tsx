@@ -1,30 +1,121 @@
 import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   useColorScheme,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
-import { FileUploadInput } from "@/components/ui/FileUploadInput";
 import { CheckInput } from "@/components/ui/CheckInput";
-import { topics } from "@/constants/data";
+import { getTopicsNoAuth, registerFamily } from "@/constants/authService";
+import { addIdIfExists, removeIdIfExists } from "@/constants/functions";
+import { useAuthStore } from "@/store/auth";
+import * as SecureStore from 'expo-secure-store'
+import Toast from "react-native-toast-message";
 
 const InterestTopic = () => {
   const colorScheme = useColorScheme();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [topics, setTopics] = useState<any[] | null>([]);
+  const [selTopics, setSelTopics] = useState<string[]>([]);
+  const [disabled, setDisabled] = useState<boolean>(false);
+  const [sendLoading, setSendLoading] = useState<boolean>(false)
+
+  const { setup, userId, familyName, setSetup, setId } = useAuthStore();
+
+  const getTopics = async () => {
+    setLoading(true);
+    try {
+      const response = await getTopicsNoAuth();
+      if (response && response.topics) {
+        setTopics(response.topics);
+        console.log("these are the topics::::", response);
+      }
+
+      setLoading(false);
+    } catch (err) {
+      console.log("AXIOS ERROR::::::::::", err);
+      setLoading(false);
+    }
+  };
+
+  const getData = async () => {
+    const email = await SecureStore.getItemAsync("user-email");
+    email !== null ? setId(email) : null;
+  };
+
+  const handleRegister = async() => {
+    setSendLoading(true);
+    try{
+      const response = await registerFamily({
+        adminId: userId,
+        name: familyName,
+        setup: setup,
+        topics: selTopics
+      })
+      
+      if(response){
+        Toast.show({
+          type: "success", // 'success' | 'error' | 'info'
+          text1: "Family Registered",
+          // text2: 'please try again',
+        });
+        console.log("REGISTER RESPONSE::::::", response)
+        router.push("/(auth)/signup/invite-spouse");
+        setSendLoading(false);
+      }
+      
+    }
+    catch(err){
+      console.log();
+      console.log("REGISTER ERROR::::::", err)
+      Toast.show({
+        type: "error", // 'success' | 'error' | 'info'
+        text1: "An Erorr Occured",
+        // text2: 'please try again',
+      });
+      setSendLoading(false);
+    }
+  }
+
+  const handleToggleSelectTopics = (id: string) => {
+    if (selTopics.includes(id)) {
+      setSelTopics(() => {
+        return selTopics.includes(id)
+          ? selTopics.filter((item) => item !== id)
+          : selTopics;
+      });
+    } else {
+      setSelTopics([...selTopics, id]);
+    }
+  };
+
+  useEffect(() => {
+    console.log("TOPICS:::::::", selTopics, `user: ${userId}`, familyName, setup);
+    if (!selTopics.length) {
+      setDisabled(false);
+    } else {
+      setDisabled(true);
+    }
+  }, [selTopics]);
+
+  useEffect(() => {
+    getData(); // Always run this on mount
+
+    if(userId === ""){
+      getData();
+    }
+  }, []);
+
+  useEffect(() => {
+    getTopics();
+  }, []);
 
   return (
     <>
@@ -57,38 +148,52 @@ const InterestTopic = () => {
               </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Select Topic of interest
+                  Select Topic of interest 
                 </ThemedText>
                 <ThemedText style={s.subText}>
                   Select Topics you’ll like to see on parentCo
                 </ThemedText>
               </View>
 
-              <View style={{gap:28}}>
-                {topics &&
-                  topics.map((item: string, idx: number) => (
+              <View style={{ gap: 28 }}>
+                {loading === true ? (
+                  <View
+                    style={{
+                      backgroundColor: "#fff",
+                      flex: 1,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <ThemedText>Loading Topics</ThemedText>
+                  </View>
+                ) : topics ? (
+                  topics.map((item: any, idx: number) => (
                     <CheckInput
                       key={idx}
-                      label={item}
-                      // onToggle={() => {}}
+                      label={item.name}
+                      onToggle={() => handleToggleSelectTopics(item.id)}
                     />
-                  ))}
+                  ))
+                ) : (
+                  <View>
+                    <ThemedText>OOPS! No Data</ThemedText>
+                  </View>
+                )}
               </View>
-
             </ScrollView>
           </TouchableWithoutFeedback>
-              <Button
-                title="Continue"
-                buttonStyle={{
-                  marginVertical: 24,
-                  width: "100%",
-                  alignSelf: "center",
-                }}
-                onPress={() => {
-                  router.push("/(auth)/signup/invite-spouse");
-                }}
-              />
-        </KeyboardAvoidingView>
+          <Button
+            title={sendLoading ? "Loading..." : "Continue"}
+            disabled={sendLoading || !disabled}
+            buttonStyle={{
+              marginVertical: 24,
+              width: "100%",
+              alignSelf: "center",
+            }}
+            onPress={() => handleRegister()}
+          />
+        </KeyboardAvoidingView> 
       </View>
     </>
   );

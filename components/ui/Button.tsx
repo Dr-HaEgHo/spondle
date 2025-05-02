@@ -78,6 +78,9 @@ export const Button: React.FC<ButtonProps> = ({
         fullWidth && { width: "100%" },
         (disabled || loading) && styles.disabled,
         buttonStyle,
+        { 
+          opacity: disabled ? 0.3 : 1
+        }
       ]}
     >
       {loading ? (

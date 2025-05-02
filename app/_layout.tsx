@@ -4,17 +4,19 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "react-native-reanimated";
 
 import { useColorScheme } from "@/hooks/useColorScheme";
 import GlobalContextProvider from "@/context/context";
-import * as Notifications from 'expo-notifications';
-import { registerForPushNotificationsAsync } from '@/hooks/useNotification'; // path to your function
-
+import * as Notifications from "expo-notifications";
+import * as SecureStore from "expo-secure-store";
+import { registerForPushNotificationsAsync } from "@/hooks/useNotification"; // path to your function
+import Toast from "react-native-toast-message";
+import { useAuthStore } from "@/store/auth";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -27,30 +29,42 @@ Notifications.setNotificationHandler({
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
+  const token = SecureStore.getItem("parentco-token");
+
+  const { setUserEmail } = useAuthStore();
+
+  const [] = useState<string | null>(null);
 
   const notificationListener = useRef<any>();
   const responseListener = useRef<any>();
+
+  // const getToken = async () => {
+  //   const token = SecureStore.getItemAsync("parentco-token");
+  // };
 
   useEffect(() => {
     registerForPushNotificationsAsync();
 
     // Listener for foreground notifications
-    notificationListener.current = Notifications.addNotificationReceivedListener(notification => {
-      console.log('Notification received in foreground:', notification);
-    });
+    notificationListener.current =
+      Notifications.addNotificationReceivedListener((notification) => {
+        console.log("Notification received in foreground:", notification);
+      });
 
     // Listener for response when user taps on a notification
-    responseListener.current = Notifications.addNotificationResponseReceivedListener(response => {
-      console.log('User interacted with notification:', response);
-    });
+    responseListener.current =
+      Notifications.addNotificationResponseReceivedListener((response) => {
+        console.log("User interacted with notification:", response);
+      });
 
     return () => {
-      Notifications.removeNotificationSubscription(notificationListener.current);
+      Notifications.removeNotificationSubscription(
+        notificationListener.current
+      );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
   }, []);
@@ -66,7 +80,7 @@ export default function RootLayout() {
   }
 
   return (
-    <GlobalContextProvider >
+    <GlobalContextProvider>
       <ThemeProvider
         value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
       >
@@ -78,6 +92,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="+not-found" />
         </Stack>
+        <Toast />
         <StatusBar style="auto" />
       </ThemeProvider>
     </GlobalContextProvider>

@@ -22,6 +22,9 @@ type InputProps = TextInputProps & {
   inputStyle?: TextStyle;
   inputWrapperStyle?: ViewStyle;
   labelStyle?: TextStyle;
+  touched?: boolean;
+  id?: string
+  // handleChange: React.ChangeEventHandler<HTMLInputElement> | undefined
 };
 
 export const Input: React.FC<InputProps> = ({
@@ -34,6 +37,9 @@ export const Input: React.FC<InputProps> = ({
   inputStyle,
   inputWrapperStyle,
   labelStyle,
+  touched,
+  id,
+  // handleChange,
   ...props
 }) => {
   const [hide, setHide] = useState(secureText);
@@ -46,9 +52,11 @@ export const Input: React.FC<InputProps> = ({
         {leftIcon && <View style={n.icon}>{leftIcon}</View>}
 
         <TextInput
+          id={id}
           style={[n.input, inputStyle]}
           secureTextEntry={hide}
           placeholderTextColor="#999"
+          // onChangeText={handleChange}
           {...props}
         />
 
@@ -61,7 +69,7 @@ export const Input: React.FC<InputProps> = ({
         )}
       </View>
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      { error && <Text style={n.errorText}>{error}</Text>}
     </View>
   );
 };

@@ -59,7 +59,7 @@ const Welcome = () => {
           </View>
           <View style={{}}>
             <Button
-              title="Go to Home"
+              title="Go to Login"
               buttonStyle={{
                 marginTop: 10,
                 width: "100%",

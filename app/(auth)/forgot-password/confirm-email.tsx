@@ -1,13 +1,9 @@
 import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -18,15 +14,115 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
 import { PinInput } from "@/components/ui/PinInput";
 import { Colors } from "@/constants/Colors";
+import * as SecureStore from "expo-secure-store";
+import { resendOtp, verifyOtp } from "@/constants/authService";
+import Toast from "react-native-toast-message";
+import { useAuthStore } from "@/store/auth";
 
 const ConfirmEmail = () => {
   const colorScheme = useColorScheme();
+  // const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [disabled, setDisabled] = useState<boolean>(false);
+  const [pin, setPin] = useState<string | null>(null);
+  const [loadingResendOtp, setLoadingResendOtp] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [loadingEmail, setLoadingEmail] = useState<boolean>(false);
+  const [ isVerified, setIsVerified ] = useState<string>("false")
+  // const userEmail = SecureStore.getItemAsync('user-email');
+
+  const { setId, userEmail,  } = useAuthStore.getState();
+
+  const deleteData = async () => {
+    // await SecureStore.deleteItemAsync("user-email");
+    // setUserEmail(null);
+
+    // router.replace("/(auth)/signup/signup");
+    router.back();
+  };
+
+  const resendCode = async () => {
+    setLoadingResendOtp(true);
+    // console.log(userEmail)
+    if (userEmail === null) {
+      return;
+    }
+    try {
+      const response = await resendOtp({ email: userEmail });
+      if (response) {
+        Toast.show({
+          type: "success", // 'success' | 'error' | 'info'
+          text1: "OTP Sent!",
+          text2: "please check your email",
+        });
+      }
+      setLoadingResendOtp(false);
+      console.log("response go resend: ", response);
+    } catch (error) {
+      setLoadingResendOtp(false);
+      Toast.show({
+        type: "error", // 'success' | 'error' | 'info'
+        text1: "OOPS! An Error Occured",
+        text2: "please try again",
+      });
+      console.log("AxiosError", error);
+    }
+  };
+
+  const verifyMail = async () => {
+    setLoading(true);
+    if (userEmail === "" || pin === null || pin.length < 4) {
+      return;
+    }
+
+    console.log("this is the code and email: ", `${pin} :::::: ${userEmail.toLowerCase()} `)
+
+    const data = {
+      code: parseInt(pin), 
+      email: userEmail.toLowerCase(),
+    }
+    
+    try {
+      const response = await verifyOtp(data);
+      
+      if (response) {
+        Toast.show({
+          type: "success", // 'success' | 'error' | 'info'
+          text1: "Email Verified!",
+          // text2: 'please try again',
+        });
+        
+        console.log("AXOIS SUCCESS:::::", response)
+        // await SecureStore.setItemAsync("verified", "true")
+        await SecureStore.setItemAsync("userId", response?.userId)
+        setId(response?.userId)
+        setLoading(false);
+        router.push("/(auth)/forgot-password/new-password");
+      }
+    } catch (error) {
+      setLoading(false);
+      Toast.show({
+        type: "error", // 'success' | 'error' | 'info'
+        text1: "OOPS!, An Error Occured",
+        text2: "please try again",
+      });
+      console.log("AXIOS ERROR::::", error)
+    } 
+  };
+
+  useEffect(() => {
+    console.log("this is the  pin oh: ", pin);
+    if (pin === null || pin.length < 4) {
+      setDisabled(true);
+    } else {
+      setDisabled(false);
+    }
+  }, [pin]); 
 
   return (
     <>
+      {}
       <Stack.Screen
         options={{
           // headerShown: false,
@@ -48,59 +144,65 @@ const ConfirmEmail = () => {
             <ScrollView style={s.container}>
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Confirm Email Address
+                  Confirm Email Address 
                 </ThemedText>
-                <View style={{flexDirection: "row", gap:1}}>
+                <View style={{ flexDirection: "row", gap: 1 }}>
                   <ThemedText style={[s.subText]}>
-                    A code has been sent to
+                    A code has been sent to{" "}
                   </ThemedText>
-                  <TouchableOpacity>
-                    <ThemedText style={[s.subText, { color: Colors["light"].primary}]}>
-                      Jojoe@gmail.com
+                  {loadingEmail ? (
+                    <ThemedText style={{ textAlign: "center", marginTop: 20 }}>
+                      Fetching email...
                     </ThemedText>
-                  </TouchableOpacity>
+                  ) : (
+                    <TouchableOpacity onPress={deleteData}>
+                      <ThemedText
+                        style={[s.subText, { color: Colors["light"].primary }]}
+                      >
+                        {userEmail ?? "No email found"}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </View>
 
               <View>
-                <PinInput
-
-                />
+                <PinInput pin={pin} setPin={setPin} />
               </View>
 
               <Button
-                title="Proceed"
+                disabled={disabled || loading}
+                title={loading ? "Loading..." : "Proceed"}
                 buttonStyle={{
                   marginTop: 24,
                   width: "100%",
                   alignSelf: "center",
                 }}
-                onPress={() => {
-                  router.push("/(auth)/forgot-password/new-password");
-                }}
+                onPress={verifyMail}
               />
 
               <View>
-                <ThemedText style={{
-                  fontSize: 16,
-                  fontWeight: 500,
-                  color: "#353535",
-                  textAlign: "center",
-                  marginTop: 20
-                }}>
+                <ThemedText
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 500,
+                    color: "#353535",
+                    textAlign: "center",
+                    marginTop: 20,
+                  }} 
+                >
                   Didn't receive code?
                 </ThemedText>
-                  <Button
+                <Button
                   variant="ghost"
-                    title="Resend Code"
-                    buttonStyle={{
-                      marginTop: 14,
-                      width: "100%",
-                      alignSelf: "center",
-                    }}
-                    onPress={() => {
-                    }}
-                  />
+                  title={loadingResendOtp === true ? "loading..." : "Resend Code"}
+                  buttonStyle={{
+                    marginTop: 14,
+                    width: "100%",
+                    alignSelf: "center",
+                  }}
+                  onPress={resendCode}
+                />
               </View>
             </ScrollView>
           </TouchableWithoutFeedback>

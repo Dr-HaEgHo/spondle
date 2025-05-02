@@ -54,16 +54,13 @@ const InvviteSpouse = () => {
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity> */}
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>
-                  Invite Spouse
-                </ThemedText>
+                <ThemedText style={s.headerText}>Invite Spouse</ThemedText>
                 <ThemedText style={s.subText}>
-                Invite your spouse to use ParentCo
+                  Invite your spouse to use ParentCo
                 </ThemedText>
               </View>
 
               <View>
-              
                 <Input
                   label="Email Address"
                   placeholder="Jossiejoe@gmail.com"
@@ -74,6 +71,17 @@ const InvviteSpouse = () => {
                 title="Invite Spouse"
                 buttonStyle={{
                   marginTop: 24,
+                  width: "100%",
+                  alignSelf: "center",
+                }}
+                onPress={() => {
+                  router.push("/(auth)/signup/invite-family");
+                }}
+                />
+              <Button
+                title="Skip"
+                variant="ghost"
+                buttonStyle={{
                   width: "100%",
                   alignSelf: "center",
                 }}

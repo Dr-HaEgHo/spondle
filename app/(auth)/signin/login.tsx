@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Keyboard,
@@ -19,10 +19,95 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "@iconify/react";
-
+import { useFormik } from "formik";
+import { loginSchema } from "@/schemas";
+import { loginUser } from "@/constants/authService";
+import { useAuthStore } from "@/store/auth";
+import Toast from "react-native-toast-message";
+import * as SecureStore from 'expo-secure-store'
 
 const Signin = () => {
   const colorScheme = useColorScheme();
+
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [token, setToken] = useState<string>("")
+  // const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  const { login, setUserEmail,  } = useAuthStore();
+
+  
+
+  const onSubmit = async () => {
+    setLoading(true);
+    setUserEmail(values.email)
+    // console.log("Registration Successful:", values);
+    try {
+      const newUser = {
+        email: values.email.toLowerCase(),
+        password: values.password,
+      };
+
+      const response = await loginUser(newUser);
+      console.log("Login Successful:", response);
+      if (response) {
+        const username = response.user;
+
+        login(username.email, response.user);
+        router.replace('/(dashboard)/home/home');
+        Toast.show({
+          type: "success", // 'success' | 'error' | 'info'
+          text1: "Login Successful",
+          // text2: error.toString(),
+        });
+
+      }
+      // router.push("/(auth)/confirm-email");
+      setLoading(false);
+    } catch (error: any) { 
+      setLoading(false);
+      console.error("Error registering user:", error);
+      
+      Toast.show({
+        type: "error", // 'success' | 'error' | 'info'
+        text1: "OOPS!, An Error Occured",
+        text2: error.toString(),
+      });
+      if(error.toString() === "Error: Email address is not verified"){
+        router.push("/(auth)/confirm-email")
+      }
+
+    }
+  };
+
+  const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
+    useFormik({
+      initialValues: {
+        email: "",
+        password: "",
+      },
+      validationSchema: loginSchema,
+      onSubmit,
+    });
+
+  useEffect(() => {
+    if (
+      values.email !== "" &&
+      values.password !== "" &&
+      !errors.email &&
+      !errors.password &&
+      loading === false
+    ) {
+      setFormButtonDisabled(true);
+    } else if (loading === true) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [values, errors, loading]);
+
+
+
 
   return (
     <>
@@ -46,67 +131,111 @@ const Signin = () => {
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ScrollView style={s.container}>
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>
-                  Welcome Back
-                </ThemedText>
+                <ThemedText style={s.headerText}>Welcome Back</ThemedText>
                 <ThemedText style={s.subText}>
                   We're glad to have you back
                 </ThemedText>
               </View>
 
               <View>
-                <Input label="Email Address" placeholder="JossieJoe@gmail.com" />
-                <PasswordInput label="Password" placeholder="......" />
-                <TouchableOpacity onPress={() => {router.replace('/(auth)/forgot-password/reset-password')}}>
+                <Input
+                  id="email"
+                  value={values.email}
+                  onChangeText={handleChange("email")}
+                  error={errors.email}
+                  onBlur={handleBlur}
+                  touched={touched.email}
+                  label="Email Address"
+                  placeholder="JossieJoe@gmail.com"
+                />
+                <PasswordInput
+                  id="password"
+                  value={values.password}
+                  onChangeText={handleChange("password")}
+                  touched={touched.password as boolean}
+                  error={errors.password}
+                  onBlur={handleBlur}
+                  label="Password"
+                  placeholder="......"
+                />
+                <TouchableOpacity
+                  onPress={() =>
+                    router.push("/(auth)/forgot-password/reset-password")
+                  }
+                >
                   <ThemedText style={s.forgotPwd}>Forgot Password?</ThemedText>
                 </TouchableOpacity>
               </View>
 
-              <Button title="Sign in" buttonStyle={{
-                marginTop:24,
-                width: "100%",
-                alignSelf: "center"
-              }}
-              onPress={() => {
-                router.push('/(dashboard)/home/home')
-              }}
+              <Button
+                title={loading ? "Loading..." : "Sign in"}
+                disabled={loading || !formButtonDisabled}
+                onPress={() => handleSubmit()}
+                buttonStyle={{
+                  marginTop: 24,
+                  width: "100%",
+                  alignSelf: "center",
+                }}
+                //
               />
 
               <View style={s.orLine}>
-                <View style={s.line}/>
+                <View style={s.line} />
                 <ThemedText style={s.or}>or</ThemedText>
-                <View style={s.line}/>
+                <View style={s.line} />
               </View>
 
-              <View style={{gap: 24}}>   
-                <Button title="Login With Google" variant="outline" buttonStyle={{
-                  paddingVertical: 12,
-                  width: "100%"
-                }}
-                textStyle={{
-                  fontWeight: 500,
-                }}
-                iconFront={<Image source={require("@/assets/images/google.png")} alt="" width={24} height={24} />}
+              <View style={{ gap: 24 }}>
+                <Button
+                  title="Login With Google"
+                  variant="outline"
+                  buttonStyle={{
+                    paddingVertical: 12,
+                    width: "100%",
+                  }}
+                  textStyle={{
+                    fontWeight: 500,
+                  }}
+                  iconFront={
+                    <Image
+                      source={require("@/assets/images/google.png")}
+                      alt=""
+                      width={24}
+                      height={24}
+                    />
+                  }
                 />
-                <Button title="Login With Google" variant="outline" buttonStyle={{
-                  paddingVertical: 12,
-                  width: "100%"
-                }} 
-                textStyle={{
-                  fontWeight: 500
-                }}
-                iconFront={<Image source={require("@/assets/images/apple.png")} alt="" width={24} height={24} />}
+                <Button
+                  title="Login With Apple"
+                  variant="outline"
+                  buttonStyle={{
+                    paddingVertical: 12,
+                    width: "100%",
+                  }}
+                  textStyle={{
+                    fontWeight: 500,
+                  }}
+                  iconFront={
+                    <Image
+                      source={require("@/assets/images/apple.png")}
+                      alt=""
+                      width={24}
+                      height={24}
+                    />
+                  }
                 />
               </View>
 
               <View style={s.cta}>
                 <ThemedText style={s.question}>New to ParentCo?</ThemedText>
-                <TouchableOpacity onPress={() => {router.replace('/(auth)/signup/signup')}}>
-                <ThemedText style={s.ctaText}>Sign up</ThemedText>
-
+                <TouchableOpacity
+                  onPress={() => {
+                    router.replace("/(auth)/signup/signup");
+                  }}
+                >
+                  <ThemedText style={s.ctaText}>Sign up</ThemedText>
                 </TouchableOpacity>
               </View>
-
             </ScrollView>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
