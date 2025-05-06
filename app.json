@@ -28,5 +28,10 @@
     "url": "https://u.expo.dev/ee439c1a-b7de-4d35-af34-26c88eaab1c7"
   },
   "android": {},
-  "ios": {}
+  "ios": {},
+  "expo": {
+    "android": {
+      "package": "com.teem.dev.parentco"
+    }
+  }
 }

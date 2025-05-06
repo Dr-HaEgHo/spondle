@@ -33,6 +33,7 @@ import { usePromptStore } from "@/store/prompts";
 import { getDailyPrompt } from "@/constants/promptService";
 import EmptyState from "@/components/ui/EmptyState";
 import { useTaskStore } from "@/store/tasks";
+import { getUserTasks } from "@/constants/taskService";
 
 const Home = () => {
   const colorScheme = useColorScheme();
@@ -48,7 +49,7 @@ const Home = () => {
   const { userProfile } = useAuthStore();
   const { setPromptId } = usePromptStore();
 
-  const { upcomingTasks } = useTaskStore()
+  const { upcomingTasks, setUpcomingTasks } = useTaskStore()
 
   // STATES======================================
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
@@ -103,12 +104,15 @@ const Home = () => {
   const fetchTasks = async () => {
     setLoadingPrompt(true);
     try {
-      const res = await getDailyPrompt();
+      const res = await getUserTasks();
+      if(res){
+        setUpcomingTasks(res.tasks)
+      }
       setLoadingPrompt(false);
     } catch (err) {
       Toast.show({
         type: "error",
-        text1: "Error Loaging Daily Prompt",
+        text1: "Error Loading tasks",
       });
       setLoadingPrompt(false);
     }
@@ -116,6 +120,7 @@ const Home = () => {
 
   useEffect(() => {
     fetchDailyPrompt();
+    fetchTasks()
   }, []);
 
   return (

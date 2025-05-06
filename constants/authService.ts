@@ -228,20 +228,3 @@ export const getUserProfile = async () => {
     throw new Error(error?.response?.data?.message || "Verification Failed");
   }
 };
-
-
-
-// TASKS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
-export const getUserTasks = async () => {
-  try {
-    const response = await axiosInstance.get("/prompt/daily");
-    return response.data;
-  } catch (error: any) {
-    console.log(
-      "Verification Failed:",
-      error?.response?.data || error?.message
-    );
-    throw new Error(error?.response?.data?.message || "Error Fetching Prompts");
-  }
-};

@@ -5,57 +5,18 @@ import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import Toast from "react-native-toast-message";
 
-// PROMPTS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-export const getDailyPrompt = async () => {
+// TASKS ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+export const getUserTasks = async () => {
   try {
-    const response = await axiosInstance.get("/prompt/daily");
+    const response = await axiosInstance.get("/user/tasks");
     return response.data;
   } catch (error: any) {
     console.log(
       "Verification Failed:",
       error?.response?.data || error?.message
     );
-    throw new Error(error?.response?.data?.msg);
-  }
-};
-
-export const getPrompts = async () => {
-  try {
-    const response = await axiosInstance.get("/prompts");
-    return response.data;
-  } catch (error: any) {
-    console.log(
-      "Verification Failed:",
-      error?.response?.data || error?.message
-    );
-    throw new Error(error?.response?.data?.msg);
-  }
-};
-
-
-export const getPromptById = async (id:string) => {
-  try {
-    const response = await axiosInstance.get(`/prompts/${id}`);
-    return response.data;
-  } catch (error: any) {
-    console.log(
-      "Verification Failed:",
-      error?.response?.data || error?.message
-    );
-    throw new Error(error?.response?.data?.msg || "Error Fetching Prompt");
-  }
-};
-
-export const getTopics = async () => {
-  try {
-    const response = await axiosInstance.get(`/topics`);
-    return response.data;
-  } catch (error: any) {
-    console.log(
-      "Verification Failed:",
-      error?.response?.data || error?.message
-    );
-    throw new Error(error?.response?.data?.msg || "Error Fetching Topics");
+    throw new Error(error?.response?.data?.message || "Error Fetching Prompts");
   }
 };
