@@ -1,5 +1,5 @@
 import { i } from "@/assets/styles/index.styles";
-import {Button} from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
@@ -13,12 +13,29 @@ import {
   Text,
   View,
 } from "react-native";
-import AntDesign from '@expo/vector-icons/AntDesign';
+import AntDesign from "@expo/vector-icons/AntDesign";
+import * as SecureStore from "expo-secure-store";
 
 const screenWidth = Dimensions.get("window").width;
 
 const Onboarding = () => {
   const colorScheme = useColorScheme();
+
+  // const getToken = async () => {
+  //   const token = await SecureStore.getItemAsync("parentco-token");
+
+  //   console.log("this is our secure token:::::", token);
+
+  //   if (token) {
+  //     router.replace("/(dashboard)/home/home");
+  //   } else {
+  //     router.replace("/(auth)/signin/login");
+  //   }
+  // };
+
+  useEffect(() => {
+    // getToken();
+  }, []);
 
   return (
     <>
@@ -123,7 +140,7 @@ const Onboarding = () => {
                 marginBottom: 22,
               }}
               maskElement={
-                <Text 
+                <Text
                   style={[i.gradientPara, { backgroundColor: "transparent" }]}
                 >
                   bond between you and your partner
@@ -141,9 +158,11 @@ const Onboarding = () => {
 
             <Button
               title="Get Started"
-              icon={<AntDesign name="arrowright" size={22} color="white"/>}
-              onPress={() => {router.replace("/(auth)/signup/signup")}}
-              />
+              icon={<AntDesign name="arrowright" size={22} color="white" />}
+              onPress={() => {
+                router.replace("/(auth)/signup/signup");
+              }}
+            />
           </View>
         </ScrollView>
       </SafeAreaView>
