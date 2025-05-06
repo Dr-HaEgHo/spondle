@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   FlatList,
   Image,
@@ -25,33 +25,98 @@ import { PromptCard } from "@/components/home/PromptCard";
 import { chats, tasks } from "@/constants/data";
 import { GlobalContext } from "@/context/context";
 import { useAuthStore } from "@/store/auth";
-
+import { PromptCardLoader } from "@/components/home/PromptCardLoader";
+import { Colors } from "@/constants/Colors";
+import { TaskCardLoader } from "@/components/home/TaskCardLoader";
+import Toast from "react-native-toast-message";
+import { usePromptStore } from "@/store/prompts";
+import { getDailyPrompt } from "@/constants/promptService";
+import EmptyState from "@/components/ui/EmptyState";
+import { useTaskStore } from "@/store/tasks";
 
 const Home = () => {
   const colorScheme = useColorScheme();
-  const { setChat, setChatTheme, setTopics, setSeeHeader } =
-    useContext(GlobalContext);
+  const {
+    setChat,
+    setChatTheme,
+    setTopics,
+    setSeeHeader,
+    loadingProfile,
+    setLoadingProfile,
+  } = useContext(GlobalContext);
 
-  const { userDetails } = useAuthStore()
+  const { userProfile } = useAuthStore();
+  const { setPromptId } = usePromptStore();
 
-  const handleChats = (data?: any, sel?: string) => {
-    const result = {
-      id: 1,
-      selector: "prompt-001",
-      title: "What’s one fun activity we can do this weekend?",
-      tag: "Family Bonding",
-      image: require("@/assets/images/lego.png"),
-      colors: {
-        bg: "#EEF6FF",
-        title: "#6275B0",
-        tag: "#9CA3AF",
-        tagBg: "white",
-      },
-      chats,
-    };
-    setChat(result);
-    setChatTheme(0)
+  const { upcomingTasks } = useTaskStore()
+
+  // STATES======================================
+  const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
+  const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
+
+  // const handleChats = (data?: any, sel?: string) => {
+  //   const result = {
+  //     id: 1,
+  //     selector: "prompt-001",
+  //     title: "What’s one fun activity we can do this weekend?",
+  //     tag: "Family Bonding",
+  //     image: require("@/assets/images/lego.png"),
+  //     colors: {
+  //       bg: "#EEF6FF",
+  //       title: "#6275B0",
+  //       tag: "#9CA3AF",
+  //       tagBg: "white",
+  //     },
+  //     chats,
+  //   };
+  //   setChat(result);
+  //   setChatTheme(0);
+  // };
+
+  const handlePromptId = (id: string) => {
+    if (!id) {
+      return;
+    }
+    setPromptId(id);
   };
+  const { dailyPrompt, setDailyPrompt } = usePromptStore();
+
+  const fetchDailyPrompt = async () => {
+    setLoadingPrompt(true);
+    try {
+      const res = await getDailyPrompt();
+      // console.log("DAILY PROMPT SUCCESS:::::::::", res)
+      if (res) {
+        setDailyPrompt(res.prompt);
+      }
+      setLoadingPrompt(false);
+    } catch (err) {
+      Toast.show({
+        type: "error",
+        text1: "Error Loading Daily Prompt",
+      });
+      // console.log("DAILY PROMPT SUCCESS:::::::::", err)
+      setLoadingPrompt(false);
+    }
+  };
+
+  const fetchTasks = async () => {
+    setLoadingPrompt(true);
+    try {
+      const res = await getDailyPrompt();
+      setLoadingPrompt(false);
+    } catch (err) {
+      Toast.show({
+        type: "error",
+        text1: "Error Loaging Daily Prompt",
+      });
+      setLoadingPrompt(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDailyPrompt();
+  }, []);
 
   return (
     <>
@@ -61,64 +126,114 @@ const Home = () => {
           headerShadowVisible: false,
         }}
       />
-      <View
-        style={[
-          styles.safeContainer,
-          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
-        ]}
-      >
-        <View style={styles.container}>
-          <View style={s.headContent}>
-            <ThemedText style={s.headerText}>Prompt of the day, {userDetails.firstName}</ThemedText>
-            <PromptCard
-              onPress={() => {
-                handleChats();
-                router.push("/(chat)/chat");
-              }}
-              backgroundImage={require("@/assets/images/lego.png")}
-              backgroundColor="#8959C6"
-              question="What’s one fun activity we can do this weekend?"
-              // backgroundImage={require("@/assets/images/logo-hifi.png")} // Add your icon or use any local/remote image
-            />
-          </View>
+      {loadingProfile ? (
+        //  General Loader
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: Colors["light"].background,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <ThemedText
+            style={{
+              color: Colors["light"].borderGray,
+            }}
+          >
+            Loading...
+          </ThemedText>
+        </View>
+      ) : (
+        <View
+          style={[
+            styles.safeContainer,
+            { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
+          ]}
+        >
+          <View style={styles.container}>
+            <View style={s.headContent}>
+              <ThemedText style={s.headerText}>
+                Prompt of the day, {userProfile?.firstName}
+              </ThemedText>
+              {loadingPrompt ? (
+                <PromptCardLoader />
+              ) : dailyPrompt === null ? (
+                <View>
+                  <ThemedText>Error Loading Prompt</ThemedText>
+                </View>
+              ) : (
+                <PromptCard
+                  onPress={() => {
+                    handlePromptId(dailyPrompt.id);
+                    router.push("/(chat)/chat");
+                  }}
+                  backgroundImage={dailyPrompt.topic.imgUrl}
+                  backgroundColor={dailyPrompt.topic.bgColour}
+                  question={dailyPrompt.question}
+                  questionStyle={{
+                    color: dailyPrompt.topic.colour,
+                  }}
+                  tag={
+                    dailyPrompt.topic.name.charAt(0).toUpperCase() +
+                    dailyPrompt.topic.name.slice(1).toLowerCase()
+                  }
+                  tagStyle={{
+                    backgroundColor: dailyPrompt.topic.colour,
+                  }}
+                  // backgroundImage={require("@/assets/images/logo-hifi.png")} // Add your icon or use any local/remote image
+                />
+              )}
+            </View>
 
-          <View style={s.flatContent}>
-            <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText>
-            <ThemedText style={s.subText}>
-              Quick overview of important upcoming tasks
-            </ThemedText>
-            <View style={{ flex: 1, marginTop: 24 }}>
-              <FlatList
-                data={tasks}
-                numColumns={2}
-                // style={{flex:1}}
-                columnWrapperStyle={{
-                  justifyContent: "space-between", // or 'flex-start' with margins
-                  gap: 12, // optional if supported (RN 0.71+)
-                  marginBottom: 16,
-                  flex: 1, // vertical gap
-                  // backgroundColor: "pink"
-                }}
-                scrollEnabled={true}
-                keyExtractor={(_, idx: number) => idx.toString()}
-                contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => (
-                  <TaskCard
-                    title={item.title}
-                    tag={item.tag}
-                    date={item.date}
-                    tagStyle={{ backgroundColor: item.colors.tag }}
-                    tagTextStyle={{ color: item.colors.tagText }}
-                    containerStyle={{ backgroundColor: item.colors.bg }}
-                    titleStyle={{ color: item.colors.title }}
-                    avatars={item.avatars}
+            <View style={s.flatContent}>
+              <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText>
+              <ThemedText style={s.subText}>
+                Quick overview of important upcoming tasks
+              </ThemedText>
+              <View style={{ flex: 1, marginTop: 24 }}>
+                {upcomingTasks === null ? (
+                  <EmptyState />
+                ) : (
+                  <FlatList
+                    data={tasks}
+                    numColumns={2}
+                    // style={{flex:1}}
+                    columnWrapperStyle={{
+                      justifyContent: "space-between", // or 'flex-start' with margins
+                      gap: 12, // optional if supported (RN 0.71+)
+                      marginBottom: 16,
+                      flex: 1, // vertical gap
+                      // backgroundColor: "pink"
+                    }}
+                    scrollEnabled={true}
+                    keyExtractor={(_, idx: number) => idx.toString()}
+                    contentContainerStyle={styles.flatContainer}
+                    renderItem={({ item }) => (
+                      <>
+                        {loadingTasks ? (
+                          <TaskCardLoader />
+                        ) : (
+                          <TaskCard
+                            title={item.title}
+                            tag={item.tag}
+                            date={item.date}
+                            tagStyle={{ backgroundColor: item.colors.tag }}
+                            tagTextStyle={{ color: item.colors.tagText }}
+                            containerStyle={{ backgroundColor: item.colors.bg }}
+                            titleStyle={{ color: item.colors.title }}
+                            avatars={item.avatars}
+                          />
+                        )}
+                      </>
+                    )}
                   />
                 )}
-              />
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      )}
     </>
   );
 };

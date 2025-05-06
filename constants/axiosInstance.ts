@@ -3,6 +3,7 @@ import * as SecureStore from "expo-secure-store";
 // import { useAuthStore } from '@/store/useAuth';
 import { useAuthStore } from '@/store/auth';
 import navigationService from '@/constants/navigationService';
+import Toast from 'react-native-toast-message';
 
 
 
@@ -48,7 +49,11 @@ axiosInstance.interceptors.response.use(
       // Handle unauthorized or forbidden responses
       console.log('Unauthorized or Forbidden', error.response.data);
       logout();
-      navigationService.replace('/(auth)/signup')
+      navigationService.replace('/(auth)/signin/login')
+      Toast.show({
+        type: "error",
+        text1: "session expired, please login"
+      })
 
     }
     return Promise.reject(error);

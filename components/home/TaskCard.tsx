@@ -73,7 +73,7 @@ export const TaskCard: React.FC<TodoCardProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create({ 
   card: {
     backgroundColor: "#FFE6DB",
     paddingTop: 6,

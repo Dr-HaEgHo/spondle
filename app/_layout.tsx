@@ -23,6 +23,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
+    shouldShowBanner: false,
+    shouldShowList: false
   }),
 });
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -39,8 +41,8 @@ export default function RootLayout() {
 
   const [] = useState<string | null>(null);
 
-  const notificationListener = useRef<any>();
-  const responseListener = useRef<any>();
+  const notificationListener = useRef<any>(null);
+  const responseListener = useRef<any>(null);
 
   // const getToken = async () => {
   //   const token = SecureStore.getItemAsync("parentco-token");
@@ -75,9 +77,26 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
+  useEffect(() => {
+    console.log("this is our secure token:::::", token)
+
+    if(!loaded){
+      return;
+    }
+
+    if(token){
+      router.replace('/(dashboard)/home/home')
+    }else{
+      router.replace('/(auth)/signin/login')
+    }
+    
+  }, [token, loaded]);
+
   if (!loaded) {
     return null;
   }
+
+
 
   return (
     <GlobalContextProvider>

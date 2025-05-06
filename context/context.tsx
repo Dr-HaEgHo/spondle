@@ -48,6 +48,8 @@ interface ContextProps {
   setTopics: Dispatch<SetStateAction<any[] | null>>;
   seeHeader: string;
   setSeeHeader: Dispatch<SetStateAction<string>>
+  loadingProfile: boolean,
+  setLoadingProfile: Dispatch<SetStateAction<boolean>>;
 }
 
 export const GlobalContext = createContext<ContextProps>({
@@ -60,7 +62,9 @@ export const GlobalContext = createContext<ContextProps>({
   topics: null,
   setTopics: (): any[] | null => null,
   seeHeader: "",
-  setSeeHeader: () : string => ""
+  setSeeHeader: () : string => "",
+  loadingProfile: false,
+  setLoadingProfile: () : boolean => false,
 });
 
 const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -70,7 +74,8 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [chat, setChat] = useState<chat | null>(null);
   const [topics, setTopics] = useState<any[] | null>(null);
   const [seeHeader, setSeeHeader] = useState<string>("");
-
+  const  [loadingProfile, setLoadingProfile ] = useState<boolean>(false)
+ 
   return (
     <GlobalContext.Provider
       value={{
@@ -83,7 +88,9 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
         topics, 
         setTopics,
         seeHeader,
-        setSeeHeader
+        setSeeHeader,
+        loadingProfile,
+        setLoadingProfile
       }}
     >
       {children}

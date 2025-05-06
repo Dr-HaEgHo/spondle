@@ -20,7 +20,7 @@ type PromptCardProps = {
   tagTextStyle?: TextStyle;
   questionStyle?: TextStyle;
   containerStyle?: ViewStyle;
-  backgroundImage?: ImageSourcePropType;
+  backgroundImage?: ImageSourcePropType | string;
   imageStyle?: ImageStyle;
   onPress?: (event: GestureResponderEvent) => void;
 };
@@ -47,11 +47,11 @@ export const PromptCard: React.FC<PromptCardProps> = ({
         <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
       </View>
 
-      <Text style={[styles.question, questionStyle]}>{question}</Text>
+      <Text numberOfLines={3} style={[styles.question, questionStyle]}>{question}</Text>
 
       {backgroundImage && (
         <Image
-          source={backgroundImage}
+          source={{uri: backgroundImage as string}}
           style={[styles.bgImage, imageStyle]}
           resizeMode="contain"
         />

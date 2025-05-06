@@ -31,12 +31,14 @@ import {
 } from "@/constants/data";
 import { chat, GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
+import { getPrompts } from "@/constants/promptService";
 
 const Prompt = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, setSeeHeader } =
     useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
+  const [ loading, setLoading ] = useState<boolean>(false);
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -44,6 +46,28 @@ const Prompt = () => {
     const result = data.find((item: chat) => item.selector === sel);
     setChat(result);
   };
+
+
+  const fetchPrompts = async () => {
+    setLoading(true);
+    try{
+      const res = await getPrompts();
+      console.log("FETCH PROMPTS SUCCESS:::::", res)
+      
+      if(res){
+        // Do the needful thing to the prompts
+      }
+      setLoading(false);
+    }
+    catch(err: any){
+      console.log("FETCH PROMPTS ERROR:::::", err)
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    // fetchPrompts()
+  }, [])
 
   return (
     <>
@@ -100,7 +124,7 @@ const Prompt = () => {
                   gap: 4,
                 }}
               >
-                {partnerPrompts &&
+                {partnerPrompts ?
                   partnerPrompts.map((item, idx: number) => (
                     <PromptCard
                       onPress={() => {
@@ -127,7 +151,13 @@ const Prompt = () => {
                       }}
                       backgroundImage={item.image}
                     />
-                  ))}
+                  )): (
+                    <View>
+                      <ThemedText>
+                        No Prompts Found
+                      </ThemedText>
+                    </View>
+                  ) }
               </View>
             </View>
 
