@@ -198,7 +198,11 @@ const Home = () => {
               </ThemedText>
               <View style={{ flex: 1, marginTop: 24 }}>
                 {upcomingTasks === null ? (
-                  <EmptyState />
+                  <EmptyState 
+                    actionLabel="Add Task"
+                    onActionPress={() => {router.push('/(dashboard)/tools')}}
+                    subtitle="you don't have any tasks"
+                  />
                 ) : (
                   <FlatList
                     data={tasks}

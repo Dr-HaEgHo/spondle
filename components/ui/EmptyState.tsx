@@ -1,5 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import { Button } from "./Button";
+import { Colors } from "@/constants/Colors";
 
 type EmptyStateProps = {
   title?: string;
@@ -10,22 +12,34 @@ type EmptyStateProps = {
 };
 
 const EmptyState: React.FC<EmptyStateProps> = ({
-  title = 'No Data Available',
-  subtitle = 'There’s nothing to show here yet.',
-  imageUrl = 'https://cdn-icons-png.flaticon.com/512/4076/4076549.png', // default empty state image
+  title = "Oops!",
+  subtitle = "There’s nothing to show here yet.",
+  imageUrl = "https://cdn-icons-png.flaticon.com/128/14906/14906130.png", // default empty state image
   actionLabel,
   onActionPress,
 }) => {
   return (
     <View style={styles.container}>
-      <Image source={{ uri: imageUrl }} style={styles.image} resizeMode="contain" />
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.image}
+        resizeMode="contain"
+      />
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
 
       {actionLabel && onActionPress && (
-        <TouchableOpacity style={styles.button} onPress={onActionPress}>
-          <Text style={styles.buttonText}>{actionLabel}</Text>
-        </TouchableOpacity>
+        <Button
+          title={actionLabel}
+          buttonStyle={{
+            alignSelf: "center",
+            borderRadius: 99,
+            paddingVertical: 10
+          }}
+          onPress={() => {
+            onActionPress();
+          }}
+        />
       )}
     </View>
   );
@@ -36,38 +50,32 @@ export default EmptyState;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 24,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   image: {
-    width: 150,
-    height: 150,
-    marginBottom: 24,
+    width: 100,
+    height: 100,
+    marginBottom: 8,
   },
   title: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 8,
-    textAlign: 'center',
-    color: '#333',
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: 2,
+    textAlign: "center",
+    color: Colors['light'].borderGray,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    marginBottom: 24,
-  },
-  button: {
-    backgroundColor: '#3B82F6',
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
+    fontSize: 14,
+    color: Colors['light'].borderGray,
+    textAlign: "center",
+    marginBottom: 18,
   },
   buttonText: {
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
     fontSize: 16,
   },
 });
