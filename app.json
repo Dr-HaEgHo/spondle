@@ -30,8 +30,26 @@
   "android": {},
   "ios": {},
   "expo": {
+    "name": "parentco",
+    "slug": "parentco-slug",
+    "scheme": "parentco",
+    "version": "1.0.0",
     "android": {
-      "package": "com.teem.dev.parentco"
+      "package": "com.teem.dev.parentco",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "*.webapp.io",
+              "pathPrefix": "/records"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "extra": {
       "eas": {
@@ -44,6 +62,8 @@
     "updates": {
       "url": "https://u.expo.dev/ee439c1a-b7de-4d35-af34-26c88eaab1c7"
     },
-    "ios": {}
+    "ios": {
+      "associatedDomains": ["applinks:expo.dev"]
+    }
   }
 }
