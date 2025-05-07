@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { ImageSourcePropType } from "react-native";
 const emily = require("@/assets/images/emily.png")
 const john = require("@/assets/images/john.png")
@@ -493,107 +494,6 @@ export const LIST_DATA: ListItem[] = [
 ];
 
 
-const user = require("@/assets/icons/user.png");
-const family = require("@/assets/icons/family.png");
-const basic = require("@/assets/icons/basic.png");
-const premium = require("@/assets/icons/premium.png");
-const invite = require("@/assets/icons/invite.png");
-const details = require("@/assets/icons/details.png");
-const notification = require("@/assets/icons/notification.png");
-const phone = require("@/assets/icons/phone.png");
-const feedback = require("@/assets/icons/feedback.png");
-const right = require("@/assets/icons/right.png");
-const logout = require("@/assets/icons/logout.png");
-
-
-export const profileData = [
-  {
-    section: 'Account',
-    items: [
-      {
-        title: 'About you',
-        icon: user,
-        action: '/profile/about-you',
-      },
-      {
-        title: 'About your family',
-        icon: family,
-        action: '/profile/about-family',
-      },
-    ],
-  },
-  {
-    section: 'Subscription',
-    items: [
-      {
-        title: 'ParentCo Basic',
-        icon: basic,
-        action: '/profile/basic',
-      },
-      {
-        title: 'ParentCo Premium',
-        icon: premium,
-        action: '/profile/premium',
-      },
-    ],
-  },
-  {
-    section: 'Members and roles',
-    items: [
-      {
-        title: 'Invite Member',
-        icon: invite,
-        action: '/profile/invite-family',
-      },
-      {
-        title: 'Members details',
-        icon: details,
-        action: '/profile/member-details',
-      },
-    ],
-  },
-  {
-    section: 'Notification',
-    items: [
-      {
-        title: 'Notification preference',
-        icon: notification,
-        action: '/profile/notification',
-      },
-    ],
-  },
-  {
-    section: 'Help and support',
-    items: [
-      {
-        title: 'Contact support',
-        icon: phone,
-        action: '/profile/support',
-      },
-      {
-        title: 'Feedback',
-        icon: feedback,
-        action: '/profile/feedback',
-      },
-    ],
-  },
-  {
-    section: 'Sync Calendar',
-    icon: right,
-    action: 'syncCalendar',
-  },
-  {
-    section: 'Legal',
-    // icon: 'note',
-    action: 'legal',
-  },
-  {
-    section: 'Logout',
-    icon: logout,
-    action: 'logout',
-  },
-  
-];
 
 
 export const FamilySetup = [

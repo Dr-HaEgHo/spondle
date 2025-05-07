@@ -31,7 +31,6 @@
   "ios": {},
   "expo": {
     "name": "parentco",
-    "slug": "parentco-slug",
     "scheme": "parentco",
     "version": "1.0.0",
     "android": {

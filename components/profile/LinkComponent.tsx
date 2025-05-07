@@ -15,11 +15,12 @@ interface propTypes {
   title?: string;
   items?: any[];
   icon?: ImageSourcePropType;
+  onActionPress: () => void
 }
 
-const LinkComponent: FC<propTypes> = ({ title, items, icon }) => {
+const LinkComponent: FC<propTypes> = ({ title, items, icon, onActionPress }) => {
   return (
-    <TouchableOpacity style={styles.container}>
+    <TouchableOpacity onPress={() => onActionPress()} style={styles.container}>
       <View style={{
         flexDirection: "row",
         justifyContent: "space-between"

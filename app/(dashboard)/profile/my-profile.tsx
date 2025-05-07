@@ -1,37 +1,155 @@
-import {
-  FlatList,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { FlatList, SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
 import { useState } from "react";
 import LinkComponent from "@/components/profile/LinkComponent";
-import { profileData } from "@/constants/data";
 import { Colors } from "@/constants/Colors";
 import { Button } from "@/components/ui/Button";
 import { NotificationModal } from "@/components/ui/NotificationModal";
-import { Input } from "@/components/ui/Input";
+import { router } from "expo-router";
+import { useAuthStore } from "@/store/auth";
+import * as SecureStore from "expo-secure-store";
+
+const user = require("@/assets/icons/user.png");
+const family = require("@/assets/icons/family.png");
+const basic = require("@/assets/icons/basic.png");
+const premium = require("@/assets/icons/premium.png");
+const invite = require("@/assets/icons/invite.png");
+const details = require("@/assets/icons/details.png");
+const notification = require("@/assets/icons/notification.png");
+const phone = require("@/assets/icons/phone.png");
+const feedback = require("@/assets/icons/feedback.png");
+const right = require("@/assets/icons/right.png");
+const logoutimg = require("@/assets/icons/logout.png");
 
 const MyProfile = () => {
   const [open, setOpen] = useState(false);
 
+  const { logout } = useAuthStore();
+
+  const deleteData = async () => {
+    await SecureStore.deleteItemAsync("parentco-token");
+  };
+
+  const profileData = [
+    {
+      section: "Account",
+      items: [
+        {
+          title: "About you",
+          icon: user,
+          action: "/profile/about-you",
+        },
+        {
+          title: "About your family",
+          icon: family,
+          action: "/profile/about-family",
+        },
+      ],
+    },
+    {
+      section: "Subscription",
+      items: [
+        {
+          title: "ParentCo Basic",
+          icon: basic,
+          action: "/profile/basic",
+        },
+        {
+          title: "ParentCo Premium",
+          icon: premium,
+          action: "/profile/premium",
+        },
+      ],
+    },
+    {
+      section: "Members and roles",
+      items: [
+        {
+          title: "Invite Member",
+          icon: invite,
+          action: "/profile/invite-family",
+        },
+        {
+          title: "Members details",
+          icon: details,
+          action: "/profile/member-details",
+        },
+      ],
+    },
+    {
+      section: "Notification",
+      items: [
+        {
+          title: "Notification preference",
+          icon: notification,
+          action: "/profile/notification",
+        },
+      ],
+    },
+    {
+      section: "Help and support",
+      items: [
+        {
+          title: "Contact support",
+          icon: phone,
+          action: "/profile/support",
+        },
+        {
+          title: "Feedback",
+          icon: feedback,
+          action: "/profile/feedback",
+        },
+      ],
+    },
+    {
+      section: "Sync Calendar",
+      icon: right,
+      action: () => {},
+    },
+    {
+      section: "Legal",
+      // icon: 'note',
+      action: () => {},
+    },
+    {
+      section: "Logout",
+      icon: logoutimg,
+      action: () => {
+        logout();
+        deleteData();
+        router.replace('/(auth)/signin/login')
+      },
+    },
+  ];
+
   return (
     <SafeAreaView style={p.safeContainer}>
-      <FlatList
-        data={profileData}
-        keyExtractor={(item, idx: any) => idx}
-        renderItem={({ item }) => (
-          <LinkComponent
-            title={item ? item?.section : undefined}
-            items={item ? item?.items : undefined}
-            icon={item && item.icon ? item.icon : undefined}
-          />
-        )}
-      />
-    
+      <ScrollView>
+        {/* <FlatList
+          data={profileData}
+          keyExtractor={(item, idx: any) => idx}
+          renderItem={({ item }) => (
+            <LinkComponent
+              title={item ? item?.section : undefined}
+              items={item ? item?.items : undefined}
+              icon={item && item.icon ? item.icon : undefined}
+              onActionPress={() => item && item.action}
+            />
+          )}
+        /> */}
+
+        {
+          profileData && profileData.map((item) => (
+            <LinkComponent
+              title={item ? item?.section : undefined}
+              items={item ? item?.items : undefined}
+              icon={item && item.icon ? item.icon : undefined}
+              onActionPress={() => item.action ? item.action() : null}
+            />
+          ))
+        }
+      </ScrollView>
+      
+
       <NotificationModal
         title="Sync Calendar"
         subtitle="Will you like to sync parentCo with your google calendar?"
@@ -42,16 +160,15 @@ const MyProfile = () => {
           // handle permission logic here
         }}
         titleStyles={{
-          marginBottom: 20
+          marginBottom: 20,
         }}
         setClose={setOpen}
         actionStyles={{
           flexDirection: "column",
           paddingHorizontal: 18,
-          marginTop: 16
+          marginTop: 16,
         }}
       >
-     
         <View
           style={{
             flexDirection: "row",

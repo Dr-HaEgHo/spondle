@@ -10,7 +10,7 @@ type EmptyStateProps = {
   actionLabel?: string;
   onActionPress?: () => void;
 };
-
+  
 const EmptyState: React.FC<EmptyStateProps> = ({
   title = "Oops!",
   subtitle = "There’s nothing to show here yet.",
