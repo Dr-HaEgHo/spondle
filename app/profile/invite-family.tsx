@@ -70,7 +70,7 @@ const InviteFamily = () => {
         }}
       />
 
-      <ScrollView
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 4 }}
         style={styles.safeContainer}
       >

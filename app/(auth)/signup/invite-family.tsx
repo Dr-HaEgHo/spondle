@@ -51,6 +51,17 @@ const InvviteSpouse = () => {
       <Stack.Screen
         options={{
           // headerShown: false,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                // position: "relative",
+              }}
+              onPress={() => router.push('/(auth)/signup/invite-spouse')}
+            >
+              <AntDesign name="arrowleft" size={24} color="black" />
+            </TouchableOpacity>
+          ),
           headerShadowVisible: false,
         }}
       />
@@ -66,7 +77,11 @@ const InvviteSpouse = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              style={s.container}
+            >
               {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
@@ -76,7 +91,7 @@ const InvviteSpouse = () => {
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity> */}
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Invite Family</ThemedText>
+                <ThemedText style={s.headerText}>Invite family</ThemedText>
                 <ThemedText style={s.subText}>
                   Invite your family members to use ParentCo
                 </ThemedText>
@@ -84,7 +99,7 @@ const InvviteSpouse = () => {
 
               <View>
                 <Input
-                id=""
+                  id=""
                   label="Email Address"
                   placeholder="Jossiejoe@gmail.com"
                 />
@@ -141,34 +156,33 @@ const InvviteSpouse = () => {
                   // handle permission logic here
                 }}
               >
-                <View style={{flexDirection: "column"}}>
-
-                <Button
-                  title="Allow Notification"
-                  buttonStyle={{
-                    marginTop: 12,
-                    width: "100%",
-                    alignSelf: "center",
-                  }}
-                  onPress={() => {
-                    // router.push("/(auth)/signup/interest-topic");
-                    setShowModal(false);
-                    setShowCalendar(true);
-                  }}
-                />
-                <Button
-                  title="Maybe Later"
-                  variant="ghost"
-                  buttonStyle={{
-                    width: "100%",
-                    alignSelf: "center",
-                  }}
-                  onPress={() => {
-                    setShowModal(false);
-                    setShowCalendar(true);
-                    // router.push("/(auth)/signup/interest-topic");
-                  }}
-                />
+                <View style={{ flexDirection: "column" }}>
+                  <Button
+                    title="Allow Notification"
+                    buttonStyle={{
+                      marginTop: 12,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => {
+                      // router.push("/(auth)/signup/interest-topic");
+                      setShowModal(false);
+                      setShowCalendar(true);
+                    }}
+                  />
+                  <Button
+                    title="Maybe Later"
+                    variant="ghost"
+                    buttonStyle={{
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => {
+                      setShowModal(false);
+                      setShowCalendar(true);
+                      // router.push("/(auth)/signup/interest-topic");
+                    }}
+                  />
                 </View>
               </NotificationModal>
 
@@ -178,7 +192,7 @@ const InvviteSpouse = () => {
                 image={
                   <Image
                     source={require("@/assets/images/calendar.png")}
-                    style={{ width: 65, height: 65, marginBottom:24 }}
+                    style={{ width: 65, height: 65, marginBottom: 24 }}
                     width={65}
                     height={65}
                     resizeMode="contain"
@@ -190,34 +204,33 @@ const InvviteSpouse = () => {
                   setShowCalendar(false);
                   // handle permission logic here
                 }}
-                >
-              <View style={{flexDirection: "column"}}>
-
-                <Button
-                  title="Sync Calendar"
-                  buttonStyle={{
-                    marginTop: 10,
-                    width: "100%",
-                    alignSelf: "center",
-                  }}
-                  onPress={() => {
-                    setShowCalendar(false);
-                    router.push("/(auth)/welcome");
-                  }}
-                />
-                <Button
-                  title="Maybe Later"
-                  variant="ghost"
-                  buttonStyle={{
-                    width: "100%",
-                    alignSelf: "center",
-                  }}
-                  onPress={() => {
-                    setShowCalendar(false);
-                    router.push("/(auth)/welcome");
-                  }}
-                />
-              </View>
+              >
+                <View style={{ flexDirection: "column" }}>
+                  <Button
+                    title="Sync Calendar"
+                    buttonStyle={{
+                      marginTop: 10,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => {
+                      setShowCalendar(false);
+                      router.push("/(auth)/welcome");
+                    }}
+                  />
+                  <Button
+                    title="Maybe Later"
+                    variant="ghost"
+                    buttonStyle={{
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => {
+                      setShowCalendar(false);
+                      router.push("/(auth)/welcome");
+                    }}
+                  />
+                </View>
               </NotificationModal>
             </ScrollView>
           </TouchableWithoutFeedback>

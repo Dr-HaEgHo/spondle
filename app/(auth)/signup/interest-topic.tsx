@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  TouchableOpacity,
   TouchableWithoutFeedback,
   useColorScheme,
   View,
@@ -16,8 +17,9 @@ import { CheckInput } from "@/components/ui/CheckInput";
 import { getTopicsNoAuth, registerFamily } from "@/constants/authService";
 import { addIdIfExists, removeIdIfExists } from "@/constants/functions";
 import { useAuthStore } from "@/store/auth";
-import * as SecureStore from 'expo-secure-store'
+import * as SecureStore from "expo-secure-store";
 import Toast from "react-native-toast-message";
+import { AntDesign } from "@expo/vector-icons";
 
 const InterestTopic = () => {
   const colorScheme = useColorScheme();
@@ -25,7 +27,7 @@ const InterestTopic = () => {
   const [topics, setTopics] = useState<any[] | null>([]);
   const [selTopics, setSelTopics] = useState<string[]>([]);
   const [disabled, setDisabled] = useState<boolean>(false);
-  const [sendLoading, setSendLoading] = useState<boolean>(false)
+  const [sendLoading, setSendLoading] = useState<boolean>(false);
 
   const { setup, userId, familyName, setSetup, setId } = useAuthStore();
 
@@ -50,31 +52,29 @@ const InterestTopic = () => {
     email !== null ? setId(email) : null;
   };
 
-  const handleRegister = async() => {
+  const handleRegister = async () => {
     setSendLoading(true);
-    try{
+    try {
       const response = await registerFamily({
         adminId: userId,
         name: familyName,
         setup: setup,
-        topics: selTopics
-      })
-      
-      if(response){
+        topics: selTopics,
+      });
+
+      if (response) {
         Toast.show({
           type: "success", // 'success' | 'error' | 'info'
           text1: "Family Registered",
           // text2: 'please try again',
         });
-        console.log("REGISTER RESPONSE::::::", response)
+        console.log("REGISTER RESPONSE::::::", response);
         router.push("/(auth)/signup/invite-spouse");
         setSendLoading(false);
       }
-      
-    }
-    catch(err){
+    } catch (err) {
       console.log();
-      console.log("REGISTER ERROR::::::", err)
+      console.log("REGISTER ERROR::::::", err);
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'
         text1: "An Erorr Occured",
@@ -82,7 +82,7 @@ const InterestTopic = () => {
       });
       setSendLoading(false);
     }
-  }
+  };
 
   const handleToggleSelectTopics = (id: string) => {
     if (selTopics.includes(id)) {
@@ -97,7 +97,13 @@ const InterestTopic = () => {
   };
 
   useEffect(() => {
-    console.log("TOPICS:::::::", selTopics, `user: ${userId}`, familyName, setup);
+    console.log(
+      "TOPICS:::::::",
+      selTopics,
+      `user: ${userId}`,
+      familyName,
+      setup
+    );
     if (!selTopics.length) {
       setDisabled(false);
     } else {
@@ -108,7 +114,7 @@ const InterestTopic = () => {
   useEffect(() => {
     getData(); // Always run this on mount
 
-    if(userId === ""){
+    if (userId === "") {
       getData();
     }
   }, []);
@@ -122,6 +128,17 @@ const InterestTopic = () => {
       <Stack.Screen
         options={{
           // headerShown: false,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                // position: "relative",
+              }}
+              onPress={() => router.push('/(auth)/signup/family-profile')}
+            >
+              <AntDesign name="arrowleft" size={24} color="black" />
+            </TouchableOpacity>
+          ),
           headerShadowVisible: false,
         }}
       />
@@ -137,7 +154,11 @@ const InterestTopic = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              style={s.container}
+            >
               {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
@@ -148,10 +169,10 @@ const InterestTopic = () => {
               </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Select Topic of interest 
+                  Select topic of interest
                 </ThemedText>
                 <ThemedText style={s.subText}>
-                  Select Topics you’ll like to see on parentCo
+                  Select topics you’ll like to see on parentCo
                 </ThemedText>
               </View>
 
@@ -193,7 +214,7 @@ const InterestTopic = () => {
             }}
             onPress={() => handleRegister()}
           />
-        </KeyboardAvoidingView> 
+        </KeyboardAvoidingView>
       </View>
     </>
   );

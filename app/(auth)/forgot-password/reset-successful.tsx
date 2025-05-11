@@ -33,14 +33,14 @@ const ResetSuccessful = () => {
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
         ]}
       >
-        <ScrollView
+        <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
           style={w.scroll}
           contentContainerStyle={{
             justifyContent: "center",
           }}
         >
           <View style={w.headContent}>
-            <ThemedText style={w.headerText}>Welcome to ParentCo</ThemedText>
+            <ThemedText style={w.headerText}>Password reset successfully</ThemedText>
             <ThemedText style={w.subText}>
             You’ve successfully created a new password
             </ThemedText>

@@ -77,7 +77,7 @@ const AboutYourFamily = () => {
         }}
       />
 
-      <ScrollView contentContainerStyle={{gap: 4}} style={styles.safeContainer}>
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={{gap: 4}} style={styles.safeContainer}>
         <Input label="Family Name" placeholder="JossieJoe@gmail.com" />
         <Dropdown
           label="Family Setup"

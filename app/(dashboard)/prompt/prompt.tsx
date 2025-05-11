@@ -89,7 +89,7 @@ const Prompt = () => {
         }}
       />
 
-      <ScrollView
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
         style={[
           styles.safeContainer,
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" , paddingBottom: 30},

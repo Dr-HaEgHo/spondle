@@ -38,7 +38,7 @@ export default function CountryAutoComplete() {
       />
 
       {suggestions.length > 0 && (
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={suggestions}
           keyExtractor={(item) => item}
           renderItem={({ item }) => (

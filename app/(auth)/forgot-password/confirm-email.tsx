@@ -141,10 +141,10 @@ const ConfirmEmail = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Confirm Email Address 
+                  Confirm email address 
                 </ThemedText>
                 <View style={{ flexDirection: "row", gap: 1 }}>
                   <ThemedText style={[s.subText]}>

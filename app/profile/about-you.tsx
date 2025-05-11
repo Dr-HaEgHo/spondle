@@ -76,7 +76,7 @@ const AboutYou = () => {
       <View style={{ backgroundColor: Colors["light"].background, paddingBottom: 23 }}>
         <UploadAvatar />
       </View>
-      <ScrollView style={styles.safeContainer}>
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={styles.safeContainer}>
         <View style={styles.names}>
           <Input
             containerStyle={{

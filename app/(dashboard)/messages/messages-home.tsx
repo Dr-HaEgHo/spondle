@@ -38,7 +38,7 @@ const MessagesHome = () => {
       }} />
 
       {cat === "All" && (
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(item, idx:any) => idx}
           renderItem={({ item }) => (
@@ -63,7 +63,7 @@ const MessagesHome = () => {
         />
       )}
       {cat === "Chat" && (
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(itemm, idx: any) => idx}
           renderItem={({ item }) => (
@@ -78,7 +78,7 @@ const MessagesHome = () => {
         />
       )}
       {cat === "Task" && (
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(item, idx: any) => idx}
           renderItem={({ item }) => (
@@ -93,7 +93,7 @@ const MessagesHome = () => {
         />
       )}
       {cat === "Prompt" && (
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(item, idx: any) => idx}
           renderItem={({ item }) => (

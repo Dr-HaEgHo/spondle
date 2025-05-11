@@ -65,7 +65,7 @@ const FamilyProfile = () => {
       setIsDisabled(false);
     }
   }, [values]);
-
+ 
   return (
     <>
       <Stack.Screen
@@ -78,7 +78,7 @@ const FamilyProfile = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => router.push('/(auth)/signup/family-type')}
             >
               <AntDesign name="arrowleft" size={24} color="black" />
             </TouchableOpacity>
@@ -97,7 +97,7 @@ const FamilyProfile = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
               {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
@@ -108,7 +108,7 @@ const FamilyProfile = () => {
               </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Create your family Profile
+                  Create your family profile
                 </ThemedText>
                 <ThemedText style={s.subText}>
                   Fill details to create a profile for your family

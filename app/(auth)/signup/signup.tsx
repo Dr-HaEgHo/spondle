@@ -21,17 +21,20 @@ import { signupSchema } from "@/schemas";
 import { Dropdown } from "@/components/ui/DropDownInput";
 import { ageRange, countries } from "@/constants/data";
 import { registerUser } from "@/constants/authService";
-import * as SecureStore from "expo-secure-store"
+import * as SecureStore from "expo-secure-store";
 import { useAuthStore } from "@/store/auth";
+import Toast from "react-native-toast-message";
 
 const Signup = () => {
   const colorScheme = useColorScheme();
 
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [nextButtonDisabled, setNextButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [ userEmailScoped, setUserEmailScoped ] = useState<string | null>(null);
+  const [userEmailScoped, setUserEmailScoped] = useState<string | null>(null);
+  const [filledFirst, setFilledFirst] = useState<boolean>(false);
 
-  const { setUserEmail }  = useAuthStore()
+  const { setUserEmail } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
@@ -46,8 +49,7 @@ const Signup = () => {
         password: values.password,
       };
 
-
-      console.log("the data response", );
+      console.log("the data response");
       const response = await registerUser(newUser);
       const email = response.user.email;
       email && setUserEmail(email);
@@ -55,6 +57,11 @@ const Signup = () => {
       setLoading(false);
     } catch (error: any) {
       setLoading(false);
+      Toast.show({
+        type: "error",
+        text1: "An error Occured",
+        text2: error.message
+      }) 
       console.error("Error registering user:", error.message);
     }
   };
@@ -72,6 +79,27 @@ const Signup = () => {
       validationSchema: signupSchema,
       onSubmit,
     });
+
+  useEffect(() => {
+    if (
+      values.firstname !== "" &&
+      values.lastname !== "" &&
+      values.email !== "" &&
+      values.password !== "" &&
+      !errors.firstname &&
+      !errors.lastname &&
+      !errors.email &&
+      !errors.password 
+    ) {
+      setNextButtonDisabled(true);
+    } else if (loading === true) {
+      setNextButtonDisabled(true);
+    } else {
+      setNextButtonDisabled(false);
+    }
+    console.log("values", values)
+  }, [values, errors, loading]);
+
 
   useEffect(() => {
     if (
@@ -99,22 +127,22 @@ const Signup = () => {
 
   const getData = async () => {
     const email = await SecureStore.getItemAsync("user-email");
-    setUserEmailScoped(email)
+    setUserEmailScoped(email);
   };
 
   // Get the email if it had been registered before
   useEffect(() => {
     getData();
-  }, [])
+  }, []);
 
   // Route to the verify page if any email is found in the secure store
   useEffect(() => {
-    if(userEmailScoped === null){
+    if (userEmailScoped === null) {
       return;
-    }else{
-      router.push('/(auth)/confirm-email')
+    } else {
+      router.push("/(auth)/confirm-email");
     }
-  }, [userEmailScoped])
+  }, [userEmailScoped]);
 
   return (
     <>
@@ -136,7 +164,7 @@ const Signup = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <View>
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
                   Let's get you started
@@ -145,8 +173,8 @@ const Signup = () => {
                   We’ll only take a few moment of your time.
                 </ThemedText>
               </View>
-
-              {/* <Formik
+              <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
+                {/* <Formik
                 initialValues={{
                   firstname: "",
                   lastname: "",
@@ -158,38 +186,72 @@ const Signup = () => {
                 onSubmit={(values) => console.log(values)}
               >
                 {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => ( */}
-              <View>
-                <Input
-                  id="firstname"
-                  value={values.firstname}
-                  onChangeText={handleChange("firstname")}
-                  error={errors.firstname}
-                  onBlur={handleBlur("firstname")}
-                  touched={touched.firstname}
-                  label="First Name"
-                  placeholder="Jossie"
-                />
-                <Input
-                  id="lastname"
-                  value={values.lastname}
-                  onChangeText={handleChange("lastname")}
-                  error={errors.lastname}
-                  onBlur={handleBlur}
-                  touched={touched.lastname}
-                  label="Last Name"
-                  placeholder="Joe"
-                />
-                <Input
-                  id="email"
-                  value={values.email}
-                  onChangeText={handleChange("email")}
-                  error={errors.email}
-                  onBlur={handleBlur}
-                  touched={touched.email}
-                  label="Email Address"
-                  placeholder="JossieJoe@gmail.com"
-                />
-                {/* <Input
+                <View>
+                  {filledFirst === false && (
+                    <View>
+                      <Input
+                        id="firstname"
+                        value={values.firstname}
+                        onChangeText={handleChange("firstname")}
+                        error={errors.firstname}
+                        onBlur={handleBlur("firstname")}
+                        touched={touched.firstname}
+                        label="First Name"
+                        placeholder="Jossie"
+                      />
+                      <Input
+                        id="lastname"
+                        value={values.lastname}
+                        onChangeText={handleChange("lastname")}
+                        error={errors.lastname}
+                        onBlur={handleBlur}
+                        touched={touched.lastname}
+                        label="Last Name"
+                        placeholder="Joe"
+                      />
+                      <Input
+                        id="email"
+                        value={values.email}
+                        onChangeText={handleChange("email")}
+                        error={errors.email}
+                        onBlur={handleBlur}
+                        touched={touched.email}
+                        label="Email Address"
+                        placeholder="JossieJoe@gmail.com"
+                      />
+                      <PasswordInput
+                        id="password"
+                        value={values.password}
+                        onChangeText={handleChange("password")}
+                        touched={touched.password as boolean}
+                        error={errors.password}
+                        onBlur={handleBlur}
+                        label="Password"
+                        placeholder="......"
+                      />
+                    </View>
+                  )}
+                  {filledFirst === true && (
+                    <View>
+                      <Dropdown
+                        label="Location"
+                        options={countries}
+                        value={values.location}
+                        onSelect={handleChange("location")}
+                        placeholder="United States"
+                        error={errors.location}
+                      />
+                      <Dropdown
+                        label="Age"
+                        options={ageRange}
+                        value={values.age}
+                        onSelect={handleChange("age")}
+                        placeholder="25-34"
+                        error={errors.age}
+                      />
+                    </View>
+                  )}
+                  {/* <Input
                   id="location"
                   value={values.location}
                   onChangeText={handleChange("location")}
@@ -199,23 +261,7 @@ const Signup = () => {
                   label="Location"
                   placeholder="United Kingdom"
                 /> */}
-                <Dropdown
-                  label="Location"
-                  options={countries}
-                  value={values.location}
-                  onSelect={handleChange("location")}
-                  placeholder="United States"
-                  error={errors.location}
-                />
-                <Dropdown
-                  label="Age"
-                  options={ageRange}
-                  value={values.age}
-                  onSelect={handleChange("age")}
-                  placeholder="25-34"
-                  error={errors.age}
-                />
-                {/* <Input
+                  {/* <Input
                   id="age"
                   value={values.location}
                   onChangeText={handleChange("age")}
@@ -225,44 +271,62 @@ const Signup = () => {
                   label="Age"
                   placeholder="35"
                 /> */}
-                <PasswordInput
-                  id="password"
-                  value={values.password}
-                  onChangeText={handleChange("password")}
-                  touched={touched.password as boolean}
-                  error={errors.password}
-                  onBlur={handleBlur}
-                  label="Password"
-                  placeholder="......"
-                />
-              </View>
-              {/* )}
+                </View>
+                {/* )}
               </Formik> */}
 
-              <Button
-                title={loading ? "loading..." : "Sign up"}
-                disabled={loading || !formButtonDisabled}
-                buttonStyle={{
-                  marginTop: 24,
-                  width: "100%",
-                  alignSelf: "center",
-                }}
-                onPress={() => handleSubmit()}
-              />
+                { filledFirst === false && (
+                  <Button
+                    title={loading ? "loading..." : "Next"}
+                    disabled={loading || !nextButtonDisabled}
+                    buttonStyle={{
+                      marginTop: 24,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => setFilledFirst(true)}
+                  />
+                )}
+                { filledFirst === true && (
+                  <Button
+                    title={loading ? "loading..." : "Sign up"}
+                    disabled={loading || !formButtonDisabled}
+                    buttonStyle={{
+                      marginTop: 24,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => handleSubmit()}
+                  />
+                )}
+                
+                { filledFirst === true && (
+                  <Button
+                    title={"Go Back"}
+                    variant="ghost"
+                    buttonStyle={{
+                      // marginTop: 24,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                    onPress={() => setFilledFirst(false)}
+                  />
+                )}
 
-              <View style={s.cta}>
-                <ThemedText style={s.question}>
-                  Already have an account?
-                </ThemedText>
-                <TouchableOpacity
-                  onPress={() => {
-                    router.replace("/(auth)/signin/login");
-                  }}
-                >
-                  <ThemedText style={s.ctaText}>Sign In</ThemedText>
-                </TouchableOpacity>
-              </View>
-            </ScrollView>
+                <View style={s.cta}>
+                  <ThemedText style={s.question}>
+                    Already have an account?
+                  </ThemedText>
+                  <TouchableOpacity
+                    onPress={() => {
+                      router.replace("/(auth)/signin/login");
+                    }}
+                  >
+                    <ThemedText style={s.ctaText}>Sign In</ThemedText>
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            </View>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
       </SafeAreaView>

@@ -63,10 +63,10 @@ export const registerUser = async (payload: RegisterUserPayload) => {
     return response.data;
   } catch (error: any) {
     const errorMessage =
-      error?.response?.data?.message || "Registration failed";
+      error?.response?.data?.msg || "Registration failed";
     console.error(
       "Registration failed:",
-      error?.response?.data || error.message
+      error?.response?.data || error.msg
     );
     throw new Error(errorMessage);
   }

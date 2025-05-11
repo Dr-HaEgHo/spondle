@@ -75,7 +75,7 @@ const Notifications = () => {
       />
 
       <View style={styles.safeContainer}>
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={notifications}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({ item }) => (

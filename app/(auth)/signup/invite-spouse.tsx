@@ -92,6 +92,17 @@ const InvviteSpouse = () => {
       <Stack.Screen
         options={{
           // headerShown: false,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                // position: "relative",
+              }}
+              onPress={() => router.push('/(auth)/signup/interest-topic')}
+            >
+              <AntDesign name="arrowleft" size={24} color="black" />
+            </TouchableOpacity>
+          ),
           headerShadowVisible: false,
         }}
       />
@@ -107,7 +118,11 @@ const InvviteSpouse = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              style={s.container}
+            >
               {/* <TouchableOpacity
                 style={{ marginBottom: 18 }}
                 onPress={() => {
@@ -117,7 +132,7 @@ const InvviteSpouse = () => {
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity> */}
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Invite Spouse</ThemedText>
+                <ThemedText style={s.headerText}>Invite spouse</ThemedText>
                 <ThemedText style={s.subText}>
                   Invite your spouse to use ParentCo
                 </ThemedText>

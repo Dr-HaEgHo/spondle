@@ -143,7 +143,7 @@ const Chat: React.FC = () => {
             </View>
           </View>
 
-          <ScrollView style={styles.scrollView}>
+          <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={styles.scrollView}>
             {/* Conversation Prompt */}
             <Text style={styles.prompt}>
               Start a conversation with your partner

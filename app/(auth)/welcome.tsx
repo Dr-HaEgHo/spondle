@@ -33,7 +33,7 @@ const Welcome = () => {
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
         ]}
       >
-        <ScrollView
+        <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
           style={w.scroll}
           contentContainerStyle={{
             justifyContent: "center",

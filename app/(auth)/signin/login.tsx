@@ -24,23 +24,21 @@ import { loginSchema } from "@/schemas";
 import { loginUser } from "@/constants/authService";
 import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
-import * as SecureStore from 'expo-secure-store'
+import * as SecureStore from "expo-secure-store";
 
 const Signin = () => {
   const colorScheme = useColorScheme();
 
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [token, setToken] = useState<string>("")
+  const [token, setToken] = useState<string>("");
   // const [userEmail, setUserEmail] = useState<string | null>(null);
 
-  const { login, setUserEmail,  } = useAuthStore();
-
-  
+  const { login, setUserEmail } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
-    setUserEmail(values.email)
+    setUserEmail(values.email);
     // console.log("Registration Successful:", values);
     try {
       const newUser = {
@@ -54,29 +52,27 @@ const Signin = () => {
         const username = response.user;
 
         login(username.email, response.user);
-        router.replace('/(dashboard)/home/home');
+        router.replace("/(dashboard)/home/home");
         Toast.show({
           type: "success", // 'success' | 'error' | 'info'
           text1: "Login Successful",
           // text2: error.toString(),
         });
-
       }
       // router.push("/(auth)/confirm-email");
       setLoading(false);
-    } catch (error: any) { 
+    } catch (error: any) {
       setLoading(false);
       console.error("Error registering user:", error);
-      
+
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'
         text1: "OOPS!, An Error Occured",
         text2: error.toString(),
       });
-      if(error.toString() === "Error: Email address is not verified"){
-        router.push("/(auth)/confirm-email")
+      if (error.toString() === "Error: Email address is not verified") {
+        router.push("/(auth)/confirm-email");
       }
-
     }
   };
 
@@ -106,9 +102,6 @@ const Signin = () => {
     }
   }, [values, errors, loading]);
 
-
-
-
   return (
     <>
       <Stack.Screen
@@ -129,14 +122,14 @@ const Signin = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
-              <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Welcome Back</ThemedText>
-                <ThemedText style={s.subText}>
-                  We're glad to have you back
-                </ThemedText>
-              </View>
-
+            <View>
+            <View style={s.headContent}>
+              <ThemedText style={s.headerText}>Welcome!</ThemedText>
+              <ThemedText style={s.subText}>
+                We're glad to have you back
+              </ThemedText>
+            </View>
+            <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
               <View>
                 <Input
                   id="email"
@@ -237,6 +230,7 @@ const Signin = () => {
                 </TouchableOpacity>
               </View>
             </ScrollView>
+            </View>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
       </SafeAreaView>

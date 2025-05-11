@@ -100,7 +100,7 @@ const ResetPassword = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>Reset Password</ThemedText>
                 <ThemedText style={s.subText}>

@@ -16,17 +16,17 @@ export default function AuthLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerLeft: () => (
-          <TouchableOpacity
-            style={{
-              marginLeft: 24,
-              position: "relative",
-            }}
-            onPress={() => router.back()}
-          >
-            <AntDesign name="arrowleft" size={24} color="black" />
-          </TouchableOpacity>
-        ),
+        // headerLeft: () => (
+        //   <TouchableOpacity
+        //     style={{
+        //       marginLeft: 24,
+        //       // position: "relative",
+        //     }}
+        //     onPress={() => router.back()}
+        //   >
+        //     <AntDesign name="arrowleft" size={24} color="black" />
+        //   </TouchableOpacity>
+        // ),
         headerShadowVisible: false,
         headerTitle: "",
         // headerShown: false,
@@ -51,6 +51,42 @@ export default function AuthLayout() {
         name="family-type"
         options={{
           title: "Family Type",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="family-profile"
+        options={{
+          title: "Family Profile",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="interest-topic"
+        options={{
+          title: "Interest Topic",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="invite-family"
+        options={{
+          title: "Invite Family",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="invite-spouse"
+        options={{
+          title: "Invite Spouse",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={28} name="paperplane.fill" color={color} />
           ),

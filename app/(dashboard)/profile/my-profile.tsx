@@ -123,8 +123,8 @@ const MyProfile = () => {
 
   return (
     <SafeAreaView style={p.safeContainer}>
-      <ScrollView>
-        {/* <FlatList
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}>
+        {/* <FlatList showsVerticalScrollIndicator={false}
           data={profileData}
           keyExtractor={(item, idx: any) => idx}
           renderItem={({ item }) => (

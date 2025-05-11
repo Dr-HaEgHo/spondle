@@ -70,7 +70,7 @@ const Chat: React.FC = () => {
       />
       <View style={styles.container}>
         {/* Header */}
-        <ScrollView style={styles.scrollView}>
+        <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={styles.scrollView}>
           {/* Conversation Prompt */}
           <Text style={styles.prompt}>Today</Text>
 

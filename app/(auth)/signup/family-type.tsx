@@ -49,6 +49,17 @@ const FamilyType = () => {
       <Stack.Screen
         options={{
           headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                // position: "relative",
+              }}
+              onPress={() => router.push('/(auth)/signup/signup')}
+            >
+              <AntDesign name="arrowleft" size={24} color="black" />
+            </TouchableOpacity>
+          ),
           headerShadowVisible: false,
         }}
       />
@@ -64,33 +75,42 @@ const FamilyType = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              style={s.container}
+            >
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Select Your Family Type
+                  Select Your family type
                 </ThemedText>
                 <ThemedText style={s.subText}>
-                  What type of family do you have
+                  What type of family do you have?
                 </ThemedText>
               </View>
 
               <View style={{ gap: 24 }}>
-                
                 <Button
+                  title="We have kids"
                   onPress={() => {
                     setSetupLocal("PARENTING");
                   }}
-                  title="Parenting Family"
                   variant="outline"
                   buttonStyle={{
                     paddingVertical: 12,
                     width: "100%",
                     borderRadius: 99,
-                    borderColor: setupLocal === "PARENTING" ? Colors['light'].primary : Colors['light'].borderGray,
+                    borderColor:
+                      setupLocal === "PARENTING"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
                   }}
                   textStyle={{
                     fontWeight: 500,
-                    color: setupLocal === "PARENTING" ? Colors['light'].primary : Colors['light'].borderGray,
+                    color:
+                      setupLocal === "PARENTING"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
                   }}
                   iconFront={
                     <Image
@@ -102,7 +122,7 @@ const FamilyType = () => {
                   }
                 />
                 <Button
-                  title="Partnered Family"
+                  title="We don’t have kids yet"
                   onPress={() => {
                     setSetupLocal("PARTNERED");
                   }}
@@ -111,12 +131,18 @@ const FamilyType = () => {
                     paddingVertical: 12,
                     width: "100%",
                     borderRadius: 99,
-                    borderColor: setupLocal === "PARTNERED" ? Colors['light'].primary : Colors['light'].borderGray,
+                    borderColor:
+                      setupLocal === "PARTNERED"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
                     filter: "grayscale(100%)",
                   }}
                   textStyle={{
                     fontWeight: 500,
-                    color: setupLocal === "PARTNERED" ? Colors['light'].primary : Colors['light'].borderGray,
+                    color:
+                      setupLocal === "PARTNERED"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
                   }}
                   iconFront={
                     <Image

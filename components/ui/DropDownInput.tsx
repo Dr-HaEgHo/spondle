@@ -88,7 +88,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
           activeOpacity={1}
         >
           <View style={styles.modalContent}>
-            <FlatList
+            <FlatList showsVerticalScrollIndicator={false}
               data={options}
               keyExtractor={(item) => item.value}
               renderItem={({ item }) => (

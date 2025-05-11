@@ -120,11 +120,11 @@ const NewPassword = () => {
           keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView style={s.container}>
+            <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={s.container}>
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Welcome Back</ThemedText>
+                <ThemedText style={s.headerText}>Create new password</ThemedText>
                 <ThemedText style={s.subText}>
-                  We're glad to have you back
+                  Enter your new password
                 </ThemedText>
               </View>
 

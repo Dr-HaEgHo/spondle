@@ -24,7 +24,7 @@ const ChatScreenLoader = () => {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollView}>
+      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scrollView}>
         <Shimmer style={styles.prompt} />
         {/* Simulate a few chat bubbles */}
         {[...Array(3)].map((_, idx) => (

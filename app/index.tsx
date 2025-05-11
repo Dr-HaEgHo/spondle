@@ -62,7 +62,7 @@ const Onboarding = () => {
         }}
       /> */}
       <SafeAreaView style={i.safeContainer}>
-        <ScrollView style={i.container}>
+        <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={i.container}>
           <Image
             source={require("@/assets/images/pills.png")}
             alt="title"

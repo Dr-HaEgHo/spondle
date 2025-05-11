@@ -204,7 +204,7 @@ const Home = () => {
                     subtitle="you don't have any tasks"
                   />
                 ) : (
-                  <FlatList
+                  <FlatList showsVerticalScrollIndicator={false}
                     data={tasks}
                     numColumns={2}
                     // style={{flex:1}}

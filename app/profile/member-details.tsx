@@ -76,7 +76,7 @@ const MemberDetails = () => {
       <View
         style={styles.safeContainer}
       >
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={userProfiles}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({ item }) => (

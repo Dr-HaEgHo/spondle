@@ -72,7 +72,7 @@ const Prompt = () => {
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
         ]}
       >
-        <FlatList
+        <FlatList showsVerticalScrollIndicator={false}
           data={topics}
           numColumns={2}
           // style={{flex:1}}
