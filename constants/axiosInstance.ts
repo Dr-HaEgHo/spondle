@@ -6,8 +6,6 @@ import navigationService from '@/constants/navigationService';
 import Toast from 'react-native-toast-message';
 
 
-
-
 // Set up the axios instance with default settings
 const axiosInstance = axios.create({
   // baseURL: process.env.BASE_URL, // Replace with your API base URL or use environment variable
@@ -55,6 +53,13 @@ axiosInstance.interceptors.response.use(
         text1: "session expired, please login"
       })
 
+    }
+    if(error === "Error: AxiosError: Network Error"){
+      navigationService.replace('/(auth)/signin/login');
+      Toast.show({
+        type: "error",
+        text1: "session expired, please login"
+      })
     }
     return Promise.reject(error);
   }

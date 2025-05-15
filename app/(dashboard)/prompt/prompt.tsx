@@ -31,43 +31,57 @@ import {
 } from "@/constants/data";
 import { chat, GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
-import { getPrompts } from "@/constants/promptService";
+import { getTopics } from "@/constants/promptService";
+import { Topics } from "@/components/prompt/Topics";
+import Toast from "react-native-toast-message";
+import { usePromptStore } from "@/store/prompts";
+import { TopicsLoader } from "@/components/prompt/TopicsLoader";
 
 const Prompt = () => {
   const colorScheme = useColorScheme();
-  const { setChat, setChatTheme, setTopics, setSeeHeader } =
-    useContext(GlobalContext);
-  const [idSelector, setSelector] = useState("");
-  const [ loading, setLoading ] = useState<boolean>(false);
+  const { setChat, setChatTheme, setSeeHeader } = useContext(GlobalContext);
+  // const [idSelector, setSelector] = useState("");
+  const [loading, setLoading] = useState<boolean>(false);
+  const { setTopics, topics, setPromptId } = usePromptStore();
 
-  const result = useFindData(partnerPrompts, "selector", idSelector);
+  // const result = useFindData(partnerPrompts, "selector", idSelector);
 
   const handleChats = (data: any, sel: string) => {
     const result = data.find((item: chat) => item.selector === sel);
     setChat(result);
   };
 
+  const handlePromptId = (id: string) => {
+    if (!id) {
+      return;
+    }
+    setPromptId(id);
+  };
 
-  const fetchPrompts = async () => {
+  const fetchTopics = async () => {
     setLoading(true);
-    try{
-      const res = await getPrompts();
-      console.log("FETCH PROMPTS SUCCESS:::::", res)
-      
-      if(res){
+    try {
+      const res = await getTopics();
+      // console.log("FETCH TOPICS SUCCESS:::::", res.topics);
+
+      if (res) {
         // Do the needful thing to the prompts
+        setTopics(res.topics);
       }
       setLoading(false);
-    }
-    catch(err: any){
-      console.log("FETCH PROMPTS ERROR:::::", err)
+    } catch (err: any) {
+      // console.log("FETCH TOPICS ERROR:::::", err);
+      Toast.show({
+        type: "error",
+        text1: "Error Fetching Topics",
+      });
       setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    // fetchPrompts()
-  }, [])
+    fetchTopics();
+  }, []);
 
   return (
     <>
@@ -89,195 +103,51 @@ const Prompt = () => {
         }}
       />
 
-      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         style={[
           styles.safeContainer,
-          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" , paddingBottom: 30},
+          {
+            backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff",
+            paddingBottom: 30,
+          },
         ]}
       >
         <View style={styles.container}>
           <View style={{ flex: 1, gap: 44 }}>
-            {/* TOPICS */}
-            <View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                }}
-              >
-                <ThemedText style={s.headerText}>Partnered Topics</ThemedText>
-                <TouchableOpacity
-                  onPress={() => {
-                    setTopics(partnerPrompts);
-                    setSeeHeader("Partnered Prompt");
-                    router.push("/see-prompt/seeall");
+            {loading === true ? (
+              <TopicsLoader />
+            ) : topics === null ? (
+              <View style={{
+                flex: 1,
+                justifyContent: "center",
+                alignItems : "center"
+              }}>
+                <ThemedText>Oops!, No Topics Found</ThemedText>
+              </View>
+            ) : (
+              // TOPICS
+              topics.map((item: any, idx: number) => (
+                <Topics
+                  key={idx}
+                  title={item.name}
+                  bgColor={item.bgColour}
+                  identifier={item.id}
+                  color={item.colour}
+                  headerText="Partnered Topics"
+                  prompts={partnerPrompts}
+                  image={item.imgUrl}
+                  onPromptPress={(item: any) => {
+                    
+                    // setChatTheme(item.id);
+                    // handleChats(partnerPrompts, item.selector);
                   }}
-                >
-                  <ThemedText style={styles.seeAll}>See All</ThemedText>
-                </TouchableOpacity>
-              </View>
-              <View
-                style={{
-                  marginTop: 18,
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  gap: 4,
-                }}
-              >
-                {partnerPrompts ?
-                  partnerPrompts.map((item, idx: number) => (
-                    <PromptCard
-                      onPress={() => {
-                        router.push("/(chat)/chat");
-                        setChatTheme(item.id);
-                        handleChats(partnerPrompts, item.selector);
-                      }}
-                      key={idx}
-                      tag={item.tag}
-                      question={item.title}
-                      tagStyle={{ backgroundColor: item.colors.tagBg }}
-                      tagTextStyle={{ color: item.colors.tag }}
-                      containerStyle={{
-                        width: "48%",
-                        display: idx > 1 ? "none" : "flex",
-                        aspectRatio: 164 / 140,
-                        backgroundColor: item.colors.bg,
-                      }}
-                      questionStyle={{
-                        fontSize: 16,
-                        fontWeight: 500,
-                        maxWidth: "100%",
-                        color: item.colors.title,
-                      }}
-                      backgroundImage={item.image}
-                    />
-                  )): (
-                    <View>
-                      <ThemedText>
-                        No Prompts Found
-                      </ThemedText>
-                    </View>
-                  ) }
-              </View>
-            </View>
+                />
+              ))
+            )}
 
-            {/* TOPICS */}
-            <View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                }}
-              >
-                <ThemedText style={s.headerText}>Parenting Topics</ThemedText>
-                <TouchableOpacity
-                  onPress={() => {
-                    setTopics(parentPrompts);
-                    setSeeHeader("Parented Prompt");
-                    router.push("/see-prompt/seeall");
-                  }}
-                >
-                  <ThemedText style={styles.seeAll}>See All</ThemedText>
-                </TouchableOpacity>
-              </View>
-              <View
-                style={{
-                  marginTop: 18,
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  gap: 4,
-                }}
-              >
-                {parentPrompts &&
-                  parentPrompts.map((item, idx: number) => (
-                    <PromptCard
-                      onPress={() => {
-                        router.push("/(chat)/chat");
-                        setChatTheme(item.id);
-                        handleChats(parentPrompts, item.selector);
-                      }}
-                      key={idx}
-                      tag={item.tag}
-                      question={item.title}
-                      tagStyle={{ backgroundColor: item.colors.tagBg }}
-                      tagTextStyle={{ color: item.colors.tag }}
-                      containerStyle={{
-                        width: "48%",
-                        display: idx > 1 ? "none" : "flex",
-                        aspectRatio: 164 / 140,
-                        backgroundColor: item.colors.bg,
-                      }}
-                      questionStyle={{
-                        fontSize: 16,
-                        maxWidth: "100%",
-                        fontWeight: 500,
-                        color: item.colors.title,
-                      }}
-                      backgroundImage={item.image}
-                    />
-                  ))}
-              </View>
-            </View>
-
-            {/* TOPICS */}
-            <View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                }}
-              >
-                <ThemedText style={s.headerText}>
-                  Health and Wellness Topics
-                </ThemedText>
-                <TouchableOpacity
-                  onPress={() => {
-                    setTopics(healthPrompts);
-                    setSeeHeader("Health and Wellness Prompt");
-                    router.push("/see-prompt/seeall");
-                  }}
-                >
-                  <ThemedText style={styles.seeAll}>See All</ThemedText>
-                </TouchableOpacity>
-              </View>
-              <View
-                style={{
-                  marginTop: 18,
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  gap: 4,
-                }}
-              >
-                {healthPrompts &&
-                  healthPrompts.map((item, idx: number) => (
-                    <PromptCard
-                      onPress={() => {
-                        router.push("/(chat)/chat");
-                        setChatTheme(item.id);
-                        handleChats(healthPrompts, item.selector);
-                      }}
-                      key={idx}
-                      tag={item.tag}
-                      question={item.title}
-                      tagStyle={{ backgroundColor: item.colors.tagBg }}
-                      tagTextStyle={{ color: item.colors.tag }}
-                      containerStyle={{
-                        display: idx > 1 ? "none" : "flex",
-                        width: "48%",
-                        aspectRatio: 164 / 140,
-                        backgroundColor: item.colors.bg,
-                      }}
-                      questionStyle={{
-                        fontSize: 16,
-                        maxWidth: "100%",
-                        fontWeight: 500,
-                        color: item.colors.title,
-                      }}
-                      backgroundImage={item.image}
-                    />
-                  ))}
-              </View>
-            </View>
+            
           </View>
         </View>
       </ScrollView>

@@ -1,48 +1,62 @@
-import { s } from "@/assets/styles/home/home.styles";
 import { ThemedText } from "@/components/ThemedText";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign, Entypo } from "@expo/vector-icons";
+import { Entypo } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 import {
   FlatList,
-  Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   StyleSheet,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   useColorScheme,
   View,
 } from "react-native";
 // import { View } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
-import { TaskCard } from "@/components/home/TaskCard";
 import { PromptCard } from "@/components/home/PromptCard";
 import {
-  healthPrompts,
-  parentPrompts,
   partnerPrompts,
-  tasks,
 } from "@/constants/data";
-import { chat, GlobalContext } from "@/context/context";
+import { GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
+import { usePromptStore } from "@/store/prompts";
+import { getPrompts } from "@/constants/promptService";
+import { TaskCardLoader } from "@/components/home/TaskCardLoader";
 
 const Prompt = () => {
   const colorScheme = useColorScheme();
-  const { setChat, setChatTheme, setTopics, topics, seeHeader } =
-    useContext(GlobalContext);
+  const { setChat, setChatTheme, seeHeader } = useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
 
+  const { prompts, setPrompts, promptId, setPromptId, topicId } =
+    usePromptStore();
   const result = useFindData(partnerPrompts, "selector", idSelector);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const handleChats = (data: any, sel: string) => {
-    const result = data.find((item: chat) => item.selector === sel);
-    setChat(result);
+  const handlePromptId = (id: string) => {
+    if (!id) {
+      return;
+    }
+    setPromptId(id);
   };
+
+  const fetchPrompts = async () => {
+    setLoading(true);
+    try {
+      const res = await getPrompts(topicId);
+      // console.log("FETCH PROMPTS SUCCESS:::::", res);
+
+      if (res) {
+        // Do the needful thing to the prompts
+        setPrompts(res.prompts);
+      }
+      setLoading(false);
+    } catch (err: any) {
+      // console.log("FETCH PROMPTS ERROR:::::", err);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPrompts();
+  }, []);
 
   return (
     <>
@@ -72,49 +86,74 @@ const Prompt = () => {
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
         ]}
       >
-        <FlatList showsVerticalScrollIndicator={false}
-          data={topics}
-          numColumns={2}
-          // style={{flex:1}}
-          columnWrapperStyle={{
-            justifyContent: "space-between", // or 'flex-start' with margins
-            gap: 12, // optional if supported (RN 0.71+)
-            marginBottom: 16,
-            marginTop: 13,
-            flex: 1, // vertical gap
-            // backgroundColor: "pink"
-          }}
-          scrollEnabled={true}
-          keyExtractor={(_, idx: number) => idx.toString()}
-          contentContainerStyle={styles.flatContainer}
-          renderItem={({ item }) => (
-            <PromptCard
-              onPress={() => {
-                router.push("/(chat)/chat");
-                setChatTheme(item.id);
-                handleChats(topics, item.selector);
-              }}
-              tag={item.tag}
-              question={item.title}
-              tagStyle={{ backgroundColor: item.colors.tagBg }}
-              tagTextStyle={{ color: item.colors.tag }}
-              containerStyle={{
-                width: "48%",
-                flexWrap: "wrap",
-                // display: idx > 1 ? "none" : "flex",
-                aspectRatio: 164 / 140,
-                backgroundColor: item.colors.bg,
-              }}
-              questionStyle={{
-                fontSize: 16,
-                fontWeight: 500,
-                maxWidth: "100%",
-                color: item.colors.title,
-              }}
-              backgroundImage={item.image}
-            />
-          )}
-        />
+        {loading === true ? (
+          [1, 2, 3, 4].map((_, idx: number) => (
+            <View style={{
+              flexDirection: "row",
+              justifyContent:"space-between",
+              marginBottom: 4
+            }}>
+              <TaskCardLoader key={idx}/>
+              <TaskCardLoader key={idx}/>
+            </View>
+          ))
+        ) : prompts === null ? (
+          <View
+            style={{
+              flex: 1,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <ThemedText>Oops!, No Topics Found</ThemedText>
+          </View>
+        ) : (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={prompts}
+            numColumns={2}
+            // style={{flex:1}}
+            columnWrapperStyle={{
+              justifyContent: "space-between", // or 'flex-start' with margins
+              gap: 12, // optional if supported (RN 0.71+)
+              marginBottom: 16,
+              marginTop: 13,
+              flex: 1, // vertical gap
+              // backgroundColor: "pink"
+            }}
+            scrollEnabled={true}
+            keyExtractor={(_, idx: number) => idx as unknown as string}
+            contentContainerStyle={styles.flatContainer}
+            renderItem={({ item }) => (
+              <PromptCard
+                onPress={() => {
+                  handlePromptId(item.id);
+                  router.push("/(chat)/chat");
+                  // setChatTheme(item.id);
+                  // handleChats(topics, item.selector);
+                }}
+                tag={item.tag}
+                question={item.question}
+                tagStyle={{ backgroundColor: item.topic.colour }}
+                tagTextStyle={{ color: "white" }}
+                containerStyle={{
+                  width: "48%",
+                  flexWrap: "wrap",
+                  // display: idx > 1 ? "none" : "flex",
+                  aspectRatio: 164 / 140,
+                  backgroundColor: item.topic.bgColour,
+                }}
+                questionStyle={{
+                  fontSize: 16,
+                  fontWeight: 500,
+                  maxWidth: "100%",
+                  color: item.topic.colour,
+                }}
+                backgroundImage={item.image}
+              />
+            )}
+          />
+        )}
       </View>
     </>
   );

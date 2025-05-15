@@ -8,9 +8,13 @@ import {
   TextInput,
   StyleSheet,
   Image,
+  ToastAndroid,
+  Alert,
+  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import * as Clipboard from "expo-clipboard";
 
 interface SocialShareModalProps {
   visible: boolean;
@@ -23,30 +27,30 @@ const platforms = [
   {
     name: "X",
     url: "https://twitter.com/intent/tweet?url=",
-    icon: require('@/assets/icons/x.png'),
+    icon: require("@/assets/icons/x.png"),
     color: "#000000",
-    bg: "#f7f7f7"
+    bg: "#f7f7f7",
   },
   {
     name: "Facebook",
     url: "https://www.facebook.com/sharer/sharer.php?u=",
-    icon: require('@/assets/icons/fb.png'),
+    icon: require("@/assets/icons/fb.png"),
     color: "#1877f2",
-    bg:"#E8F1FE"
+    bg: "#E8F1FE",
   },
   {
     name: "Instagram",
     url: "https://www.instagram.com/",
-    icon: require('@/assets/icons/ig.png'),
+    icon: require("@/assets/icons/ig.png"),
     color: "#9747FF",
-    bg:"#EBDCFE"
+    bg: "#EBDCFE",
   }, // Instagram doesn’t support direct sharing
   {
     name: "WhatsApp",
     url: "https://api.whatsapp.com/send?text=",
-    icon: require('@/assets/icons/wa.png'),
+    icon: require("@/assets/icons/wa.png"),
     color: "#25D366",
-    bg:"#E9FBF0"
+    bg: "#E9FBF0",
   },
 ];
 
@@ -59,6 +63,20 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const handleShare = (platform: any) => {
     const url = platform.url + encodeURIComponent(shareLink);
     Linking.openURL(url);
+  };
+
+  const copyToClipboard = async (link:string) => {
+    await Clipboard.setStringAsync(link);
+
+    if(!link || link === ""){
+      return
+    }
+
+    if (Platform.OS === "android") {
+      ToastAndroid.show("Link copied to clipboard!", ToastAndroid.SHORT);
+    } else {
+      Alert.alert("Copied", "Link copied to clipboard!");
+    }
   };
 
   return (
@@ -78,7 +96,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 style={{
                   width: 16,
                   height: 16,
-                  resizeMode: "contain"
+                  resizeMode: "contain",
                 }}
               />
             </View>
@@ -93,25 +111,29 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 onPress={() => handleShare(platform)}
                 style={styles.socialButton}
               >
-                <View style={{
-                  backgroundColor: platform.bg,
-                  width: 42,
-                  height: 42,
-                  borderRadius: 99,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginBottom: 5
-                }}>
+                <View
+                  style={{
+                    backgroundColor: platform.bg,
+                    width: 42,
+                    height: 42,
+                    borderRadius: 99,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: 5,
+                  }}
+                >
                   <Image
                     source={platform.icon}
                     style={{
                       width: 16,
-                      height: 16, 
-                      resizeMode: "contain"
+                      height: 16,
+                      resizeMode: "contain",
                     }}
                   />
                 </View>
-                <Text style={[styles.socialText, {color: platform.color}]}>{platform.name}</Text>
+                <Text style={[styles.socialText, { color: platform.color }]}>
+                  {platform.name}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -126,8 +148,9 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
             <TouchableOpacity
               onPress={() => {
                 // Copy to clipboard
+                copyToClipboard(shareLink)
                 // Optional: Install expo-clipboard for better support
-                Linking.openURL(shareLink);
+                // Linking.openURL(shareLink);
               }}
             >
               <Image
@@ -135,7 +158,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 style={{
                   width: 16,
                   height: 16,
-                  resizeMode: "contain"
+                  resizeMode: "contain",
                 }}
               />
             </TouchableOpacity>
@@ -209,7 +232,7 @@ const styles = StyleSheet.create({
     fontSize: 8,
     color: "#333",
     marginTop: 4,
-    fontFamily: "Roboto"
+    fontFamily: "Roboto",
   },
   linkContainer: {
     flexDirection: "row",

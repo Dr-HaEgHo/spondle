@@ -26,7 +26,7 @@ export default function DashboardLayout() {
       const res = await getUserProfile();
 
       if (res) {
-        // console.log("this is the profile data response :::::::", res.user);
+        // console.log("USER PROFILE SUCCESS:::::::", res.user);
         setUserProfile(res.user);
       }
       Toast.show({
@@ -35,7 +35,7 @@ export default function DashboardLayout() {
       });
       setLoadingProfile(false);
     } catch (err) {
-      // console.log("USER PROFILE ERROR::::: ", err);
+      console.log("USER PROFILE ERROR::::: ", err);
       setLoadingProfile(false);
     }
   };

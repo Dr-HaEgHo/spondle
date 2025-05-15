@@ -48,7 +48,7 @@ const Signin = () => {
 
       const response = await loginUser(newUser);
       console.log("Login Successful:", response);
-      if (response) {
+      if(response){
         const username = response.user;
 
         login(username.email, response.user);
@@ -63,12 +63,12 @@ const Signin = () => {
       setLoading(false);
     } catch (error: any) {
       setLoading(false);
-      console.error("Error registering user:", error);
+      console.error("LOGIN ERROR::::::", error.message);
 
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'
         text1: "OOPS!, An Error Occured",
-        text2: error.toString(),
+        text2: error.message,
       });
       if (error.toString() === "Error: Email address is not verified") {
         router.push("/(auth)/confirm-email");

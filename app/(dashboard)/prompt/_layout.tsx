@@ -14,36 +14,10 @@ import Toast from "react-native-toast-message";
 export default function PromptLayout() {
   const colorScheme = useColorScheme();
 
-  const { setTopics } = usePromptStore();
-
-  const [ loading, setLoading ] = useState<boolean>(false)
-
-  const fetchTopics = async () => {
-      setLoading(true);
-      try{
-        const res = await getTopics();
-        console.log("FETCH TOPICS SUCCESS:::::", res)
-        
-        if(res){
-          // Do the needful thing to the prompts
-          setTopics(res.topics);
-        }
-        setLoading(false);
-      }
-      catch(err: any){
-        console.log("FETCH TOPICS ERROR:::::", err)
-        Toast.show({
-          type: "error",
-          text1: "Error Fetching Topics",
-          
-        })
-        setLoading(false);
-      }
-    }
   
-    useEffect(() => {
-      fetchTopics()
-    }, [])
+  const [loading, setLoading] = useState<boolean>(false);
+  
+  
 
   return (
     <Tabs

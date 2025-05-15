@@ -43,14 +43,14 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
 
   return (
     <>
-      {sender === "me" ? (
+      {sender !== "me" ? (
         <View style={[styles.wrapper, containerStyle]}>
           <View
             style={[
               styles.bubbleRow,
             ]}
           >
-            <View style={[styles.bubble, bubbleStyle, {backgroundColor: chatThemes[chatTheme].bubble}]}>
+            <View style={[styles.bubble, bubbleStyle]}>
               <Text style={[styles.messageText, messageStyle]}>{message}</Text>
             </View>
             <Image source={avatar} style={styles.avatar} />

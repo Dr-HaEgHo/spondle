@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import {
   FlatList,
   Image,
@@ -17,6 +17,8 @@ import {
   TouchableWithoutFeedback,
   useColorScheme,
   View,
+  ScrollView,
+  RefreshControl,
 } from "react-native";
 // import { View } from "react-native-safe-area-context";
 import { Icon } from "@iconify/react";
@@ -34,6 +36,8 @@ import { getDailyPrompt } from "@/constants/promptService";
 import EmptyState from "@/components/ui/EmptyState";
 import { useTaskStore } from "@/store/tasks";
 import { getUserTasks } from "@/constants/taskService";
+import { DailyPromptCard } from "@/components/home/DailyPromptCard";
+import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
 
 const Home = () => {
   const colorScheme = useColorScheme();
@@ -47,32 +51,28 @@ const Home = () => {
   } = useContext(GlobalContext);
 
   const { userProfile } = useAuthStore();
-  const { setPromptId } = usePromptStore();
+  const { setPromptId, dailyPrompt, setDailyPrompt } = usePromptStore();
 
-  const { upcomingTasks, setUpcomingTasks } = useTaskStore()
+  const { upcomingTasks, setUpcomingTasks } = useTaskStore();
 
   // STATES======================================
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
   const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
+  const [refreshing, setRefreshing] = useState(false);
 
-  // const handleChats = (data?: any, sel?: string) => {
-  //   const result = {
-  //     id: 1,
-  //     selector: "prompt-001",
-  //     title: "What’s one fun activity we can do this weekend?",
-  //     tag: "Family Bonding",
-  //     image: require("@/assets/images/lego.png"),
-  //     colors: {
-  //       bg: "#EEF6FF",
-  //       title: "#6275B0",
-  //       tag: "#9CA3AF",
-  //       tagBg: "white",
-  //     },
-  //     chats,
-  //   };
-  //   setChat(result);
-  //   setChatTheme(0);
-  // };
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await fetchDailyPrompt(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const handlePromptId = (id: string) => {
     if (!id) {
@@ -80,7 +80,6 @@ const Home = () => {
     }
     setPromptId(id);
   };
-  const { dailyPrompt, setDailyPrompt } = usePromptStore();
 
   const fetchDailyPrompt = async () => {
     setLoadingPrompt(true);
@@ -105,8 +104,8 @@ const Home = () => {
     setLoadingPrompt(true);
     try {
       const res = await getUserTasks();
-      if(res){
-        setUpcomingTasks(res.tasks)
+      if (res) {
+        setUpcomingTasks(res.tasks);
       }
       setLoadingPrompt(false);
     } catch (err) {
@@ -120,7 +119,7 @@ const Home = () => {
 
   useEffect(() => {
     fetchDailyPrompt();
-    fetchTasks()
+    // fetchTasks();
   }, []);
 
   return (
@@ -150,7 +149,10 @@ const Home = () => {
           </ThemedText>
         </View>
       ) : (
-        <View
+        <ScrollView
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
           style={[
             styles.safeContainer,
             { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
@@ -158,17 +160,16 @@ const Home = () => {
         >
           <View style={styles.container}>
             <View style={s.headContent}>
-              <ThemedText style={s.headerText}>
-                Prompt of the day, {userProfile?.firstName}
-              </ThemedText>
+              <ThemedText style={s.headerText}>Prompt of the day</ThemedText>
               {loadingPrompt ? (
                 <PromptCardLoader />
               ) : dailyPrompt === null ? (
-                <View>
-                  <ThemedText>Error Loading Prompt</ThemedText>
-                </View>
+                <NoDailyPromptCard
+                  tag="Couldn't load daily prompt"
+                  error="Oops! an error Occured"
+                />
               ) : (
-                <PromptCard
+                <DailyPromptCard
                   onPress={() => {
                     handlePromptId(dailyPrompt.id);
                     router.push("/(chat)/chat");
@@ -198,13 +199,16 @@ const Home = () => {
               </ThemedText>
               <View style={{ flex: 1, marginTop: 24 }}>
                 {upcomingTasks === null ? (
-                  <EmptyState 
+                  <EmptyState
                     actionLabel="Add Task"
-                    onActionPress={() => {router.push('/(dashboard)/tools')}}
+                    onActionPress={() => {
+                      router.push("/(dashboard)/tools");
+                    }}
                     subtitle="you don't have any tasks"
                   />
                 ) : (
-                  <FlatList showsVerticalScrollIndicator={false}
+                  <FlatList
+                    showsVerticalScrollIndicator={false}
                     data={tasks}
                     numColumns={2}
                     // style={{flex:1}}
@@ -241,7 +245,7 @@ const Home = () => {
               </View>
             </View>
           </View>
-        </View>
+        </ScrollView>
       )}
     </>
   );

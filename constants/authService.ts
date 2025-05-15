@@ -223,8 +223,8 @@ export const getUserProfile = async () => {
   } catch (error: any) {
     console.log(
       "Verification Failed:",
-      error?.response?.data || error?.message
+      error?.response?.data || error?.msg
     );
-    throw new Error(error?.response?.data?.message || "Verification Failed");
+    throw new Error(error?.response?.data?.msg );
   }
 };

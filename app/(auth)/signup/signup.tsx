@@ -62,7 +62,7 @@ const Signup = () => {
         text1: "An error Occured",
         text2: error.message
       }) 
-      console.error("Error registering user:", error.message);
+      console.error("REGISTER ERROR::::::", error.message);
     }
   };
 

@@ -26,7 +26,7 @@ type PromptCardProps = {
 };
 
 export const PromptCard: React.FC<PromptCardProps> = ({
-  tag = "Family Bonding",
+  tag = "Open ended reflections",
   question,
   backgroundColor = "#9255D0",
   tagStyle,
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   },
   tagText: {
     color: "#fff",
-    fontSize: 11,
+    fontSize: 7,
     fontWeight: "500",
   },
   question: {
@@ -94,8 +94,8 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: -20,
     right: -10,
-    width: 97,
-    height: 99,
+    width: 77,
+    height: 79,
     opacity: 1,
   },
 });
