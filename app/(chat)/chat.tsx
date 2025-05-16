@@ -283,7 +283,7 @@ const Chat: React.FC = () => {
                   <></>
                 )}
 
-                {loadingMsg || loChat ? (
+                {loadingMsg ? (
                   <ActivityIndicator />
                 ) : messages === null ? (
                   <></>
@@ -321,7 +321,7 @@ const Chat: React.FC = () => {
                     onPress={handleNudgePartner}
                   >
                     <Text style={[styles.nudgeButtonText, {}]}>
-                      Nudge your partner to give a response
+                      Nudge your partner
                     </Text>
                   </TouchableOpacity>
                 )
@@ -478,7 +478,6 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   nudgeButton: {
-    backgroundColor: "#8959C6",
     paddingVertical: 14,
     borderRadius: 20,
     alignItems: "center",

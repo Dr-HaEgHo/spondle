@@ -2,15 +2,18 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 
 type NudgeNotificationCardProps = {
-  initial: string;
+  initial?: string;
   message: string;
+  url: string;
   onView: () => void;
   onCancel: () => void;
+
 };
 
 const NotificationNudgeCard: React.FC<NudgeNotificationCardProps> = ({
   initial,
   message,
+  url,
   onView,
   onCancel
 }) => {
@@ -18,16 +21,18 @@ const NotificationNudgeCard: React.FC<NudgeNotificationCardProps> = ({
     <View style={styles.container}>
       <View style={styles.avatarWrapper}>
         <View style={styles.avatar}>
-          <Text style={styles.initial}>{initial}</Text>
+          <Text style={styles.initial}>{initial ?? 'P'}</Text>
         </View>
       </View>
 
       <View style={styles.content}>
         <Text style={styles.message}>{message}</Text>
         <View style={styles.buttons}>
-          <TouchableOpacity onPress={onView} style={styles.viewButton}>
+          {
+            url !== null && <TouchableOpacity onPress={onView} style={styles.viewButton}>
             <Text style={styles.viewText}>View</Text>
           </TouchableOpacity>
+          }
           <TouchableOpacity onPress={onCancel} style={styles.cancelButton}>
             <Text style={styles.cancelText}>Cancel</Text>
           </TouchableOpacity>

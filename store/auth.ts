@@ -33,8 +33,8 @@ export const useAuthStore = create<AuthState>((set) => ({
   userEmail: "",
   token: null,
 
-  login: (username, data) =>
-    set({ user: username, userDetails: data, isAuthenticated: true }),
+  login: (username) => set({ user: username, isAuthenticated: true }),
+  
   setUserProfile: (data) => set({ userProfile: data }),
   setId: (id) => set({ userId: id }),
   setFamilyName: (name) => set({ familyName: name }),

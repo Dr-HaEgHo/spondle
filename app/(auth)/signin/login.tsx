@@ -47,7 +47,7 @@ const Signin = () => {
       };
 
       const response = await loginUser(newUser);
-      console.log("Login Successful:", response);
+      console.log("Login Successful:", response.user);
       if(response){
         const username = response.user;
 

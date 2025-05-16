@@ -64,3 +64,9 @@ export const familyNameSchema = yup.object().shape({
 export const emailSchema = yup.object().shape({
   email: yup.string().email("Please enter a valid email").required("Required"),
 });
+
+export const inviteFamilySchema = yup.object().shape({
+  firstName: yup.string().required("Required"),
+  lastName: yup.string().required("Required"),
+  email: yup.string().email("Please enter a valid email").required("Required")
+});

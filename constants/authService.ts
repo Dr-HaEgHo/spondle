@@ -40,6 +40,12 @@ interface RegisterFamilyPayload {
   topics: string[];
 }
 
+interface InviteFamily {
+  firstName: string;
+  lastName: string;
+  email: string;
+  roleId?: string;
+}
 interface RegisterUserResponse {
   message: string;
   userId: string;
@@ -186,19 +192,17 @@ export const registerFamily = async (payload: RegisterFamilyPayload) => {
   }
 };
 
-export const inviteSpouse = async (payload: RegisterFamilyPayload) => {
+export const inviteSpouse = async (payload: InviteFamily, id: string) => {
+  console.log("FAMILY IDEEEEEE:::::::", id, payload)
   try {
-    const response = await axiosInstance.post("/invite-spouse", payload);
-    if (response) {
-      navigationService.navigate("/(auth)/signup/invite-spouse");
-    }
+    const response = await axiosInstance.post(`/family/invite/${id}`, payload);
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
-      error?.response?.data || error?.message
+      "invite failed",
+      error?.response?.data || error?.msg
     );
-    throw new Error(error?.response?.data?.message || "Verification Failed");
+    throw new Error(error?.response?.data?.msg);
   }
 };
 

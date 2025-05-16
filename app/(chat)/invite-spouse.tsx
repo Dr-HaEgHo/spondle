@@ -2,12 +2,10 @@ import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -17,12 +15,9 @@ import {
   useColorScheme,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
-import { FileUploadInput } from "@/components/ui/FileUploadInput";
 import { useAuthStore } from "@/store/auth";
-import { forgotPassword } from "@/constants/authService";
-import { emailSchema } from "@/schemas";
+import { inviteSpouse } from "@/constants/authService";
+import { inviteFamilySchema } from "@/schemas";
 import { useFormik } from "formik";
 import Toast from "react-native-toast-message";
 
@@ -31,28 +26,26 @@ const InvviteSpouse = () => {
 
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  // const [userEmail, setUserEmail] = useState<string | null>(null);
 
-  const { setUserEmail } = useAuthStore();
-
-  // const  { login } = useAuthStore()
+  const { setUserEmail, userProfile } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
     // console.log("Registration Successful:", values);
     try {
-      const newUser = {
+      const newSpouse = {
+        firstName: values.firstName,
+        lastName: values.lastName,
         email: values.email.toLowerCase(),
+        roleId: userProfile.familyId,
       };
 
-      const response = await forgotPassword(newUser);
-      console.log("Invite Sent, Successful:", response.user.email);
+      const response = await inviteSpouse(newSpouse, userProfile.familyId);
+      console.log("INVITE SENT SUCCESFUL::::::", response.user.email);
       if (response) {
-        // setUserEmail(response.user.email)
         Toast.show({
-          type: "Success", // 'success' | 'error' | 'info'
+          type: "success", // 'success' | 'error' | 'info'
           text1: "Invite Sent",
-          // text2: error.toString(),
         });
         router.back();
       }
@@ -60,25 +53,34 @@ const InvviteSpouse = () => {
     } catch (error: any) {
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'
-        text1: "An Error Occured",
-        text2: error.toString(),
+        text1: error?.message,
       });
+      console.error("INVITE SENT ERROR::::::", error);
       setLoading(false);
-      console.error("Error registering user:", error.msg);
     }
   };
 
   const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
     useFormik({
       initialValues: {
+        firstName: "",
+        lastName: "",
         email: "",
       },
-      validationSchema: emailSchema,
+      validationSchema: inviteFamilySchema,
       onSubmit,
     });
 
   useEffect(() => {
-    if (values.email !== "" && !errors.email && loading === false) {
+    if (
+      values.email !== "" &&
+      values.firstName !== "" &&
+      values.lastName !== "" &&
+      !errors.firstName &&
+      !errors.lastName &&
+      !errors.email &&
+      loading === false
+    ) {
       setFormButtonDisabled(true);
     } else if (loading === true) {
       setFormButtonDisabled(true);
@@ -140,6 +142,26 @@ const InvviteSpouse = () => {
 
               <View>
                 <Input
+                  id="firstName"
+                  value={values.firstName}
+                  onChangeText={handleChange("firstName")}
+                  error={errors.firstName}
+                  onBlur={handleBlur}
+                  touched={touched.firstName}
+                  label="First Name"
+                  placeholder="Jossie"
+                />
+                <Input
+                  id="lastName"
+                  value={values.lastName}
+                  onChangeText={handleChange("lastName")}
+                  error={errors.lastName}
+                  onBlur={handleBlur}
+                  touched={touched.lastName}
+                  label="Last Name"
+                  placeholder="Joe"
+                />
+                <Input
                   id="email"
                   value={values.email}
                   onChangeText={handleChange("email")}
@@ -159,9 +181,11 @@ const InvviteSpouse = () => {
                   width: "100%",
                   alignSelf: "center",
                 }}
-                onPress={() => {}}
+                onPress={() => {
+                  handleSubmit();
+                }}
               />
-              <Button
+              {/* <Button
                 title="Skip"
                 variant="ghost"
                 buttonStyle={{
@@ -171,7 +195,7 @@ const InvviteSpouse = () => {
                 onPress={() => {
                   router.push("/(auth)/signup/invite-family");
                 }}
-              />
+              /> */}
             </ScrollView>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>

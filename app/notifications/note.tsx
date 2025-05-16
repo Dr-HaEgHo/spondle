@@ -2,27 +2,28 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Entypo } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import {
   FlatList,
-  Image,
-  Modal,
-  ScrollView,
+  RefreshControl,
   StyleSheet,
   Text,
   TouchableOpacity,
   useColorScheme,
   View,
 } from "react-native";
-import { familyMembers, notifications, partnerPrompts, userProfiles } from "@/constants/data";
+import {
+  partnerPrompts,
+} from "@/constants/data";
 import { chat, GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
 import { Colors } from "@/constants/Colors";
-import { Dropdown } from "@/components/ui/DropDownInput";
 import { NotificationModal } from "@/components/ui/NotificationModal";
-import MemberDetailCard from "@/components/profile/MemberDetailCard";
 import UploadAvatar from "@/components/profile/UploadAvatar";
 import NotificationNudgeCard from "@/components/notifications/NotificationNudgeCard";
+import { getNotifications } from "@/constants/notificationService";
+import NotificationCardLoader from "@/components/notifications/NotificationCardLoader";
+import Toast from "react-native-toast-message";
 
 const Notifications = () => {
   const colorScheme = useColorScheme();
@@ -32,6 +33,20 @@ const Notifications = () => {
   const [idSelector, setSelector] = useState("");
   const [member, setMember] = useState("");
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [notifications, setNotifiations] = useState([]);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+
+    // Simulate network request
+    setTimeout(() => {
+      // You could fetch new data here
+      fetchNotifications();
+      setRefreshing(false);
+    }, 400);
+  }, []);
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -40,11 +55,33 @@ const Notifications = () => {
     setChat(result);
   };
 
+  const fetchNotifications = async () => {
+    setLoading(true);
+    try {
+      const response = await getNotifications();
+      console.log("NOTIFICATIONS:::::::", response)
+      setNotifiations(response.notifications)
+      setLoading(false);
+    } catch (err: any) {
+      // loading
+      console.log("NOTIFICATIONS:::::::", err)
+      Toast.show({
+        type: "error",
+        text1: err.toString(),
+      });
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (member === "other") {
       setOpen(true);
     }
   }, [member]);
+
+  useEffect(() => {
+    fetchNotifications()
+  }, []);
 
   return (
     <>
@@ -75,18 +112,31 @@ const Notifications = () => {
       />
 
       <View style={styles.safeContainer}>
-        <FlatList showsVerticalScrollIndicator={false}
-          data={notifications}
-          keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }) => (
-            <NotificationNudgeCard
-              initial={item.name.split("")[0]}
-              message={item.message}
-              onView={() => console.log("View pressed")}
-              onCancel={() => console.log("Cancel pressed")}
-            />
-          )}
-        />
+        {loading ? (
+          [1, 2, 3].map((_, idx: number) => (
+            <NotificationCardLoader key={idx} />
+          ))
+        ) : notifications !== null ? (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={notifications}
+            keyExtractor={(item: any, index) => item.id}
+            renderItem={({item}) => (
+              <NotificationNudgeCard
+                // initial={item}
+                message={item.content}
+                url={item.url}
+                onView={() => console.log("View pressed")}
+                onCancel={() => console.log("Cancel pressed")}
+              />
+            )}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+          />
+        ) : (
+          <></>
+        )}
       </View>
 
       <NotificationModal
