@@ -13,12 +13,64 @@ import { GlobalContext } from "@/context/context";
 import { getUserProfile } from "@/constants/authService";
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "@/store/auth";
+import { getTopics } from "@/constants/promptService";
+import { usePromptStore } from "@/store/prompts";
+import { getChatrooms, getMessages } from "@/constants/messageService";
+import { useMessagesStore } from "@/store/messages";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
 
   const { seeHeader, setLoadingProfile } = useContext(GlobalContext);
   const { setUserProfile } = useAuthStore();
+  const { setTopics, topics, setPromptId } = usePromptStore();
+  const { setRooms } = useMessagesStore();
+
+  const fetchTopics = async () => {
+    try {
+      const res = await getTopics();
+      if (res) {
+        // Do the needful thing to the prompts
+        setTopics(res.topics);
+        topics.forEach((topic: any) => {});
+      }
+    } catch (err: any) {
+      Toast.show({
+        type: "error",
+        text1: "Error Fetching Topics",
+      });
+    }
+  };
+
+  const fetchChatRooms = async () => {
+    let newArr: any = [];
+    try {
+      const response = await getChatrooms();
+      console.log("ROOMS SUCCESS::::::", response);
+
+      if (response && response.rooms) {
+        newArr = response.rooms
+          .map((item: any) => ({ ...item, tag: "Messages" }))
+          .sort(
+            (a: any, b: any) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          ); // 👈 Sort descending
+      }
+      setRooms(newArr);
+    } catch (err) {
+      console.log("ROOMS ERROR::::::", err);
+    }
+  };
+  
+  const fetchMessages = async () => {
+    try {
+      const response = await getMessages();
+
+      console.log("MESAGES SUCCESS::::::", response);
+    } catch (err) {
+      console.log("MESAGES ERROR::::::", err);
+    }
+  };
 
   const getUserData = async () => {
     setLoadingProfile(true);
@@ -34,6 +86,7 @@ export default function DashboardLayout() {
         text1: "Authenticated!",
       });
       setLoadingProfile(false);
+      fetchTopics();
     } catch (err) {
       console.log("USER PROFILE ERROR::::: ", err);
       setLoadingProfile(false);
@@ -42,6 +95,7 @@ export default function DashboardLayout() {
 
   useEffect(() => {
     getUserData();
+    fetchChatRooms();
   }, []);
 
   return (

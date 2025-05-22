@@ -26,7 +26,7 @@ type PromptCardProps = {
 };
 
 export const PromptCard: React.FC<PromptCardProps> = ({
-  tag = "Open ended reflections",
+  tag = "Interactive Questions",
   question,
   backgroundColor = "#9255D0",
   tagStyle,

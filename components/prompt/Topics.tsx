@@ -19,7 +19,7 @@ interface PromptSectionProps {
   // onSeeAllPress: () => void;
   onPromptPress: (prompt: chat) => void;
   bgColor?: string;
-  color?: string;
+  color?: string; 
   identifier: string;
   image?: string;
 }
@@ -35,10 +35,10 @@ export const Topics: React.FC<PromptSectionProps> = ({
   image
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
-  const { setPromptId, setTopicId } = usePromptStore();
+  const { setPromptId, setTopicId, setPromptDetails } = usePromptStore();
 
   const [ prompts, setPrompts] = useState<any[] | null>(null); 
-  const { setSeeHeader } = useContext(GlobalContext);
+  const { setSeeHeader, setPromptChat } = useContext(GlobalContext);
   
 
   const handlePromptId = (id: string) => {
@@ -48,11 +48,24 @@ export const Topics: React.FC<PromptSectionProps> = ({
     setPromptId(id);
   };
 
+  // const handlePrompt = (dailyPrompt: any) => {
+  //   setPromptChat({
+  //     id: dailyPrompt.id,
+  //     selector: dailyPrompt.id,
+  //     question: dailyPrompt.question,
+  //     tag: dailyPrompt.topic.name.charAt(0).toUpperCase() + dailyPrompt.topic.name.slice(1).toLowerCase(),
+  //     image: dailyPrompt.topic.imgUrl,
+  //     bgColor: dailyPrompt.topic.bgColour, 
+  //     color: dailyPrompt.topic.colour,
+  //     icon: dailyPrompt.id,
+  //   });
+  // };
+
   const fetchPrompts = async () => {
     setLoading(true);
     try {
       const res = await getPrompts(identifier);
-      // console.log("FETCH PROMPTS SUCCESS:::::", res);
+      console.log("FETCH PROMPTS SUCCESS:::::", res);
 
       if (res) {
         // Do the needful thing to the prompts
@@ -68,7 +81,7 @@ export const Topics: React.FC<PromptSectionProps> = ({
   useEffect(() => {
     fetchPrompts();
   }, []);
-
+ 
   return (
     <View>
       <View style={styles.headerRow}>
@@ -87,6 +100,7 @@ export const Topics: React.FC<PromptSectionProps> = ({
             <PromptCard
               key={idx}
               onPress={() => {
+                setPromptDetails(item)
                 handlePromptId(item.id);
                 router.push("/(chat)/chat");
               }}
@@ -137,5 +151,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: Colors["light"].dashHead,
     fontWeight: "600",
+    textTransform: "capitalize"
   },
 });

@@ -15,16 +15,26 @@ interface propTypes {
   title?: string;
   items?: any[];
   icon?: ImageSourcePropType;
-  onActionPress: () => void
+  onActionPress: () => void;
 }
 
-const LinkComponent: FC<propTypes> = ({ title, items, icon, onActionPress }) => {
+const LinkComponent: FC<propTypes> = ({
+  title,
+  items,
+  icon,
+  onActionPress,
+}) => {
   return (
-    <TouchableOpacity onPress={() => onActionPress()} style={styles.container}>
-      <View style={{
-        flexDirection: "row",
-        justifyContent: "space-between"
-      }}>
+    <TouchableOpacity
+      onPress={() => onActionPress()}
+      style={styles.container}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+        }}
+      >
         <Text style={styles.sectionTitle}>{title}</Text>
 
         {icon && (
@@ -41,11 +51,12 @@ const LinkComponent: FC<propTypes> = ({ title, items, icon, onActionPress }) => 
 
       {items && items.length ? (
         <View style={styles.card}>
-          {items.map((link, index) => {
+          {items.map((link, index: number) => {
             const isLast = index === items.length - 1;
 
             return (
               <TouchableOpacity
+                key={index}
                 onPress={() => {
                   router.push(link.action);
                 }}
@@ -64,7 +75,9 @@ const LinkComponent: FC<propTypes> = ({ title, items, icon, onActionPress }) => 
                   )}
                   <Text style={styles.itemText}>{link.title}</Text>
                 </View>
-                <Entypo name="chevron-right" size={18} color="#000" />{" "}
+                <Text>
+                  <Entypo name="chevron-right" size={18} color="#000" />{" "}
+                </Text>
               </TouchableOpacity>
             );
           })}

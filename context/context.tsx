@@ -36,6 +36,16 @@ export interface chat {
     sender: string // "me" | "partner";
   }[];
 }
+export interface Prompt {
+  id: number;
+  selector: string;
+  question: string;
+  tag: string;
+  image: ImageSourcePropType;
+  bgColor: string;
+  color: string;
+  icon?:any;
+}
 
 interface ContextProps {
   customLayout: boolean;
@@ -50,6 +60,8 @@ interface ContextProps {
   setSeeHeader: Dispatch<SetStateAction<string>>
   loadingProfile: boolean,
   setLoadingProfile: Dispatch<SetStateAction<boolean>>;
+  promptChat : Prompt | null;
+  setPromptChat: Dispatch<SetStateAction<Prompt | null>>
 }
 
 export const GlobalContext = createContext<ContextProps>({
@@ -65,6 +77,8 @@ export const GlobalContext = createContext<ContextProps>({
   setSeeHeader: () : string => "",
   loadingProfile: false,
   setLoadingProfile: () : boolean => false,
+  promptChat: null,
+  setPromptChat: () : Prompt | null => null 
 });
 
 const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -75,6 +89,7 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [topics, setTopics] = useState<any[] | null>(null);
   const [seeHeader, setSeeHeader] = useState<string>("");
   const  [loadingProfile, setLoadingProfile ] = useState<boolean>(false)
+  const [ promptChat, setPromptChat ] = useState<Prompt | null> (null);
  
   return (
     <GlobalContext.Provider
@@ -90,7 +105,9 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
         seeHeader,
         setSeeHeader,
         loadingProfile,
-        setLoadingProfile
+        setLoadingProfile,
+        promptChat,
+        setPromptChat
       }}
     >
       {children}

@@ -1,9 +1,6 @@
 import axiosInstance from "@/constants/axiosInstance";
 import navigationService from "@/constants/navigationService";
-import { useAuthStore } from "@/store/auth";
-import axios from "axios";
 import * as SecureStore from "expo-secure-store";
-import Toast from "react-native-toast-message";
 
 interface RegisterUserPayload {
   firstName: string;

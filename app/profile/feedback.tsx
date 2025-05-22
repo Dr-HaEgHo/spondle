@@ -36,16 +36,6 @@ const Feedback: React.FC = () => {
           headerStyle: {
             backgroundColor: Colors["light"].background, // change to your desired color
           },
-          headerLeft: () => null,
-          headerTitle: () => null,
-          headerTitleAlign: "left",
-          headerRight: () => (
-            <TouchableOpacity style={{
-              marginRight: 16
-            }} onPress={() => router.push('/(dashboard)/profile/my-profile')}>
-              <AntDesign name="close" size={30} color={Colors['light'].primary} />
-            </TouchableOpacity>
-          ),
           headerShadowVisible: false,
         }}
       />

@@ -9,6 +9,7 @@ const tintColorDark = '#fff';
 export const Colors = {
   light: {
     primary: '#FF5400',
+    primaryLight: "#FFD4BE",
     background: '#fff',
     foreground: "#000",
     text: "#7A7A7A",
@@ -25,6 +26,16 @@ export const Colors = {
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected:tintColorLight,
+    emptyHeader: "#4C4C4C",
+    emptySubheader: "#BCBCBC",
+    
+    
+    
+    
+    // STATES =========================
+    delivered: "#70CE5D",
+    pending: "#FBBB00",
+    failed: "#DA1216",
     
     
     

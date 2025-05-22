@@ -1,17 +1,22 @@
-import { Colors } from '@/constants/Colors';
-import { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Colors } from "@/constants/Colors";
+import { useState } from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 
-type Category = 'All' | 'Chat' | 'Task' | 'Prompt';
+type Category = "All" | "Chat" | "Task" | "Prompt";
 
-const categories: Category[] = ['All', 'Chat', 'Task', 'Prompt'];
+const categories: Category[] = [
+  "All",
+  // 'Chat',
+  "Task",
+  "Prompt",
+];
 
 interface Props {
   onSelectCategory?: (category: Category) => void;
 }
 
 const CategorySelector: React.FC<Props> = ({ onSelectCategory }) => {
-  const [selectedCategory, setSelectedCategory] = useState<Category>('All');
+  const [selectedCategory, setSelectedCategory] = useState<Category>("All");
 
   const handlePress = (category: Category) => {
     setSelectedCategory(category);
@@ -30,10 +35,12 @@ const CategorySelector: React.FC<Props> = ({ onSelectCategory }) => {
           onPress={() => handlePress(category)}
         >
           <Text
-          numberOfLines={1}
+            numberOfLines={1}
             style={[
               styles.text,
-              selectedCategory === category ? styles.selectedText : styles.unselectedText,
+              selectedCategory === category
+                ? styles.selectedText
+                : styles.unselectedText,
             ]}
           >
             {category}
@@ -48,8 +55,8 @@ export default CategorySelector;
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "flex-start",
     alignItems: "center",
     gap: 11,
     paddingVertical: 16,
@@ -62,24 +69,23 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
-    
   },
   selected: {
-    backgroundColor: Colors['light'].primary,
-    borderColor: Colors['light'].primary,
+    backgroundColor: Colors["light"].primary,
+    borderColor: Colors["light"].primary,
   },
   unselected: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#FF4C00',
+    backgroundColor: "#FFFFFF",
+    borderColor: "#FF4C00",
   },
   text: {
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   selectedText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
   },
   unselectedText: {
-    color: '#FF4C00',
+    color: "#FF4C00",
   },
 });

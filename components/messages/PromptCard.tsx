@@ -1,13 +1,26 @@
-import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import moment from "moment";
+import { usePromptStore } from "@/store/prompts";
+import { router } from "expo-router";
+import { getPromptById } from "@/constants/promptService";
+
+// Example: format timestamp
+const formattedDate = moment("2025-05-14T15:30:00Z").fromNow(); // e.g. "a few seconds ago"
+
+const icon = require("@/assets/images/orangeblock1.png");
 
 type ListItem = {
-  id?: number;
-  type?: 'message' | 'tool' | 'prompt';
+  id?: any;
+  type?: "message" | "tool" | "prompt";
   title?: string;
   subtitle?: string;
   timestamp?: string;
   unreadCount?: number;
+  latestMessage?: any;
+  room?: any;
+  roomId: string;
+  promptId: string;
   tag?: string;
   icon?: any; // image source (local or remote)
 };
@@ -17,39 +30,73 @@ interface Props {
 }
 
 const PromptCard: React.FC<Props> = ({ item }) => {
+  const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
+    usePromptStore();
+
+  const handlePress = async (id: string) => {
+    console.log("this is the IDEEEE:::", id);
+    try {
+      const res = await getPromptById(id);
+      console.log("FETCH SUCCESS:::::::", res.prompt);
+      if (res) {
+        setPromptDetails(res.prompt);
+        handlePromptId(id);
+        router.push("/(chat)/chat");
+      }
+    } catch (err) {
+      console.log("fetch error:::::", err);
+    }
+  };
+
+  const handlePromptId = (id: string) => {
+    if (!id) {
+      return;
+    }
+    setPromptId(id);
+  };
+
+  // setPromptDetails(item);
+  // handlePromptId(item.room.id);
+  // router.push("/(chat)/chat");
+
   return (
-    <View style={styles.container}>
-      <Image source={item.icon} style={styles.icon} />
+    <TouchableOpacity onPress={() => handlePress(item.room.promptId)}>
+      <View style={styles.container}>
+        <Image source={icon} style={styles.icon} />
+        <View style={styles.content}>
+          {/* Tag and Timestamp Row */}
+          <View style={styles.headerRow}>
+            {item.tag && (
+              <View style={styles.tag}>
+                <Text style={styles.tagText}>
+                  {item.room.type.toUpperCase()}
+                </Text>
+              </View>
+            )}
+            <Text style={styles.timestamp}>
+              {moment(item.latestMessage?.createdAt).fromNow()}
+            </Text>
+          </View>
 
-      <View style={styles.content}>
-        {/* Tag and Timestamp Row */}
-        <View style={styles.headerRow}>
-          {item.tag && (
-            <View style={styles.tag}>
-              <Text style={styles.tagText}>{item.tag.toUpperCase()}</Text>
-            </View>
-          )}
-          <Text style={styles.timestamp}>{item.timestamp}</Text>
+          {/* Title */}
+          <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
+            {item.room?.description}
+          </Text>
+
+          {/* Subtitle */}
+          <Text style={styles.subtitle} numberOfLines={1} ellipsizeMode="tail">
+            {item.latestMessage?.content}
+          </Text>
         </View>
 
-        {/* Title */}
-        <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
-          {item.title}
-        </Text>
-
-        {/* Subtitle */}
-        <Text style={styles.subtitle} numberOfLines={1} ellipsizeMode="tail">
-          {item.subtitle}
-        </Text>
+        {/* Unread badge */}
+        {item.unreadCount && item.unreadCount > 0 ? (
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>{item.unreadCount}</Text>
+          </View>
+         ) : ""}
       </View>
-
-      {/* Unread badge */}
-      {item.unreadCount !== undefined && (
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{item.unreadCount}</Text>
-        </View>
-      )}
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -57,12 +104,12 @@ export default PromptCard;
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingVertical: 12,
     paddingHorizontal: 16,
-    alignItems: 'center',
+    alignItems: "center",
     borderBottomWidth: 0.5,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   icon: {
     width: 32,
@@ -75,51 +122,51 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 4,
   },
   tag: {
-    backgroundColor: '#FFEFE6',
+    backgroundColor: "#FFEFE6",
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
     marginRight: 8,
-    maxWidth: '70%',
+    maxWidth: "70%",
   },
   tagText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: '#FF5C00',
+    fontWeight: "600",
+    color: "#FF5C00",
   },
   timestamp: {
     fontSize: 12,
-    color: '#999',
+    color: "#999",
   },
   title: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#1C1C1E',
-    lineHeight: 24
+    fontWeight: "700",
+    color: "#1C1C1E",
+    lineHeight: 24,
   },
   subtitle: {
     fontSize: 14,
-    color: '#6E6E73',
+    color: "#6E6E73",
     marginTop: 2,
   },
   badge: {
-    backgroundColor: '#FF3B30',
+    backgroundColor: "#FF3B30",
     width: 24,
     height: 24,
     borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginLeft: 8,
   },
   badgeText: {
-    color: 'white',
-    fontWeight: '700',
+    color: "white",
+    fontWeight: "700",
     fontSize: 12,
   },
 });

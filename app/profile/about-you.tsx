@@ -53,30 +53,23 @@ const AboutYou = () => {
       <Stack.Screen
         options={{
           headerShown: true,
-          headerLeft: () => (
-            <TouchableOpacity
-              style={{
-                marginLeft: 24,
-                position: "relative",
-              }}
-              onPress={() => router.push('/(dashboard)/profile/my-profile')}
-            >
-              <Entypo name="chevron-left" size={24} color="#000" />
-            </TouchableOpacity>
-          ),
           headerShadowVisible: true,
-          headerTitle: () => (
-            <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>About You</Text>
-            </View>
-          ),
           headerTitleAlign: "left",
         }}
       />
-      <View style={{ backgroundColor: Colors["light"].background, paddingBottom: 23 }}>
+      <View
+        style={{
+          backgroundColor: Colors["light"].background,
+          paddingBottom: 23,
+        }}
+      >
         <UploadAvatar />
       </View>
-      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={styles.safeContainer}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+        style={styles.safeContainer} 
+      >
         <View style={styles.names}>
           <Input
             containerStyle={{
@@ -96,28 +89,48 @@ const AboutYou = () => {
         </View>
         <Input label="Email Address" placeholder="JossieJoe@gmail.com" />
         <Input label="Phone Number" placeholder="" />
-        <PasswordInput label="Current Password" placeholder="************" />
-        <PasswordInput label="New Password" placeholder="************" />
+        <PasswordInput
+          id="password"
+          // value={values.password}
+          // onChangeText={handleChange("password")}
+          // touched={touched.password as boolean}
+          touched={true}
+          // error={errors.password}
+          // onBlur={handleBlur}
+          label="Password"
+          placeholder="************"
+        />
+        <PasswordInput
+          id="password"
+          // value={values.password}
+          // onChangeText={handleChange("password")}
+          // touched={touched.password as boolean}
+          touched={true}
+          // error={errors.password}
+          // onBlur={handleBlur}
+          label="New Password"
+          placeholder="************"
+        />
       </ScrollView>
 
-        <View style={styles.buttons}>
-          <Button
-            title="Save Changes"
-            fullWidth={false}
-            variant="primary"
-            buttonStyle={{
-              width: "48%",
-            }}
-          />
-          <Button
-            title="Cancel"
-            fullWidth={false}
-            variant="outline"
-            buttonStyle={{
-              width: "48%",
-            }}
-          />
-        </View>
+      <View style={styles.buttons}>
+        <Button
+          title="Save Changes"
+          fullWidth={false}
+          variant="primary"
+          buttonStyle={{
+            width: "48%",
+          }}
+        />
+        <Button
+          title="Cancel"
+          fullWidth={false}
+          variant="outline"
+          buttonStyle={{
+            width: "48%",
+          }}
+        />
+      </View>
     </>
   );
 };
@@ -164,11 +177,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     fontSize: 16,
   },
-  buttons:{
+  buttons: {
     flexDirection: "row",
     justifyContent: "space-between",
     paddingHorizontal: 16,
-    backgroundColor: Colors['light'].background,
+    backgroundColor: Colors["light"].background,
     paddingTop: 20,
     paddingBottom: 40,
   },

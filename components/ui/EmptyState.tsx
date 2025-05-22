@@ -3,6 +3,9 @@ import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Button } from "./Button";
 import { Colors } from "@/constants/Colors";
 
+
+const empty = require('@/assets/icons/empty.png')
+
 type EmptyStateProps = {
   title?: string;
   subtitle?: string;
@@ -21,7 +24,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <View style={styles.container}>
       <Image
-        source={{ uri: imageUrl }}
+        source={empty}
         style={styles.image}
         resizeMode="contain"
       />
@@ -53,25 +56,25 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 24,
-    backgroundColor: "#fff",
+    // backgroundColor: "yellow",
   },
   image: {
-    width: 100,
-    height: 100,
-    marginBottom: 8,
+    width: 57,
+    height: 63,
+    marginBottom: 16,
   },
   title: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 2,
+    fontSize: 12,
+    fontWeight:300,
+    marginBottom: 4,
     textAlign: "center",
-    color: Colors['light'].borderGray,
+    color: Colors['light'].emptyHeader,
   },
   subtitle: {
-    fontSize: 14,
-    color: Colors['light'].borderGray,
+    fontSize: 12,
+    color: Colors['light'].emptySubheader,
     textAlign: "center",
-    marginBottom: 18,
+    marginBottom: 12,
   },
   buttonText: {
     color: "#fff",

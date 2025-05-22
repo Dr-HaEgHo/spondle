@@ -1,5 +1,5 @@
 import { View, Text, SafeAreaView, StyleSheet, FlatList, TouchableOpacity } from "react-native";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import CategorySelector from "@/components/messages/CategorySelector";
 import { Colors } from "@/constants/Colors";
 import { LIST_DATA } from "@/constants/data";
@@ -9,10 +9,13 @@ import PromptCard from "@/components/messages/PromptCard";
 import MessageCard from "@/components/messages/MessageCard";
 import { GlobalContext } from "@/context/context";
 import { router } from "expo-router";
+import { useMessagesStore } from "@/store/messages";
 
 const MessagesHome = () => {
   const [cat, setCat] = useState("All");
   const {setChat, setChatTheme} = useContext(GlobalContext)
+  // const [ chatRooms, setChatRooms ] = useState([])
+  const { rooms } = useMessagesStore()
 
   const handleTasks = (item:any) => {
     // router.push("/")
@@ -26,10 +29,19 @@ const MessagesHome = () => {
   }
 
   const handlePrompts = (item: any) => {
-    router.push("/(chat)/chat")
+    router.push("/(chat)/chat") 
     setChat(item)
     setChatTheme(4)
   }
+
+  console.log("ZUST ROOMS:::::", rooms[6])
+
+  // useEffect(() => {
+  //   let arr = []
+  //   if(rooms.length){
+  //     arr = rooms.map((item: any) => ({...item, tag: "Messages"}))
+  //   }
+  // }, [])
 
   return (
     <SafeAreaView style={styles.safeContainer}>
@@ -37,23 +49,23 @@ const MessagesHome = () => {
         setCat(cate)
       }} />
 
-      {cat === "All" && (
+      {cat === "All" && rooms !== null && (
         <FlatList showsVerticalScrollIndicator={false}
-          data={LIST_DATA}
+          data={rooms}
           keyExtractor={(item, idx:any) => idx}
-          renderItem={({ item }) => (
+          renderItem={( {item }) => (
             <View>
-              {item.tag === "Tools" && (
+              {item.type === "Tools" && (
                 <TouchableOpacity onPress={() => handleTasks(item)}>
                   <ToolsCard item={item} />
                 </TouchableOpacity>
               )}
-              {item.tag === "Prompts" && (
+              {item.room.type === "PROMPT" && (
                 <TouchableOpacity onPress={() => handlePrompts(item)}>
                   <PromptCard item={item} />
                 </TouchableOpacity>
               )}
-              {item.tag === "Messages" && (
+              {item.type === "Messages" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>
@@ -62,13 +74,13 @@ const MessagesHome = () => {
           )}
         />
       )}
-      {cat === "Chat" && (
+      {cat === "Chat" && rooms!== null && (
         <FlatList showsVerticalScrollIndicator={false}
-          data={LIST_DATA}
+          data={rooms}
           keyExtractor={(itemm, idx: any) => idx}
           renderItem={({ item }) => (
             <View>
-              {item.tag === "Messages" && (
+              {item.type === "Messages" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>
@@ -77,7 +89,7 @@ const MessagesHome = () => {
           )}
         />
       )}
-      {cat === "Task" && (
+      {cat === "Task" && rooms !== null &&(
         <FlatList showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(item, idx: any) => idx}
@@ -92,13 +104,13 @@ const MessagesHome = () => {
           )}
         />
       )}
-      {cat === "Prompt" && (
+      {cat === "Prompt" && rooms !== null && (
         <FlatList showsVerticalScrollIndicator={false}
-          data={LIST_DATA}
+          data={rooms}
           keyExtractor={(item, idx: any) => idx}
           renderItem={({ item }) => (
             <View>
-              {item.tag === "Prompts" && (
+              {item.room.type === "PROMPT" && (
                 <TouchableOpacity onPress={() => handlePrompts(item)}>
                   <PromptCard item={item} />
                 </TouchableOpacity>

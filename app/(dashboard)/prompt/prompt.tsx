@@ -80,7 +80,7 @@ const Prompt = () => {
   };
 
   useEffect(() => {
-    fetchTopics();
+    // fetchTopics();
   }, []);
 
   return (

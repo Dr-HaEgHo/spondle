@@ -25,7 +25,7 @@ const Prompt = () => {
   const { setChat, setChatTheme, seeHeader } = useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
 
-  const { prompts, setPrompts, promptId, setPromptId, topicId } =
+  const { prompts, setPrompts, promptId, setPromptId, topicId, setPromptDetails } =
     usePromptStore();
   const result = useFindData(partnerPrompts, "selector", idSelector);
   const [loading, setLoading] = useState<boolean>(false);
@@ -41,8 +41,8 @@ const Prompt = () => {
     setLoading(true);
     try {
       const res = await getPrompts(topicId);
-      // console.log("FETCH PROMPTS SUCCESS:::::", res);
-
+      console.log("FETCH PROMPTS SUCCESS:::::", res.prompts);
+      
       if (res) {
         // Do the needful thing to the prompts
         setPrompts(res.prompts);
@@ -69,7 +69,10 @@ const Prompt = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              
+              onPress={() => {
+                setPrompts([])
+                router.back()}}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -81,20 +84,22 @@ const Prompt = () => {
       />
 
       <View
-        style={[
+        style={[ 
           styles.safeContainer,
           { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
         ]}
       >
         {loading === true ? (
-          [1, 2, 3, 4].map((_, idx: number) => (
-            <View style={{
+          [1, 2, 3, 4].map((item) => (
+            <View
+              key={item}
+            style={{
               flexDirection: "row",
               justifyContent:"space-between",
               marginBottom: 4
             }}>
-              <TaskCardLoader key={idx}/>
-              <TaskCardLoader key={idx}/>
+              <TaskCardLoader />
+              <TaskCardLoader />
             </View>
           ))
         ) : prompts === null ? (
@@ -121,12 +126,14 @@ const Prompt = () => {
               flex: 1, // vertical gap
               // backgroundColor: "pink"
             }}
+            // onRefresh={() => {fetchPrompts()}}
             scrollEnabled={true}
-            keyExtractor={(_, idx: number) => idx as unknown as string}
+            keyExtractor={(item) => item.id}
             contentContainerStyle={styles.flatContainer}
             renderItem={({ item }) => (
               <PromptCard
                 onPress={() => {
+                  setPromptDetails(item)
                   handlePromptId(item.id);
                   router.push("/(chat)/chat");
                   // setChatTheme(item.id);
@@ -149,7 +156,7 @@ const Prompt = () => {
                   maxWidth: "100%",
                   color: item.topic.colour,
                 }}
-                backgroundImage={item.image}
+                backgroundImage={item.topic.imgUrl}
               />
             )}
           />

@@ -1,4 +1,4 @@
-import { FlatList, SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
+import { SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
 import { useState } from "react";
 import LinkComponent from "@/components/profile/LinkComponent";
 import { Colors } from "@/constants/Colors";
@@ -138,11 +138,12 @@ const MyProfile = () => {
         /> */}
 
         {
-          profileData && profileData.map((item) => (
+          profileData && profileData.map((item, idx: number) => (
             <LinkComponent
+              key={idx}
               title={item ? item?.section : undefined}
               items={item ? item?.items : undefined}
-              icon={item && item.icon ? item.icon : undefined}
+              icon={item.icon}
               onActionPress={() => item.action ? item.action() : null}
             />
           ))

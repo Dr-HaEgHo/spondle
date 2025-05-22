@@ -16,19 +16,69 @@ export const useAblyChat = (
     ably.connection.once("connected", () => {
       console.log("Connected to Ably!");
     });
-    
+
     const messageHandler = (message: any) => {
       setLoChat(true);
-      console.log("Message received:", message.data);
 
-      setMessages((prevMessages: any) => [
-        ...prevMessages,
-        {
-          userId: message.data.userId,
-          roomId: message.data.roomId,
-          content: message.data.content,
-        },
-      ]);
+      // setMessages((prevMessages: any) => {
+      //   console.log("PREV MESSAGES:::::::", prevMessages);
+      //   console.log("REAL-TIME MESSAGES:::::::", message.data);
+      //   return prevMessages.map((item: any) => {
+      //     item.content.split("//")[0] === message.data.content.split("//")[0]
+      //       ? {
+      //           userId: message.data.userId,
+      //           roomId: message.data.roomId,
+      //           content: message.data.content,
+      //           sender: "mer",
+      //           status: "delivered",
+      //         }
+      //       : item;
+      //   });
+      // });
+      // setMessages((prev: any) => {
+      //   prev.map((item: any) => {
+      //     console.log("the Item::::::",item.content.split('//')[1])
+      //     console.log("the Message::::::",message.data.content.split('//')[1])
+      //     item.content.split('//')[1] === message.data.content.split('//')[1] ? {
+      //       ...item,
+      //       status: "sent"
+      //     }: item
+
+      //   })
+
+      // })
+      setMessages((prev: any[]) => {
+        return prev.map((item: any) => {
+          const itemKey = item.dedupId
+          const msgKey = message.data.dedupId;
+
+          console.log("PREV ITEM::::::", message)
+      
+          console.log("the Item::::::", itemKey);
+          console.log("the Message::::::", msgKey);
+      
+          if (itemKey === msgKey) {
+            return {
+              ...item,
+              
+              status: "sent"
+            };
+          }
+      
+          return item;
+        });
+      });
+      
+      // setMessages((prevMessages: any) => [
+      //   ...prevMessages, 
+      //   {
+      //     userId: message.data.userId,
+      //     roomId: message.data.roomId,
+      //     content: message.data.content,
+      //     status: "sent"
+      //   },
+      // ]);
+
 
       // Stop Loading
       setLoChat(false);
@@ -41,5 +91,5 @@ export const useAblyChat = (
     };
   }, [rmId]);
 
-  return {loChat, setLoChat};
+  return { loChat, setLoChat };
 };

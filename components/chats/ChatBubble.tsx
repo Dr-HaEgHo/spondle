@@ -11,8 +11,13 @@ import {
   TextStyle,
 } from "react-native";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
-import { chatThemes } from "@/constants/Colors";
+import { chatThemes, Colors } from "@/constants/Colors";
 import { GlobalContext } from "@/context/context";
+import { ThemedText } from "../ThemedText";
+
+const sent = require("@/assets/icons/delivered.png");
+const pending = require('@/assets/icons/pending.png')
+const failed = require('@/assets/icons/failed.png')
 
 type MessageBubbleProps = {
   message: string;
@@ -23,7 +28,8 @@ type MessageBubbleProps = {
   emojiWrapper?: ViewStyle;
   bubbleStyle?: ViewStyle;
   emoji?: TextStyle;
-  sender: string //"me" | "partner";
+  sender: "me" | "partner";
+  status?: "pending" | "failed" | "sent";
 };
 
 export const ChatBubble: React.FC<MessageBubbleProps> = ({
@@ -36,27 +42,61 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
   emoji,
   bubbleStyle,
   sender,
+  status,
 }) => {
-
-    const { chatTheme, chat } = useContext(GlobalContext);
-  
+  const { chatTheme, chat } = useContext(GlobalContext);
 
   return (
     <>
-      {sender !== "me" ? (
+      {sender === "me" ? (
         <View style={[styles.wrapper, containerStyle]}>
-          <View
-            style={[
-              styles.bubbleRow,
-            ]}
-          >
+          <View style={[styles.bubbleRow]}>
             <View style={[styles.bubble, bubbleStyle]}>
               <Text style={[styles.messageText, messageStyle]}>{message}</Text>
             </View>
-            <Image source={avatar} style={styles.avatar} />
+            {/* <Image source={avatar} style={styles.avatar} /> */}
           </View>
+          {status === "pending" && (
+            <View style={styles.statusWrapper}>
+              <Image
+                source={pending}
+                style={{
+                  width: 18,
+                  height: 18,
+                  resizeMode: "contain",
+                }}
+              />
+              <ThemedText style={styles.statusPending}>Pending</ThemedText>
+            </View>
+          )}
+          {status === "sent" && (
+            <View style={styles.statusWrapper}>
+              <Image
+                source={sent}
+                style={{
+                  width: 18,
+                  height: 18,
+                  resizeMode: "contain",
+                }}
+              />
+              <ThemedText style={styles.status}>Delivered</ThemedText>
+            </View>
+          )}
+          {status === "failed" && (
+            <View style={styles.statusWrapper}>
+              <Image
+                source={failed}
+                style={{
+                  width: 18,
+                  height: 18,
+                  resizeMode: "contain",
+                }}
+              />
+              <ThemedText style={styles.statusFailed}>Failed</ThemedText>
+            </View>
+          )}
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={[styles.emojiButton, emojiWrapper]}
             onPress={onPressEmoji}
           >
@@ -69,12 +109,18 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
               size={16}
               color={emoji ? (emoji?.color as string) : "#9255D0"}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       ) : (
-        <View style={[styles.wrapper, containerStyle, {
-          marginLeft: 0,
-        }]}>
+        <View
+          style={[
+            styles.wrapper,
+            containerStyle,
+            {
+              marginLeft: 0,
+            },
+          ]}
+        >
           <View
             style={[
               styles.bubbleRow,
@@ -83,37 +129,49 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
               },
             ]}
           >
-            <View style={[styles.bubble, bubbleStyle, {
-              backgroundColor: "#F3F4F6",
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 20,
-              }]}>
+            <View
+              style={[
+                styles.bubble,
+                bubbleStyle,
+                {
+                  backgroundColor: "#F3F4F6",
+                  borderBottomLeftRadius: 0,
+                  borderBottomRightRadius: 20,
+                },
+              ]}
+            >
               <Text style={[styles.messageText, messageStyle]}>{message}</Text>
             </View>
-            <Image source={avatar} style={[styles.avatar, {
-              marginLeft: 0,
-              marginRight: 8,
-            }]} />
+            {/* <Image
+              source={avatar}
+              style={[
+                styles.avatar,
+                {
+                  marginLeft: 0,
+                  marginRight: 8,
+                },
+              ]}
+            /> */}
           </View>
 
-          <TouchableOpacity
-            style={[styles.emojiButton, emojiWrapper, {
-              alignSelf: "flex-end",
-              borderColor: "#9CA3AF"
-            }]}
+          {/* <TouchableOpacity
+            style={[
+              styles.emojiButton,
+              emojiWrapper,
+              {
+                alignSelf: "flex-end",
+                borderColor: "#9CA3AF",
+              },
+            ]}
             onPress={onPressEmoji}
           >
             <FontAwesome6
               name="face-smile"
               size={16}
-              style={[styles.emoji, emoji, {color:"#9CA3AF"}]}
-              
+              style={[styles.emoji, emoji, { color: "#9CA3AF" }]}
             />
-            <ArrowDown2
-              size={16}
-              color={"#9CA3AF"}
-            />
-          </TouchableOpacity>
+            <ArrowDown2 size={16} color={"#9CA3AF"} />
+          </TouchableOpacity> */}
         </View>
       )}
     </>
@@ -122,9 +180,11 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginTop: 20,
-    width: "76%",
+    marginTop: 2,
+    marginBottom: 12,
+    width: "66%",
     marginLeft: "auto",
+    pointerEvents: "none"
     // backgroundColor: "yellow"
   },
   bubbleRow: {
@@ -176,5 +236,24 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#9255D0",
     marginTop: 1,
+  },
+  statusWrapper: {
+    flexDirection: "row",
+    gap: 2,
+  },
+  status: {
+    color: Colors["light"].delivered,
+    fontWeight: 400,
+    fontSize: 10,
+  },
+  statusPending: {
+    color: Colors["light"].pending,
+    fontWeight: 400,
+    fontSize: 10,
+  },
+  statusFailed: {
+    color: Colors["light"].failed,
+    fontWeight: 400,
+    fontSize: 10,
   },
 });

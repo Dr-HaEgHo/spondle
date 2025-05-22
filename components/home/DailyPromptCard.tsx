@@ -85,10 +85,10 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   question: {
-    fontSize: 24,
+    fontSize: 22,
     color: "#fff",
-    fontWeight: "300",
-    maxWidth: "55%",
+    fontWeight: "600",
+    maxWidth: "60%",
   },
   bgImage: {
     position: "absolute",

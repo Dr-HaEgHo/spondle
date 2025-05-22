@@ -38,6 +38,7 @@ import { useTaskStore } from "@/store/tasks";
 import { getUserTasks } from "@/constants/taskService";
 import { DailyPromptCard } from "@/components/home/DailyPromptCard";
 import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
+import Entypo from "@expo/vector-icons/Entypo";
 
 const Home = () => {
   const colorScheme = useColorScheme();
@@ -48,10 +49,12 @@ const Home = () => {
     setSeeHeader,
     loadingProfile,
     setLoadingProfile,
+    setPromptChat,
   } = useContext(GlobalContext);
 
   const { userProfile } = useAuthStore();
-  const { setPromptId, dailyPrompt, setDailyPrompt } = usePromptStore();
+  const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
+    usePromptStore();
 
   const { upcomingTasks, setUpcomingTasks } = useTaskStore();
 
@@ -80,6 +83,19 @@ const Home = () => {
     }
     setPromptId(id);
   };
+
+  // const handlePrompt = (dailyPrompt: any) => {
+  //   setPromptChat({
+  //     id: dailyPrompt.id,
+  //     selector: dailyPrompt.id,
+  //     question: dailyPrompt.question,
+  //     tag: dailyPrompt.topic.name.charAt(0).toUpperCase() + dailyPrompt.topic.name.slice(1).toLowerCase(),
+  //     image: dailyPrompt.topic.imgUrl,
+  //     bgColor: dailyPrompt.topic.bgColour,
+  //     color: dailyPrompt.topic.colour,
+  //     icon: dailyPrompt.id,
+  //   });
+  // };
 
   const fetchDailyPrompt = async () => {
     setLoadingPrompt(true);
@@ -149,103 +165,119 @@ const Home = () => {
           </ThemedText>
         </View>
       ) : (
-        <ScrollView
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
-          style={[
-            styles.safeContainer,
-            { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
-          ]}
-        >
-          <View style={styles.container}>
-            <View style={s.headContent}>
-              <ThemedText style={s.headerText}>Prompt of the day</ThemedText>
-              {loadingPrompt ? (
-                <PromptCardLoader />
-              ) : dailyPrompt === null ? (
-                <NoDailyPromptCard
-                  tag="Couldn't load daily prompt"
-                  error="Oops! an error Occured"
-                />
-              ) : (
-                <DailyPromptCard
-                  onPress={() => {
-                    handlePromptId(dailyPrompt.id);
-                    router.push("/(chat)/chat");
-                  }}
-                  backgroundImage={dailyPrompt.topic.imgUrl}
-                  backgroundColor={dailyPrompt.topic.bgColour}
-                  question={dailyPrompt.question}
-                  questionStyle={{
-                    color: dailyPrompt.topic.colour,
-                  }}
-                  tag={
-                    dailyPrompt.topic.name.charAt(0).toUpperCase() +
-                    dailyPrompt.topic.name.slice(1).toLowerCase()
-                  }
-                  tagStyle={{
-                    backgroundColor: dailyPrompt.topic.colour,
-                  }}
-                  // backgroundImage={require("@/assets/images/logo-hifi.png")} // Add your icon or use any local/remote image
-                />
-              )}
+        <View style={{
+          flex: 1,
+        }}>
+           {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
+           <View style={styles.fabWrapper}>
+              <TouchableOpacity style={styles.fab}>
+                <Entypo name="plus" size={24} color={Colors["light"].primary} />
+              </TouchableOpacity>
             </View>
+          <ScrollView
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            style={[
+              styles.safeContainer,
+              { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
+            ]}
+          >
+           
 
-            <View style={s.flatContent}>
-              <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText>
-              <ThemedText style={s.subText}>
-                Quick overview of important upcoming tasks
-              </ThemedText>
-              <View style={{ flex: 1, marginTop: 24 }}>
-                {upcomingTasks === null ? (
-                  <EmptyState
-                    actionLabel="Add Task"
-                    onActionPress={() => {
-                      router.push("/(dashboard)/tools");
-                    }}
-                    subtitle="you don't have any tasks"
+            <View style={styles.container}>
+              <View style={s.headContent}>
+                <ThemedText style={s.headerText}>Prompt of the day</ThemedText>
+                {loadingPrompt ? (
+                  <PromptCardLoader />
+                ) : dailyPrompt === null ? (
+                  <NoDailyPromptCard
+                    tag="Couldn't load daily prompt"
+                    error="Oops! an error Occured"
                   />
                 ) : (
-                  <FlatList
-                    showsVerticalScrollIndicator={false}
-                    data={tasks}
-                    numColumns={2}
-                    // style={{flex:1}}
-                    columnWrapperStyle={{
-                      justifyContent: "space-between", // or 'flex-start' with margins
-                      gap: 12, // optional if supported (RN 0.71+)
-                      marginBottom: 16,
-                      flex: 1, // vertical gap
-                      // backgroundColor: "pink"
+                  <DailyPromptCard
+                    onPress={() => {
+                      setPromptDetails(dailyPrompt);
+                      handlePromptId(dailyPrompt.id);
+                      router.push("/(chat)/chat");
                     }}
-                    scrollEnabled={true}
-                    keyExtractor={(_, idx: number) => idx.toString()}
-                    contentContainerStyle={styles.flatContainer}
-                    renderItem={({ item }) => (
-                      <>
-                        {loadingTasks ? (
-                          <TaskCardLoader />
-                        ) : (
-                          <TaskCard
-                            title={item.title}
-                            tag={item.tag}
-                            date={item.date}
-                            tagStyle={{ backgroundColor: item.colors.tag }}
-                            tagTextStyle={{ color: item.colors.tagText }}
-                            containerStyle={{ backgroundColor: item.colors.bg }}
-                            titleStyle={{ color: item.colors.title }}
-                            avatars={item.avatars}
-                          />
-                        )}
-                      </>
-                    )}
+                    backgroundImage={dailyPrompt.topic.imgUrl}
+                    backgroundColor={dailyPrompt.topic.bgColour}
+                    question={dailyPrompt.question}
+                    questionStyle={{
+                      color: dailyPrompt.topic.colour,
+                    }}
+                    tag={
+                      dailyPrompt.topic.name.charAt(0).toUpperCase() +
+                      dailyPrompt.topic.name.slice(1).toLowerCase()
+                    }
+                    tagStyle={{
+                      backgroundColor: dailyPrompt.topic.colour,
+                    }}
+                    // backgroundImage={require("@/assets/images/logo-hifi.png")} // Add your icon or use any local/remote image
                   />
                 )}
               </View>
+
+              <View style={s.flatContent}>
+                <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText>
+                <ThemedText style={s.subText}>
+                  Quick overview of important upcoming tasks
+                </ThemedText>
+                <View style={{ flex: 1, marginTop: 24 }}>
+                  {upcomingTasks === null ? (
+                    <EmptyState
+                      actionLabel="Add Task"
+                      // onActionPress={() => {
+                      //   router.push("/(dashboard)/tools");
+                      // }}
+                      title="Oops! You have no task available to show"
+                      subtitle="you don't have any tasks"
+                    />
+                  ) : (
+                    <FlatList
+                      showsVerticalScrollIndicator={false}
+                      data={tasks}
+                      numColumns={2}
+                      // style={{flex:1}}
+                      columnWrapperStyle={{
+                        justifyContent: "space-between", // or 'flex-start' with margins
+                        gap: 12, // optional if supported (RN 0.71+)
+                        marginBottom: 16,
+                        flex: 1, // vertical gap
+                        // backgroundColor: "pink"
+                      }}
+                      scrollEnabled={true}
+                      keyExtractor={(_, idx: number) => idx.toString()}
+                      contentContainerStyle={styles.flatContainer}
+                      renderItem={({ item }) => (
+                        <>
+                          {loadingTasks ? (
+                            <TaskCardLoader />
+                          ) : (
+                            <TaskCard
+                              title={item.title}
+                              tag={item.tag}
+                              date={item.date}
+                              tagStyle={{ backgroundColor: item.colors.tag }}
+                              tagTextStyle={{ color: item.colors.tagText }}
+                              containerStyle={{
+                                backgroundColor: item.colors.bg,
+                              }}
+                              titleStyle={{ color: item.colors.title }}
+                              avatars={item.avatars}
+                            />
+                          )}
+                        </>
+                      )}
+                    />
+                  )}
+                </View>
+              </View>
             </View>
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </View>
       )}
     </>
   );
@@ -282,5 +314,23 @@ const styles = StyleSheet.create({
   text: {
     fontWeight: "600",
     fontSize: 16,
+  },
+  fabWrapper: {
+    position: "absolute",
+    bottom: 20,
+    right: 20,
+  },
+  fab: {
+    width: 50,
+    height: 50,
+    borderRadius: 102,
+    backgroundColor: Colors["light"].primaryLight,
+    zIndex: 9999,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
 });

@@ -1,42 +1,27 @@
-import { s } from "@/assets/styles/home/home.styles";
-import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign, Entypo } from "@expo/vector-icons";
+import { Entypo } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import {
-  FlatList,
   Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   useColorScheme,
   View,
 } from "react-native";
-// import { View } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
-import { TaskCard } from "@/components/home/TaskCard";
-import { PromptCard } from "@/components/home/PromptCard";
-import { basicFeatures, FamilySetup, partnerPrompts, topics } from "@/constants/data";
+import { basicFeatures, partnerPrompts } from "@/constants/data";
 import { chat, GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
 import { Colors } from "@/constants/Colors";
-import { Dropdown } from "@/components/ui/DropDownInput";
-import { CheckInput } from "@/components/ui/CheckInput";
 
 const Basic = () => {
-  const colorScheme = useColorScheme();
+  // const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, seeHeader } =
     useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
-  const [member, setMember] = useState("");
+  // const [member, setMember] = useState("");
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -50,25 +35,6 @@ const Basic = () => {
       <Stack.Screen
         options={{
           headerShown: true,
-          headerLeft: () => (
-            <TouchableOpacity
-              style={{
-                marginLeft: 24,
-                position: "relative",
-              }}
-              onPress={() => router.push('/(dashboard)/profile/my-profile')}
-            >
-              <Entypo name="chevron-left" size={24} color="#000" />
-            </TouchableOpacity>
-          ),
-          headerShadowVisible: true,
-          headerTitle: () => (
-            <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
-                ParentCo Basic
-              </Text>
-            </View>
-          ),
           headerTitleAlign: "left",
         }}
       />

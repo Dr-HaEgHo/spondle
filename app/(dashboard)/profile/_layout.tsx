@@ -52,7 +52,7 @@ export default function PromptLayout() {
       }}
     >
       <Tabs.Screen
-        name="profile"
+        name="my-profile"
         options={{
           title: "Profile",
           tabBarIcon: ({ color }) => (

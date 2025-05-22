@@ -70,17 +70,14 @@ const InviteFamily = () => {
         }}
       />
 
-      <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
+      <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 4 }}
         style={styles.safeContainer}
       >
         <Input
           label="Email Address"
-          inputStyle={{
-            paddingVertical: 2,
-          }}
           placeholder="JossieJoe@gmail.com"
-        />
+        /> 
         <Dropdown
           label="Family Member's role"
           options={familyMembers}
