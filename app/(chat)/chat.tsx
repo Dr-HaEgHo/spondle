@@ -69,7 +69,7 @@ const Chat: React.FC = () => {
     setLoChat(true);
     try {
       const res = await getMessages(roomId);
-      // console.log("MESSAGES SUCCESS::::::", res);
+      console.log("MESSAGES SUCCESS::::::", res.messages);
       if (res) {
         // Do the needful here
         setMessages(res.messages);
@@ -303,9 +303,9 @@ const Chat: React.FC = () => {
           </View>
         ) : (
           <KeyboardAvoidingView
-            style={{ flex: 1 }}
+            style={{ flex: 1, backgroundColor: "#fff" }}
             behavior={Platform.OS === "ios" ? "padding" : "height"}
-            keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0} // adjust as needed
+            keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0} // adjust as needed
           >
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
               {/* Existing return structure here */}
@@ -449,12 +449,22 @@ const Chat: React.FC = () => {
                   />
                 )} */}
 
-                {/* Input Field */}
-                <View
+                
+
+                <SocialShareModal
+                  visible={modalVisible}
+                  onClose={() => setModalVisible(false)}
+                  shareTitle={chat?.title as unknown as string}
+                  shareLink={`https://app.parentco.co/landing/${rmId}`}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+            {/* Input Field */}
+            <View
                   style={[
                     styles.inputContainer,
                     {
-                      backgroundColor: chatThemes[chatTheme].inputBg,
+                      backgroundColor: "white",
                       borderColor: chatThemes[chatTheme].inputBorder,
                     },
                   ]}
@@ -465,12 +475,10 @@ const Chat: React.FC = () => {
                     value={message}
                     onChangeText={setMessage}
                   />
+                  
                   {disabled ? (
                     <></>
-                  ) 
-                  // : loChat === true ? (
-                  //   <ActivityIndicator />
-                  // ) 
+                  )
                   : (
                     <TouchableOpacity
                       style={[
@@ -490,15 +498,6 @@ const Chat: React.FC = () => {
                     </TouchableOpacity>
                   )}
                 </View>
-
-                <SocialShareModal
-                  visible={modalVisible}
-                  onClose={() => setModalVisible(false)}
-                  shareTitle={chat?.title as unknown as string}
-                  shareLink={`https://app.parentco.co/landing/${rmId}`}
-                />
-              </View>
-            </TouchableWithoutFeedback>
           </KeyboardAvoidingView>
         )
       }

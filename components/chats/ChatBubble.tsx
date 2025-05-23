@@ -29,7 +29,7 @@ type MessageBubbleProps = {
   bubbleStyle?: ViewStyle;
   emoji?: TextStyle;
   sender: "me" | "partner";
-  status?: "pending" | "failed" | "sent";
+  status?: "pending" | "failed" | "delivered";
 };
 
 export const ChatBubble: React.FC<MessageBubbleProps> = ({
@@ -69,7 +69,7 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
               <ThemedText style={styles.statusPending}>Pending</ThemedText>
             </View>
           )}
-          {status === "sent" && (
+          {status === "delivered" && (
             <View style={styles.statusWrapper}>
               <Image
                 source={sent}

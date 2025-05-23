@@ -7,6 +7,7 @@ import {
   FlatList,
   Image,
   Modal,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -23,6 +24,11 @@ import { NotificationModal } from "@/components/ui/NotificationModal";
 import MemberDetailCard from "@/components/profile/MemberDetailCard";
 import UploadAvatar from "@/components/profile/UploadAvatar";
 import ToggleSwitch from "@/components/profile/ToggleSwitch";
+import {
+  getNotificationSettings,
+  setNotificationSettings,
+} from "@/constants/notificationService";
+import { Key } from "iconsax-react-native";
 
 const MemberDetails = () => {
   const colorScheme = useColorScheme();
@@ -31,14 +37,62 @@ const MemberDetails = () => {
 
   const [idSelector, setSelector] = useState("");
   const [member, setMember] = useState("");
+  const [loading, setLoading] = useState<boolean>(false);
   const [pushNotification, setPushNotification] = useState(false);
+  const [messages, setMessages] = useState<boolean>(false);
+  const [invites, setInvites] = useState<boolean>(false);
+  const [assignedTasks, setAssignedTasks] = useState<boolean>(false);
+  const [completedTasks, setCompletedTasks] = useState<boolean>(false);
+  const [settings, setSettings] = useState<any[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
 
-  const result = useFindData(partnerPrompts, "selector", idSelector);
-
-  const handleChats = (data: any, sel: string) => {
-    const result = data.find((item: chat) => item.selector === sel);
-    setChat(result);
+  const fetchNotificationSettings = async () => {
+    // setRefreshing(true);
+    try {
+      const res = await getNotificationSettings();
+      if (res) {
+        setPushNotification(res.notificationSetting.inviteNotification);
+        setMessages(res.notificationSetting.allNotification);
+        setInvites(res.notificationSetting.inviteNotification);
+        setAssignedTasks(res.notificationSetting.taskNotification);
+        setCompletedTasks(res.notificationSetting.taskNotification);
+      }
+      console.log(
+        "NOTIFICATION SETTING SUCCESS::::::",
+        res.notificationSetting.taskNotification
+      );
+      // setRefreshing(false);
+    } catch (err) {
+      console.log("NOTIFICATION SETTING ERROR::::::", err);
+      // setRefreshing(false);
+    }
   };
+
+  const postNotificationSettings = async (key: string, value: boolean) => {
+    const newSettings = {
+      allNotification: messages,
+      pushNotification: pushNotification,
+      inviteNotification: invites,
+      taskNotification: assignedTasks,
+      [key]: value,
+    };
+    try {
+      const res = await setNotificationSettings(newSettings);
+      if (res) {
+        fetchNotificationSettings();
+      }
+      console.log(
+        "POST NOTIFICATION SETTING SUCCESS::::::",
+        res.notificationSetting
+      );
+    } catch (err) {
+      console.log("NOTIFICATION SETTING ERROR::::::", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotificationSettings();
+  }, []);
 
   return (
     <>
@@ -51,7 +105,7 @@ const MemberDetails = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.push('/(dashboard)/profile/my-profile')}
+              onPress={() => router.push("/(dashboard)/profile/my-profile")}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -68,15 +122,61 @@ const MemberDetails = () => {
         }}
       />
 
-      <View style={styles.safeContainer}>
+      <ScrollView
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={fetchNotificationSettings} />
+        }
+        style={styles.safeContainer}
+      >
         <View style={styles.container}>
-          <ToggleSwitch label="Enable push notification" value={!pushNotification} />
-          <ToggleSwitch label="Turn on all messages notification" value={!pushNotification} />
-          <ToggleSwitch label="Receive notification for assigned tasks" value={!pushNotification} />
-          <ToggleSwitch label="Receive notification for completed tasks" value={!pushNotification} />
-          <ToggleSwitch label="Get notified when your invites gets accepted" value={pushNotification} />
+          <ToggleSwitch
+            label="Enable push notification"
+            value={pushNotification}
+            onChange={(value) => {
+              setPushNotification(value);
+              console.log("THE CONESOLE LOGGING VALUE::::::", value);
+              postNotificationSettings('pushNotification',value);
+              // console.log("THE CONESOLE LOGGING VALUE::::::", value);
+            }}
+          />
+          <ToggleSwitch
+            label="Turn on all messages notification"
+            value={messages}
+            onChange={(value) => {
+              setMessages(value);
+              postNotificationSettings('allNotification',value);
+              // console.log("THE CONESOLE LOGGING VALUE::::::", value);
+            }}
+          />
+          <ToggleSwitch
+            label="Receive notification for assigned tasks"
+            value={assignedTasks}
+            onChange={(value) => {
+              setAssignedTasks(value);
+              postNotificationSettings('taskNotification',value);
+              // console.log("THE CONESOLE LOGGING VALUE::::::", value);
+            }}
+          />
+          <ToggleSwitch
+            label="Receive notification for completed tasks"
+            value={completedTasks}
+            onChange={(value) => {
+              setCompletedTasks(value);
+              postNotificationSettings('taskNotification',value);
+              // console.log("THE CONESOLE LOGGING VALUE::::::", value);
+            }}
+          />
+          <ToggleSwitch
+            label="Get notified when your invites gets accepted"
+            value={invites}
+            onChange={(value) => {
+              setInvites(value);
+              postNotificationSettings('inviteNotification',value);
+              // console.log("THE CONESOLE LOGGING VALUE::::::", value);
+            }}
+          />
         </View>
-      </View>
+      </ScrollView>
     </>
   );
 };
@@ -101,7 +201,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: "hidden",
     gap: 9,
-    paddingBottom: 6
+    paddingBottom: 6,
   },
   names: {
     flexDirection: "row",

@@ -12,6 +12,19 @@ interface ChangePassword {
   newPassword: string;
 }
 
+
+
+
+export const getFamily = async () => {
+  try {
+    const response = await axiosInstance.get(`/family/members`);
+    return response.data;
+  } catch (error: any) {
+    console.log("invite failed", error?.response?.data || error?.msg);
+    throw new Error(error?.response?.data?.msg);
+  }
+};
+
 export const updateFamily = async (payload: UpdateFamily) => {
   console.log("FAMILY IDEEEEEE:::::::", payload);
   try {

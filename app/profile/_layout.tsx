@@ -4,6 +4,7 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { AntDesign, Entypo } from "@expo/vector-icons";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
@@ -68,6 +69,15 @@ export default function DashboardLayout() {
         },
       }}
     >
+      <Tabs.Screen
+              name="my-profile"
+              options={{
+                title: "Profile",
+                tabBarIcon: ({ color }) => (
+                  <IconSymbol size={28} name="house.fill" color={color} />
+                ),
+              }}
+            /> 
       <Tabs.Screen
         name="about-you"
         options={{

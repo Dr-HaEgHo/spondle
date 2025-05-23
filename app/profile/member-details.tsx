@@ -4,6 +4,7 @@ import { Entypo } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   FlatList,
   Image,
   Modal,
@@ -22,6 +23,8 @@ import { Dropdown } from "@/components/ui/DropDownInput";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import MemberDetailCard from "@/components/profile/MemberDetailCard";
 import UploadAvatar from "@/components/profile/UploadAvatar";
+import { getFamily } from "@/constants/profileService";
+import EmptyState from "@/components/ui/EmptyState";
 
 const MemberDetails = () => {
   const colorScheme = useColorScheme();
@@ -30,7 +33,9 @@ const MemberDetails = () => {
 
   const [idSelector, setSelector] = useState("");
   const [member, setMember] = useState("");
+  const [members, setMembers] = useState<any[] | null>(null);
   const [open, setOpen] = useState(false);
+  const [ loading, setLoading ] = useState<boolean>(false);
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -39,11 +44,28 @@ const MemberDetails = () => {
     setChat(result);
   };
 
+  const fetchFamilyMembers = async () => {
+    setLoading(true);
+    try{
+      const res = await getFamily();
+      console.log("FAMILY MEMBERS SUCCESS::::::", res.users )
+      if(res) setMembers(res.users)
+      setLoading(false);
+    }catch(err: any){
+      console.log("FAMILY MEMBERS ERROR::::::", err )
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
     if (member === "other") {
       setOpen(true);
     }
   }, [member]);
+  
+  useEffect(() => {
+    fetchFamilyMembers()
+  }, []);
 
   return (
     <>
@@ -58,22 +80,24 @@ const MemberDetails = () => {
       <View
         style={styles.safeContainer}
       >
-        <FlatList showsVerticalScrollIndicator={false}
-          data={userProfiles}
+        { loading && <ActivityIndicator/> }
+
+        {members === null ? <EmptyState/> : <FlatList showsVerticalScrollIndicator={false}
+          data={members}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({ item }) => (
             <MemberDetailCard
-              name={item.name}
+              name={item.firstName + " " + item.lastName}
               email={item.email}
               role={item.role}
-              avatar={item.avatar}
+              avatar={{uri :item.photoUrl}}
               onRolePress={() => setOpen(true)}
               onOptionsPress={() =>
                 console.log(`Options clicked for ${item.name}`)
               }
             />
           )}
-        />
+        />}
       </View>
 
       <NotificationModal

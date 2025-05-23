@@ -61,7 +61,7 @@ export const useAblyChat = (
             return {
               ...item,
               
-              status: "sent"
+              status: "delivered"
             };
           }
       

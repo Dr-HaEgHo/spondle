@@ -24,7 +24,7 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   async (config) => {
     const token = await SecureStore.getItemAsync('parentco-token');
-    console.log('this is token', token);
+    // console.log('this is token', token);
     if (token) {
       config.headers['authorization'] = `Bearer ${token}`;
     }
