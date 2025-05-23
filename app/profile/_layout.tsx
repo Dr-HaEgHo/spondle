@@ -218,6 +218,31 @@ export default function DashboardLayout() {
         }}
       />
       <Tabs.Screen
+        name="change-password"
+        options={{
+          title: "Change Password",
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                position: "relative",
+              }}
+              onPress={() => router.back()}
+            >
+              <Entypo name="chevron-left" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+          headerShadowVisible: true,
+          headerTitle: () => (
+            <View style={{ paddingLeft: 16 }}>
+              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+                Change Password
+              </Text>
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="invite-family"
         options={{
           title: "Invite Family",

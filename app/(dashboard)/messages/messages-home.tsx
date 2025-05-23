@@ -34,7 +34,7 @@ const MessagesHome = () => {
     setChatTheme(4)
   }
 
-  console.log("ZUST ROOMS:::::", rooms[6])
+  // console.log("ZUST ROOMS:::::", rooms[6])
 
   // useEffect(() => {
   //   let arr = []

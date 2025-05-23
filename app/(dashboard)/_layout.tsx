@@ -75,7 +75,7 @@ export default function DashboardLayout() {
   const getUserData = async () => {
     setLoadingProfile(true);
     try {
-      const res = await getUserProfile();
+      const res = await getUserProfile(); 
 
       if (res) {
         // console.log("USER PROFILE SUCCESS:::::::", res.user);

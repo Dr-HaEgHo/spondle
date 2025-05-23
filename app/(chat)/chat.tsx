@@ -86,11 +86,11 @@ const Chat: React.FC = () => {
   const fetchPromptById = async () => {
     setLoadingPrompt(true);
     setLoadingMsg(true);
-    console.log("PROMPT IDEEE :::::::", promptId);
+    // console.log("PROMPT IDEEE :::::::", promptId);
     try {
       const res = await getPromptById(promptId);
       if (res) { 
-        console.log("ID PROMPT SUCCESSFUL :::::::", res);
+        // console.log("ID PROMPT SUCCESSFUL :::::::", res);
         setPromptDetails(res.prompt);
         fetchMessages(res.room.id);
         setRmId(res.room.id);
@@ -98,7 +98,7 @@ const Chat: React.FC = () => {
       setLoadingMsg(false);
       setLoadingPrompt(false);
     } catch (err: any) {
-      console.log("ID PROMPT ERROR :::::::", err);
+      // console.log("ID PROMPT ERROR :::::::", err);
       Toast.show({
         type: "error",
         text1: "error getting prompt",
@@ -135,7 +135,7 @@ const Chat: React.FC = () => {
 
     try {
       const res = await sendMessage(chat);
-      console.log("CHAT SUCCESSFUL::::::", res);
+      // console.log("CHAT SUCCESSFUL::::::", res);
     } catch (err) {
       setMessages((prev: any[]) => {
         return prev.map((item: any) => {

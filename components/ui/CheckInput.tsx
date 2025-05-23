@@ -10,7 +10,7 @@ import {
 } from "react-native";
 
 type Props = {
-  // checked: boolean;
+  isChecked?: boolean;
   onToggle: () => void;
   label: string;
   containerStyle?: ViewStyle;
@@ -18,7 +18,7 @@ type Props = {
 };
 
 export const CheckInput: React.FC<Props> = ({
-  // checked,
+  isChecked,
   onToggle,
   label,
   containerStyle,
@@ -38,7 +38,7 @@ export const CheckInput: React.FC<Props> = ({
       activeOpacity={0.8}
     >
       <View style={styles.checkbox}>
-        {checked && <View style={styles.innerSquare} />}
+        {isChecked || checked ? <View style={styles.innerSquare} /> : <></>}
       </View>
       <Text style={[styles.label, labelStyle]}>{label}</Text>
     </TouchableOpacity>

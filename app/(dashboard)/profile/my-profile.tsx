@@ -19,6 +19,7 @@ const phone = require("@/assets/icons/phone.png");
 const feedback = require("@/assets/icons/feedback.png");
 const right = require("@/assets/icons/right.png");
 const logoutimg = require("@/assets/icons/logout.png");
+const lock = require("@/assets/icons/lock.png");
 
 const MyProfile = () => {
   const [open, setOpen] = useState(false);
@@ -36,7 +37,7 @@ const MyProfile = () => {
         {
           title: "About you",
           icon: user,
-          action: "/profile/about-you",
+          action: "/profile/about-you", 
         },
         {
           title: "About your family",
@@ -82,6 +83,16 @@ const MyProfile = () => {
           title: "Notification preference",
           icon: notification,
           action: "/profile/notification",
+        },
+      ],
+    },
+    {
+      section: "Security",
+      items: [
+        {
+          title: "Change Password",
+          icon: lock,
+          action: "/profile/change-password",
         },
       ],
     },

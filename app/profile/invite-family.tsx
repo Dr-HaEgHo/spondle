@@ -20,6 +20,8 @@ import { Colors } from "@/constants/Colors";
 import { Dropdown } from "@/components/ui/DropDownInput";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import { router } from "expo-router";
+import { inviteFamilySchema } from "@/schemas";
+import { useFormik } from "formik";
 
 const InviteFamily = () => {
   const colorScheme = useColorScheme();
@@ -27,6 +29,8 @@ const InviteFamily = () => {
     useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
   const [member, setMember] = useState("");
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
@@ -36,11 +40,40 @@ const InviteFamily = () => {
     setChat(result);
   };
 
+  const onSubmit = () => {};
+
+  const {
+    values,
+    errors,
+    touched,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setValues,
+  } = useFormik({
+    initialValues: {
+      familyname: "",
+    },
+    validationSchema: inviteFamilySchema,
+    onSubmit,
+  });
+
   useEffect(() => {
-    if(member === "other"){
-      setOpen(true)
+    if (values.familyname !== "" && !errors.familyname) {
+      setFormButtonDisabled(true);
+    } else if (loading === true) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
     }
-  }, [member])
+    console.log("values", values);
+  }, [values, errors, loading]);
+
+  useEffect(() => {
+    if (member === "other") {
+      setOpen(true);
+    }
+  }, [member]);
 
   return (
     <>
@@ -53,7 +86,7 @@ const InviteFamily = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.push('/(dashboard)/profile/my-profile')}
+              onPress={() => router.push("/(dashboard)/profile/my-profile")}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -70,14 +103,23 @@ const InviteFamily = () => {
         }}
       />
 
-      <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 4 }}
         style={styles.safeContainer}
       >
         <Input
-          label="Email Address"
-          placeholder="JossieJoe@gmail.com"
-        /> 
+          id="familyname"
+          value={values.familyname}
+          onChangeText={handleChange("familyname")}
+          error={errors.familyname as string}
+          onBlur={handleBlur}
+          touched={touched.familyname as boolean}
+          label="Family Name"
+          placeholder="The Joes@gmail.com"
+        />
+        <Input label="Email Addresses" placeholder="JossieJoe@gmail.com" />
         <Dropdown
           label="Family Member's role"
           options={familyMembers}
@@ -119,27 +161,33 @@ const InviteFamily = () => {
         actionStyles={{
           flexDirection: "column",
           paddingHorizontal: 18,
-
         }}
       >
         <View>
-        <Input
-          label="Family Member role"
-          inputStyle={{
-            paddingVertical: 2,
-          }}
-          labelStyle={{
-            fontWeight: 500,
-            fontSize: 12
-          }}
-          containerStyle={{
-            marginBottom: 26,
-            marginTop: -6
-          }}
-          placeholder="JossieJoe@gmail.com"
-        />
+        
+          <Input
+            label="Family Member role"
+            inputStyle={{
+              paddingVertical: 2,
+            }}
+            labelStyle={{
+              fontWeight: 500,
+              fontSize: 12,
+            }}
+            containerStyle={{
+              marginBottom: 26,
+              marginTop: -6,
+            }}
+            placeholder="JossieJoe@gmail.com"
+          />
         </View>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent:"space-between"}}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
           <Button
             title="Save"
             buttonStyle={{

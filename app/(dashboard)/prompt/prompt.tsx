@@ -129,7 +129,7 @@ const Prompt = () => {
             ) : (
               // TOPICS
               topics.map((item: any, idx: number) => (
-                <Topics
+                <Topics 
                   key={idx}
                   title={item.name}
                   bgColor={item.bgColour}

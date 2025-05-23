@@ -40,81 +40,81 @@ export const tasks = [
       { uri: emily },
     ],
   },
-  // {
-  //   tag: "Meal Planner",
-  //   colors: {
-  //     bg: "#D4DFFF",
-  //     tag: "#A8BAF1",
-  //     tagText: "#6174AF",
-  //     title: "#6275B0"
-  //   },
-  //   date: "14-05-2025",
-  //   title: "Clean out garage and donate unused items",
-  //   avatars: [
-  //     { uri: john },
-  //     { uri: emily },
-  //   ],
-  // },
-  // {
-  //   tag: "Meal Planner",
-  //   colors: {
-  //     bg: "#F1F6F1",
-  //     tag: "#D0F3CE",
-  //     tagText: "#60A35B",
-  //     title: "#3C6944"
-  //   },
-  //   date: "16-05-2025",
-  //   title: "Buy groceries for the camping trip",
-  //   avatars: [
-  //     { uri: john },
-  //     { uri: emily },
-  //   ],
-  // },
-  // {
-  //   tag: "Todo List",
-  //   colors: {
-  //     bg: "#FFE5D9",
-  //     tag: "#FDC2A5",
-  //     tagText: "#FE6D26",
-  //     title: "#FF5400"
-  //   },
-  //   date: "12-05-2025",
-  //   title: "Organize Kids rooms before prepping for family trip",
-  //   avatars: [
-  //     { uri: john },
-  //     { uri: emily },
-  //   ],
-  // },
-  // {
-  //   tag: "Meal Planner",
-  //   colors: {
-  //     bg: "#D4DFFF",
-  //     tag: "#A8BAF1",
-  //     tagText: "#6174AF",
-  //     title: "#6275B0"
-  //   },
-  //   date: "14-05-2025",
-  //   title: "Clean out garage and donate unused items",
-  //   avatars: [
-  //     { uri: john },
-  //     { uri: emily },
-  //   ],
-  // },
-  // {
-  //   tag: "Meal Planner",
-  //   colors: {
-  //     bg: "#F1F6F1",
-  //     tag: "#D0F3CE",
-  //     tagText: "#60A35B",
-  //     title: "#3C6944"
-  //   },
-  //   date: "16-05-2025",
-  //   title: "Buy groceries for the camping trip",
-  //   avatars: [
-  //     { uri: john },
-  //     { uri: emily },
-  //   ],
-  // },
+  {
+    tag: "Meal Planner",
+    colors: {
+      bg: "#D4DFFF",
+      tag: "#A8BAF1",
+      tagText: "#6174AF",
+      title: "#6275B0"
+    },
+    date: "14-05-2025",
+    title: "Clean out garage and donate unused items",
+    avatars: [
+      { uri: john },
+      { uri: emily },
+    ],
+  },
+  {
+    tag: "Meal Planner",
+    colors: {
+      bg: "#F1F6F1",
+      tag: "#D0F3CE",
+      tagText: "#60A35B",
+      title: "#3C6944"
+    },
+    date: "16-05-2025",
+    title: "Buy groceries for the camping trip",
+    avatars: [
+      { uri: john },
+      { uri: emily },
+    ],
+  },
+  {
+    tag: "Todo List",
+    colors: {
+      bg: "#FFE5D9",
+      tag: "#FDC2A5",
+      tagText: "#FE6D26",
+      title: "#FF5400"
+    },
+    date: "12-05-2025",
+    title: "Organize Kids rooms before prepping for family trip",
+    avatars: [
+      { uri: john },
+      { uri: emily },
+    ],
+  },
+  {
+    tag: "Meal Planner",
+    colors: {
+      bg: "#D4DFFF",
+      tag: "#A8BAF1",
+      tagText: "#6174AF",
+      title: "#6275B0"
+    },
+    date: "14-05-2025",
+    title: "Clean out garage and donate unused items",
+    avatars: [
+      { uri: john },
+      { uri: emily },
+    ],
+  },
+  {
+    tag: "Meal Planner",
+    colors: {
+      bg: "#F1F6F1",
+      tag: "#D0F3CE",
+      tagText: "#60A35B",
+      title: "#3C6944"
+    },
+    date: "16-05-2025",
+    title: "Buy groceries for the camping trip",
+    avatars: [
+      { uri: john },
+      { uri: emily },
+    ],
+  },
   
 ];
 
@@ -497,8 +497,16 @@ export const LIST_DATA: ListItem[] = [
 
 
 export const FamilySetup = [
-  { label: "Partnered", value: "partnered" },
-  { label: "Parenting", value: "parenting" },
+  { label: "Partnered", value: "PARTNERED" },
+  { label: "Parenting", value: "PARENTING" },
+  { label: "Single", value: "SINGLE" },
+];
+
+export const NotificationFrequencies = [
+  { label: "Daily", value: "DAILY" },
+  { label: "Twice weekly", value: "TWICE_WEEKLY" },
+  { label: "Weekly", value: "WEEKLY" },
+  { label: "Never", value: "NEVER" },
 ];
 
 export const ageRange = [

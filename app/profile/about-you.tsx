@@ -34,12 +34,34 @@ import { chat, GlobalContext } from "@/context/context";
 import { useFindData } from "@/hooks/useFindData";
 import UploadAvatar from "@/components/profile/UploadAvatar";
 import { Colors } from "@/constants/Colors";
+import { useAuthStore } from "@/store/auth";
+import { useFormik } from "formik";
+import { profileSchema, signupSchema } from "@/schemas";
 
 const AboutYou = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, topics, seeHeader } =
     useContext(GlobalContext);
+
   const [idSelector, setSelector] = useState("");
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [nextButtonDisabled, setNextButtonDisabled] = useState<boolean>(false);
+  const { userProfile } = useAuthStore();
+
+  const onSubmit = () => {};
+
+  const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
+    useFormik({
+      initialValues: {
+        firstname: userProfile.firstName,
+        lastname: userProfile.lastName,
+        email: userProfile.email,
+        phone: userProfile.phone ? userProfile.phone : "null" ,
+      },
+      validationSchema: profileSchema,
+      onSubmit,
+    });
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -47,6 +69,26 @@ const AboutYou = () => {
     const result = data.find((item: chat) => item.selector === sel);
     setChat(result);
   };
+
+  console.log("PROFILE DETAILS:::::::", userProfile);
+
+  useEffect(() => {
+    if (
+      values.firstname !== "" &&
+      values.lastname !== "" &&
+      values.email !== "" &&
+      !errors.firstname &&
+      !errors.lastname &&
+      !errors.email 
+    ) {
+      setFormButtonDisabled(true);
+    } else if (loading === true) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+    console.log("values", values);
+  }, [values, errors, loading]);
 
   return (
     <>
@@ -68,28 +110,64 @@ const AboutYou = () => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        style={styles.safeContainer} 
+        style={styles.safeContainer}
       >
         <View style={styles.names}>
           <Input
-            containerStyle={{
-              width: "48%",
-            }}
+            id="firstname"
+            value={values.firstname}
+            onChangeText={handleChange("firstname")}
+            error={errors.firstname as string}
+            onBlur={handleBlur("firstname")}
+            touched={touched.firstname as boolean}
             label="First Name"
-            placeholder=""
-          />
-
-          <Input
+            placeholder="Jossie"
             containerStyle={{
               width: "48%",
-            }}
-            label="Last Name"
-            placeholder=""
+              }}
           />
+          <Input
+            id="lastname"
+            value={values.lastname}
+            onChangeText={handleChange("lastname")}
+            error={errors.lastname as string}
+            onBlur={handleBlur}
+            touched={touched.lastname as boolean}
+            label="Last Name"
+            placeholder="Joe"
+            containerStyle={{
+              width: "48%",
+              }}
+          />
+          {/* <Input
+            containerStyle={{
+              width: "48%",
+              }}
+              label="First Name"
+              placeholder=""
+              />
+              
+              <Input
+              containerStyle={{
+                width: "48%",
+                }}
+                label="Last Name"
+                placeholder=""
+                /> */}
         </View>
-        <Input label="Email Address" placeholder="JossieJoe@gmail.com" />
+        <Input
+          id="email"
+          value={values.email}
+          onChangeText={handleChange("email")}
+          error={errors.email as string}
+          onBlur={handleBlur}
+          touched={touched.email as boolean}
+          label="Email Address"
+          placeholder="JossieJoe@gmail.com"
+        />
+        {/* <Input label="Email Address" placeholder="JossieJoe@gmail.com" /> */}
         <Input label="Phone Number" placeholder="" />
-        <PasswordInput
+        {/* <PasswordInput
           id="password"
           // value={values.password}
           // onChangeText={handleChange("password")}
@@ -110,12 +188,13 @@ const AboutYou = () => {
           // onBlur={handleBlur}
           label="New Password"
           placeholder="************"
-        />
+        /> */}
       </ScrollView>
 
       <View style={styles.buttons}>
         <Button
           title="Save Changes"
+          disabled={!formButtonDisabled}
           fullWidth={false}
           variant="primary"
           buttonStyle={{

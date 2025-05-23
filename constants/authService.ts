@@ -229,3 +229,16 @@ export const getUserProfile = async () => {
     throw new Error(error?.response?.data?.msg );
   }
 };
+
+export const getUserFamily = async () => {
+  try {
+    const response = await axiosInstance.get("/user/family");
+    return response.data;
+  } catch (error: any) {
+    console.log(
+      "Verification Failed:",
+      error?.response?.data || error?.msg
+    );
+    throw new Error(error?.response?.data?.msg );
+  }
+};
