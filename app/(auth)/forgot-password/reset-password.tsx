@@ -46,7 +46,7 @@ const ResetPassword = () => {
       const response = await forgotPassword(newUser);
       console.log("OTP SEND, Successful:", response.user.email);
       if (response) {
-        // setUserEmail(response.user.email)
+        setUserEmail(response.user.email)
         router.push("/(auth)/forgot-password/confirm-email");
       }
       setLoading(false);

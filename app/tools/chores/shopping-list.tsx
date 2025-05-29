@@ -14,13 +14,14 @@ import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
 import { useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores } from "@/constants/data";
+import { chores, shopList } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
 import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
+import ShoppingCard from "@/components/tools/chores/ShoppingCard";
 
-const image = require("@/assets/icons/calendar-chore.png");
+const image = require("@/assets/icons/shopping-list.png");
 
 const ShoppingList: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
@@ -29,7 +30,7 @@ const ShoppingList: React.FC = () => {
     "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
   });
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<any[] | null>(null);
+  const [list, setList] = useState<any[] | null>([...Array(2)]);
 
   if (!fontsLoaded) {
     return null; // or a loading spinner
@@ -76,12 +77,12 @@ const ShoppingList: React.FC = () => {
       {/* Existing return structure here */}
       {loading ? (
         <ActivityIndicator />
-      ) : chores !== null ? (
-        <EmptyChore 
-        actionLabel="Add new chore"
-        onActionPress={() => {
-          router.push('tools/chores/new-chore')
-        }}
+      ) : list === null ? (
+        <EmptyChore
+          actionLabel="Add new chore"
+          onActionPress={() => {
+            router.push("tools/chores/new-chore");
+          }}
         />
       ) : (
         <View style={styles.container}>
@@ -107,10 +108,10 @@ const ShoppingList: React.FC = () => {
               <View>
                 <ThemedText style={styles.headerText}>
                   {" "}
-                  Weekly chores schedule
+                  Shopping List
                 </ThemedText>
                 <ThemedText style={styles.headerSubtext}>
-                  You’ll see your weekly chores history here.
+                  You’ll see your shopping list history here
                 </ThemedText>
               </View>
               <Button
@@ -133,7 +134,7 @@ const ShoppingList: React.FC = () => {
             <View style={styles.container}>
               <FlatList
                 showsVerticalScrollIndicator={false}
-                data={chores}
+                data={shopList}
                 numColumns={1}
                 style={{
                   paddingVertical: 24,
@@ -144,7 +145,7 @@ const ShoppingList: React.FC = () => {
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ScheduleCard />}
+                renderItem={({ item }) => <ShoppingCard item={item}/>}
               />
             </View>
           </View>
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "#8959C6",
     overflow: "hidden",
-    padding: 12,
+    padding: 15,
     bottom: -24,
   },
   image: {

@@ -26,7 +26,7 @@ export const useAblyMessage = (rmId?: string | null) => {
       console.log("ABLY UPDATED ROOM::::::", updatedRoom.room.type)
 
       setRooms([
-        updatedRoom,
+        {...updatedRoom, tag: updatedRoom.room.type},
         ...rooms.filter((room: any) => room.id !== updatedRoom.id),
       ]);
       

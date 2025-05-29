@@ -28,8 +28,7 @@ const ChoresCard: React.FC<QuickActionCardProps> = ({
 }) => {
   return (
     <TouchableOpacity onPress={() => {
-      // alert("clicked")
-      router.push('tools/chores/chores-schedule');
+      router.push(route);
     }} style={[styles.card, { backgroundColor }]}>
       <View style={[styles.iconWrapper, { backgroundColor: iconBackground }]}>
         <Image source={icon} style={[styles.icon, { tintColor: color }]} />

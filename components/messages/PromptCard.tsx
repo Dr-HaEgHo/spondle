@@ -66,13 +66,13 @@ const PromptCard: React.FC<Props> = ({ item }) => {
         <View style={styles.content}>
           {/* Tag and Timestamp Row */}
           <View style={styles.headerRow}>
-            {item.tag && (
               <View style={styles.tag}>
+            {item.tag && (
                 <Text style={styles.tagText}>
                   {item.room.type.toUpperCase()}
                 </Text>
-              </View>
             )}
+              </View>
             <Text style={styles.timestamp}>
               {moment(item.latestMessage?.createdAt).fromNow()}
             </Text>

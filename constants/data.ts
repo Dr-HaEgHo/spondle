@@ -941,3 +941,58 @@ export const chores = [
     route: "tools/chores"
   },
 ];
+
+const vegetables = [
+  {
+    name: "Celery",
+    isDone: false
+  },
+  {
+    name: "Carrot",
+    isDone: true,
+  },
+  {
+    name: "Kale",
+    isDone: false
+  },
+  {
+    name: "Cucumber",
+    isDone: true
+  },
+]
+
+const clothes = [
+  {
+    name: "Celery",
+    isDone: false
+  },
+  {
+    name: "Carrot",
+    isDone: true,
+  },
+  {
+    name: "Kale",
+    isDone: false
+  },
+  {
+    name: "Cucumber",
+    isDone: true
+  },
+]
+
+export const shopList = [
+  {
+    category: 'Food',
+    subCategories: {
+      title: "Vegetables",
+      items: vegetables
+    }
+  },
+  {
+    category: 'Clothing',
+    subCategories: {
+      title: "Underwears",
+      items: clothes
+    }
+  },
+]

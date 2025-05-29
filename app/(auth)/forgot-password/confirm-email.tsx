@@ -43,11 +43,11 @@ const ConfirmEmail = () => {
   };
 
   const resendCode = async () => {
-    setLoadingResendOtp(true);
     // console.log(userEmail)
     if (userEmail === null) {
       return;
     }
+    setLoadingResendOtp(true);
     try {
       const response = await resendOtp({ email: userEmail });
       if (response) {
@@ -71,10 +71,10 @@ const ConfirmEmail = () => {
   };
 
   const verifyMail = async () => {
-    setLoading(true);
     if (userEmail === "" || pin === null || pin.length < 4) {
       return;
     }
+    setLoading(true);
 
     console.log("this is the code and email: ", `${pin} :::::: ${userEmail.toLowerCase()} `)
 
@@ -107,8 +107,8 @@ const ConfirmEmail = () => {
         text1: "OOPS!, An Error Occured",
         text2: "please try again",
       });
-      console.log("AXIOS ERROR::::", error)
-    } 
+      console.log("AXIOS ERROR::::", error);
+    }
   };
 
   useEffect(() => {
