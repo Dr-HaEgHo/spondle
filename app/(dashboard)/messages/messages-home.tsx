@@ -1,5 +1,12 @@
-import { View, Text, SafeAreaView, StyleSheet, FlatList, TouchableOpacity } from "react-native";
-import { useContext, useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  SafeAreaView,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+} from "react-native";
+import { useCallback, useContext, useEffect, useState } from "react";
 import CategorySelector from "@/components/messages/CategorySelector";
 import { Colors } from "@/constants/Colors";
 import { LIST_DATA } from "@/constants/data";
@@ -10,52 +17,98 @@ import MessageCard from "@/components/messages/MessageCard";
 import { GlobalContext } from "@/context/context";
 import { router } from "expo-router";
 import { useMessagesStore } from "@/store/messages";
+import { getChatrooms } from "@/constants/messageService";
+import { RefreshControl } from "react-native";
+import ably from "@/lib/ably";
+import { useAuthStore } from "@/store/auth";
+import { useAblyMessage } from "@/hooks/useAblyMessage";
 
 const MessagesHome = () => {
   const [cat, setCat] = useState("All");
-  const {setChat, setChatTheme} = useContext(GlobalContext)
+  const { setChat, setChatTheme, rmId } = useContext(GlobalContext);
   // const [ chatRooms, setChatRooms ] = useState([])
-  const { rooms } = useMessagesStore()
+  const { rooms, setRooms } = useMessagesStore();
+  const { userProfile } = useAuthStore();
 
-  const handleTasks = (item:any) => {
+  const [refreshing, setRefreshing] = useState(false);
+  const { loChat, setLoChat } = useAblyMessage(rmId );
+
+  const handleTasks = (item: any) => {
     // router.push("/")
-    alert("This frontend for this feature will be available very soon")
-  }
-  
-  const handleChats = (item:any) => {
-    router.push("/messages/message")
-    setChat(item)
-    setChatTheme(4)
-  }
+    alert("This frontend for this feature will be available very soon");
+  };
+
+  const handleChats = (item: any) => {
+    router.push("/messages/message");
+    setChat(item);
+    setChatTheme(4);
+  };
 
   const handlePrompts = (item: any) => {
-    router.push("/(chat)/chat") 
-    setChat(item)
-    setChatTheme(4)
-  }
+    router.push("/(chat)/chat");
+    setChat(item);
+    setChatTheme(4);
+  };
 
-  // console.log("ZUST ROOMS:::::", rooms[6])
+  const fetchChatRooms = async () => {
+    let newArr: any = [];
+    try {
+      const response = await getChatrooms();
+      console.log("ROOMS SUCCESS::::::", response.rooms[0]);
 
-  // useEffect(() => {
-  //   let arr = []
-  //   if(rooms.length){
-  //     arr = rooms.map((item: any) => ({...item, tag: "Messages"}))
-  //   }
-  // }, [])
+      if (response && response.rooms) {
+        newArr = response.rooms
+          .map((item: any) => ({ ...item, tag: "Messages" }))
+          .sort(
+            (a: any, b: any) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          ); // 👈 Sort descending
+      }
+      setRooms(newArr);
+    } catch (err) {
+      console.log("ROOMS ERROR::::::", err);
+    }
+  };
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await fetchChatRooms(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+
+  console.log("THE CHANGED ROOMS:::::::", rooms)
+  useEffect(() => {
+  }, [])
+
+
 
   return (
     <SafeAreaView style={styles.safeContainer}>
-      <CategorySelector onSelectCategory={(cate) => {
-        setCat(cate)
-      }} />
+      <CategorySelector
+        onSelectCategory={(cate) => {
+          setCat(cate);
+        }}
+      />
 
-      {cat === "All" && rooms !== null && (
-        <FlatList showsVerticalScrollIndicator={false}
+      {cat === "All" && rooms !== null && rooms !== '[Function anonymous]' && (
+        <FlatList
+          showsVerticalScrollIndicator={false}
           data={rooms}
-          keyExtractor={(item, idx:any) => idx}
-          renderItem={( {item }) => (
+          keyExtractor={(item, idx: any) => idx}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
+          renderItem={({ item }) => (
             <View>
-              {item.type === "Tools" && (
+              {item.room.type === "Tools" && (
                 <TouchableOpacity onPress={() => handleTasks(item)}>
                   <ToolsCard item={item} />
                 </TouchableOpacity>
@@ -65,7 +118,7 @@ const MessagesHome = () => {
                   <PromptCard item={item} />
                 </TouchableOpacity>
               )}
-              {item.type === "Messages" && (
+              {item.room.type === "Messages" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>
@@ -74,13 +127,17 @@ const MessagesHome = () => {
           )}
         />
       )}
-      {cat === "Chat" && rooms!== null && (
-        <FlatList showsVerticalScrollIndicator={false}
+      {cat === "Chat" && rooms !== null && (
+        <FlatList
+          showsVerticalScrollIndicator={false}
           data={rooms}
           keyExtractor={(itemm, idx: any) => idx}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
           renderItem={({ item }) => (
             <View>
-              {item.type === "Messages" && (
+              {item.room.type === "Messages" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>
@@ -89,10 +146,14 @@ const MessagesHome = () => {
           )}
         />
       )}
-      {cat === "Task" && rooms !== null &&(
-        <FlatList showsVerticalScrollIndicator={false}
+      {cat === "Task" && rooms !== null && (
+        <FlatList
+          showsVerticalScrollIndicator={false}
           data={LIST_DATA}
           keyExtractor={(item, idx: any) => idx}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
           renderItem={({ item }) => (
             <View>
               {item.tag === "Tools" && (
@@ -105,9 +166,13 @@ const MessagesHome = () => {
         />
       )}
       {cat === "Prompt" && rooms !== null && (
-        <FlatList showsVerticalScrollIndicator={false}
+        <FlatList
+          showsVerticalScrollIndicator={false}
           data={rooms}
           keyExtractor={(item, idx: any) => idx}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
           renderItem={({ item }) => (
             <View>
               {item.room.type === "PROMPT" && (

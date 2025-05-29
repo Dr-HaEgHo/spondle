@@ -42,7 +42,7 @@ const uri =
 
 const Chat: React.FC = () => {
   const [message, setMessage] = useState<string>("");
-  const { chatTheme, chat, promptChat, setPromptChat } =
+  const { chatTheme, chat, promptChat, setPromptChat, rmId, setRmId } =
     useContext(GlobalContext);
   const [modalVisible, setModalVisible] = useState(false);
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
@@ -50,7 +50,7 @@ const Chat: React.FC = () => {
   const [loadNudge, setLoadNudge] = useState<boolean>(false);
   const [messages, setMessages] = useState<any[]>([]);
   const [disabled, setDisabled] = useState<boolean>(false);
-  const [rmId, setRmId] = useState<string | null>(null);
+
   const [chatIds, setChatIds] = useState<string[]>([]);
 
   const { promptId, promptDetails, setPromptDetails } = usePromptStore();

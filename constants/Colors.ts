@@ -29,13 +29,24 @@ export const Colors = {
     emptyHeader: "#4C4C4C",
     emptySubheader: "#BCBCBC",
     
-    
-    
+    // PASTEL =========================
+    tools100: "#F9F5FF",
+    chorePurple: "#8959C6",
+
     
     // STATES =========================
     delivered: "#70CE5D",
     pending: "#FBBB00",
     failed: "#DA1216",
+
+
+
+    //  NEUTRAL =======================
+    neutral200: "#F9FAFB",
+    neutral400: "#9CA3AF",
+    neutral500: "#6B7280",
+    neutral600: "#4B5563",
+    neutral700: "#374151",
     
     
     

@@ -22,25 +22,68 @@ import { NotificationModal } from "@/components/ui/NotificationModal";
 import { router } from "expo-router";
 import { inviteFamilySchema } from "@/schemas";
 import { useFormik } from "formik";
+import { addFamilyRole, getFamilyRoles, inviteFamilyMember } from "@/constants/profileService";
+import Toast from "react-native-toast-message";
+import { useAuthStore } from "@/store/auth";
 
 const InviteFamily = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, seeHeader } =
     useContext(GlobalContext);
+  const {userProfile} = useAuthStore()
+
   const [idSelector, setSelector] = useState("");
   const [member, setMember] = useState("");
+  const [roles, setRoles] = useState<any[] | null>(null);
+  const [roleId, setRoleId] = useState<string | null>(null);
+  const [role, setRole] = useState<string | null>(null);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [roleButtonDisabled, setRoleButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [roleLoad, setRoleLoad] = useState<boolean>(false);
+  const [addRoleLoad, setAddRoleLoad] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
 
-  const result = useFindData(partnerPrompts, "selector", idSelector);
-
-  const handleChats = (data: any, sel: string) => {
-    const result = data.find((item: chat) => item.selector === sel);
-    setChat(result);
+  const onSubmit = async() => {
+    if(roleId === null)return
+    console.log("JUST SOME ID SPICE", roleId)
+    console.log("JUST SOME VALUED SPICE", values)
+    const payload = {
+      firstName: values.firstName,
+      lastName: values.lastName,
+      email: values.email.toLowerCase(),
+      roleId
+    }
+    setLoading(true);
+    try{
+      const res = await inviteFamilyMember(payload, userProfile.familyId);
+      console.log("FAMILY INVITE SUCCESSFUL:::::::", res)
+      if(res){
+        Toast.show({
+          type: "success",
+          text1: "Invite Sent",
+        })
+        setValues({
+          firstName: "",
+          lastName: "",
+          email: ""
+        })
+        setRoleId(null);
+        setMember("")
+      }
+      setLoading(false);
+    }catch(err:any){
+      console.log("FAMILY INVITE ERROR:::::::", err)
+      
+      setLoading(false);
+      Toast.show({
+        type: "error",
+        text1: "An error occurred",
+        text2: err.message
+      })
+    }
   };
 
-  const onSubmit = () => {};
 
   const {
     values,
@@ -52,28 +95,97 @@ const InviteFamily = () => {
     setValues,
   } = useFormik({
     initialValues: {
-      familyname: "",
+      firstName: "",
+      lastName: "",
+      email: "",
     },
     validationSchema: inviteFamilySchema,
     onSubmit,
   });
 
+  const fetchRoles = async () => {
+    setRoleLoad(true);
+    try {
+      const res = await getFamilyRoles();
+      console.log("ROLE FETCH SUCCESS::::::", res.roles);
+      if(res){
+        setRoles(res.roles.map((role:any) => ({
+          ...role,
+          label: role.name,
+          value: role.id,
+        })))
+      }
+      setRoleLoad(false);
+    } catch (err: any) {
+      console.log("ROLE FETCH ERROR::::::", err);
+      setRoleLoad(false);
+    }
+  };
+
+  const addNewRole = async () => {
+    if(role === null) return;
+
+    setAddRoleLoad(true);
+    const payload = {
+      name: role
+    }
+    try {
+      const res = await addFamilyRole(payload);
+      console.log("ROLE ADD SUCCESS::::::", res);
+      if(res){
+        fetchRoles();
+        Toast.show({
+          type: "success",
+          text1: "Role added successfully"
+        });
+      };
+      setOpen(false);
+      setAddRoleLoad(false);
+    } catch (err: any) {
+      console.log("ROLE ADD ERROR::::::", err);
+      setAddRoleLoad(false);
+    };
+  };
+
   useEffect(() => {
-    if (values.familyname !== "" && !errors.familyname) {
+    if (
+      values.firstName !== "" &&
+      values.lastName !== "" &&
+      values.email !== "" &&
+      roleId !== "" &&
+      !errors.firstName &&
+      !errors.lastName &&
+      !errors.email
+    ) {
       setFormButtonDisabled(true);
     } else if (loading === true) {
       setFormButtonDisabled(true);
     } else {
       setFormButtonDisabled(false);
     }
-    console.log("values", values);
-  }, [values, errors, loading]);
+    console.log("values", values, roleId);
+  }, [values, errors, loading, roleId]);
 
   useEffect(() => {
-    if (member === "other") {
+    if (role !== null) {
+      setRoleButtonDisabled(true);
+    } else if (loading === true) {
+      setRoleButtonDisabled(true);
+    } else {
+      setRoleButtonDisabled(false);
+    }
+    console.log("values", role);
+  }, [role]);
+
+  useEffect(() => {
+    if (member === "other") { 
       setOpen(true);
     }
   }, [member]);
+
+  useEffect(() => {
+    fetchRoles();
+  }, []);
 
   return (
     <>
@@ -110,29 +222,56 @@ const InviteFamily = () => {
         style={styles.safeContainer}
       >
         <Input
-          id="familyname"
-          value={values.familyname}
-          onChangeText={handleChange("familyname")}
-          error={errors.familyname as string}
+          id="firstName"
+          value={values.firstName}
+          onChangeText={handleChange("firstName")}
+          error={errors.firstName as string}
           onBlur={handleBlur}
-          touched={touched.familyname as boolean}
-          label="Family Name"
-          placeholder="The Joes@gmail.com"
+          touched={touched.firstName as boolean}
+          label="First Name"
+          placeholder="Jossie"
         />
-        <Input label="Email Addresses" placeholder="JossieJoe@gmail.com" />
+
+        <Input
+          id="lastName"
+          value={values.lastName}
+          onChangeText={handleChange("lastName")}
+          error={errors.lastName as string}
+          onBlur={handleBlur}
+          touched={touched.lastName as boolean}
+          label="Last Name"
+          placeholder="Joe"
+        />
+
+        <Input
+          id="email"
+          value={values.email}
+          onChangeText={handleChange("email")}
+          error={errors.email as string}
+          onBlur={handleBlur}
+          touched={touched.email as boolean}
+          label="Email"
+          placeholder="JossieJoe@gmail.com"
+        />
+
         <Dropdown
           label="Family Member's role"
-          options={familyMembers}
+          options={roles}
           value={member}
           onSelect={setMember}
+          setId={setRoleId}
           placeholder="Grandpa"
+          setAddOpen={setOpen}
+          ctaTitle="Add custom role"
         />
 
         <View style={styles.buttons}>
           <Button
-            title="Save Changes"
+            title={loading ? "Saving" : "Save Changes"}
             fullWidth={false}
             variant="primary"
+            onPress={() => handleSubmit()}
+            disabled={!formButtonDisabled}
             buttonStyle={{
               width: "48%",
             }}
@@ -140,6 +279,7 @@ const InviteFamily = () => {
           <Button
             title="Cancel"
             fullWidth={false}
+            onPress={() => router.back()}
             variant="outline"
             buttonStyle={{
               width: "48%",
@@ -164,12 +304,9 @@ const InviteFamily = () => {
         }}
       >
         <View>
-        
           <Input
             label="Family Member role"
-            inputStyle={{
-              paddingVertical: 2,
-            }}
+            onChangeText={(value) => setRole(value)}
             labelStyle={{
               fontWeight: 500,
               fontSize: 12,
@@ -178,7 +315,7 @@ const InviteFamily = () => {
               marginBottom: 26,
               marginTop: -6,
             }}
-            placeholder="JossieJoe@gmail.com"
+            placeholder=""
           />
         </View>
         <View
@@ -189,14 +326,15 @@ const InviteFamily = () => {
           }}
         >
           <Button
-            title="Save"
+            title={addRoleLoad ? "Saving..." : "Save"}
             buttonStyle={{
               width: "48%",
               alignSelf: "center",
             }}
+            disabled={!roleButtonDisabled}
             onPress={() => {
-              // router.push("/(auth)/signup/interest-topic");
-              setOpen(false);
+              addNewRole();
+              // setOpen(false);
             }}
           />
           <Button

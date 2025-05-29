@@ -33,8 +33,9 @@ export const signupSchema = yup.object().shape({
 export const profileSchema = yup.object().shape({
   firstname: yup.string().required("Required"),
   lastname: yup.string().required("Required"),
-  email: yup.string().email("Please enter a valid email").required("Required"),
-  phone: yup.string().required("Required")
+  country: yup.string().required("Required"),
+  // email: yup.string().email("Please enter a valid email").required("Required"),
+  // phone: yup.string().required("Required")
 });
 
 export const familySchema = yup.object().shape({

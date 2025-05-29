@@ -100,7 +100,7 @@ const MemberDetails = () => {
         />}
       </View>
 
-      <NotificationModal
+      {/* <NotificationModal
         title="Edit Members details"
         titleStyles={{
           textAlign: "left",
@@ -184,7 +184,7 @@ const MemberDetails = () => {
             }}
           />
         </View>
-      </NotificationModal>
+      </NotificationModal> */}
     </>
   );
 };

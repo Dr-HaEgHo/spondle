@@ -23,7 +23,8 @@ type InputProps = TextInputProps & {
   inputWrapperStyle?: ViewStyle;
   labelStyle?: TextStyle;
   touched?: boolean;
-  id?: string
+  id?: string;
+  disabled?: boolean;
   // handleChange: React.ChangeEventHandler<HTMLInputElement> | undefined
 };
 
@@ -39,6 +40,7 @@ export const Input: React.FC<InputProps> = ({
   labelStyle,
   touched,
   id,
+  disabled,
   // handleChange,
   ...props
 }) => {

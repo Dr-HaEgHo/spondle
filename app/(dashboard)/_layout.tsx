@@ -17,6 +17,7 @@ import { getTopics } from "@/constants/promptService";
 import { usePromptStore } from "@/store/prompts";
 import { getChatrooms, getMessages } from "@/constants/messageService";
 import { useMessagesStore } from "@/store/messages";
+import ably from "@/lib/ably";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
@@ -24,7 +25,8 @@ export default function DashboardLayout() {
   const { seeHeader, setLoadingProfile } = useContext(GlobalContext);
   const { setUserProfile } = useAuthStore();
   const { setTopics, topics, setPromptId } = usePromptStore();
-  const { setRooms } = useMessagesStore();
+  const { rooms, setRooms } = useMessagesStore();
+  const { userProfile } = useAuthStore();
 
   const fetchTopics = async () => {
     try {
@@ -46,7 +48,7 @@ export default function DashboardLayout() {
     let newArr: any = [];
     try {
       const response = await getChatrooms();
-      console.log("ROOMS SUCCESS::::::", response);
+      console.log("ROOMS SUCCESS::::::", response.rooms[0]);
 
       if (response && response.rooms) {
         newArr = response.rooms
@@ -92,6 +94,13 @@ export default function DashboardLayout() {
       setLoadingProfile(false);
     }
   };
+
+  
+
+  useEffect(() => {
+    // handleRealTime();
+  }, []);
+
 
   useEffect(() => {
     getUserData();
@@ -232,6 +241,19 @@ export default function DashboardLayout() {
         name="tools"
         options={{
           title: "Tools",
+          headerLeft: () => (
+            <View style={{ marginLeft: 16 }}>
+              <ThemedText
+                style={{
+                  fontSize: 22,
+                  fontWeight: 600,
+                  color: Colors["light"].primary,
+                }}
+              >
+                Tools
+              </ThemedText>
+            </View>
+          ),
           tabBarIcon: ({ focused }) => (
             <Image
               source={

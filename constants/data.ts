@@ -118,6 +118,66 @@ export const tasks = [
   
 ];
 
+export const tools = [
+  {
+    title: "Finance",
+    subtitle: "Schedule bills and track your expenses",
+    backgroundColor: "#FFECF4",       // light pink
+    accentColor: "#FB81B7",           // vibrant pink
+    icon: require("@/assets/images/finance.png"),
+    route: "tools/"
+  },
+  {
+    title: "Chore Board",
+    subtitle: "Plan, assign and track chores",
+    backgroundColor: "#EFE2FF",       // light purple
+    accentColor: "#8959C6",           // violet
+    icon: require("@/assets/images/chores.png"),
+    route: "tools/chores/chores-errands"
+  },
+  {
+    title: "Family Health",
+    subtitle: "Manage meds, appointments and emergency info",
+    backgroundColor: "#F1FEEE",       // mint green
+    accentColor: "#6FB062",           // green
+    icon: require("@/assets/images/health.png"),
+    route: "tools/"
+  },
+  {
+    title: "Baby Prep",
+    subtitle: "Prepare your baby, budget, pack and plan",
+    backgroundColor: "#FFE2F4",       // blush pink
+    accentColor: "#C659B0",           // deep pink
+    icon: require("@/assets/images/baby-prep.png"),
+    route: "tools/"
+  },
+  {
+    title: "Kids",
+    subtitle: "Manage kids activities in one place",
+    backgroundColor: "#FFE5D9",       // soft orange
+    accentColor: "#FF681D",           // bright orange
+    icon: require("@/assets/images/kids.png"),
+    route: "tools/"
+  },
+  {
+    title: "Travel Planning",
+    subtitle: "Manage travel schedules, list and budget",
+    backgroundColor: "#EEF2FF",       // light blue
+    accentColor: "#668CFF",           // bright blue
+    icon: require("@/assets/images/travel.png"),
+    route: "tools/"
+  },
+  {
+    title: "New Folder",
+    subtitle: "Create new folder",
+    backgroundColor: "#FFEEFC",       // light blue
+    accentColor: "#FF0D69",           // bright blue
+    icon: require("@/assets/images/new-folder.png"),
+    route: "tools/"
+  },
+];
+
+
 export const chats = [
   {
     id: 12,
@@ -837,4 +897,47 @@ export const countries = [
   { label: 'Yemen', value: 'Yemen' },
   { label: 'Zambia', value: 'Zambia' },
   { label: 'Zimbabwe', value: 'Zimbabwe' },
+];
+
+export const chores = [
+  {
+    title: "Chores schedule",
+    icon: require("@/assets/icons/calendar.png"),
+    backgroundColor: "#F5EDFF",
+    iconBackground: "#FFFFFF",
+    color: "#8D3FCF",
+    route: "tools/chores/chores-schedule"
+  },
+  {
+    title: "Shopping list",
+    icon: require("@/assets/icons/shop-list.png"),
+    backgroundColor: "#F5EDFF",
+    iconBackground: "#FFFFFF",
+    color: "#8D3FCF",
+    route: "tools/chores/shopping-list"
+  },
+  {
+    title: "Meal planning board",
+    icon: require("@/assets/icons/meal-plan.png"),
+    backgroundColor: "#F5EDFF",
+    iconBackground: "#FFFFFF",
+    color: "#8D3FCF",
+    route: "tools/chores"
+  },
+  {
+    title: "Home stock up list",
+    icon: require("@/assets/icons/notes.png"),
+    backgroundColor: "#F5EDFF",
+    iconBackground: "#FFFFFF",
+    color: "#8D3FCF",
+    route: "tools/chores"
+  },
+  {
+    title: "Notes",
+    icon: require("@/assets/icons/notes.png"),
+    backgroundColor: "#F5EDFF",
+    iconBackground: "#FFFFFF",
+    color: "#8D3FCF",
+    route: "tools/chores"
+  },
 ];

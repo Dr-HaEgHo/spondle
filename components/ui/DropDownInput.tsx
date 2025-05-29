@@ -11,8 +11,10 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import { Button } from "./Button";
+import AntDesign from "@expo/vector-icons/AntDesign";
 
-type Option = {
+export type Option = {
   label: string;
   value: string;
 };
@@ -20,14 +22,17 @@ type Option = {
 type DropdownProps = {
   label?: string;
   error?: string;
-  options: Option[];
+  options: any[] | null;
   value?: string;
   onSelect: (value: string) => void;
+  setId?: Function;
   placeholder?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   containerStyle?: ViewStyle;
   inputStyle?: TextStyle;
+  setAddOpen?: Function;
+  ctaTitle?: string;
 };
 
 export const Dropdown: React.FC<DropdownProps> = ({
@@ -36,11 +41,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
   options,
   value,
   onSelect,
+  setId,
   placeholder = "Select an option",
   leftIcon,
   rightIcon,
   containerStyle,
   inputStyle,
+  setAddOpen,
+  ctaTitle,
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -49,8 +57,16 @@ export const Dropdown: React.FC<DropdownProps> = ({
     setOpen(false);
   };
 
-  const selectedLabel =
-    options.find((opt) => opt.value === value)?.label || placeholder;
+  const getSelectedLabel = () => {
+    let selectedLabel;
+
+    if(options !== null){
+      selectedLabel = options.find((opt) => opt.value === value)?.label || placeholder;
+    }
+    
+    return selectedLabel
+  }
+  
 
   return (
     <View style={[styles.container, containerStyle]}>
@@ -64,7 +80,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         {leftIcon && <View style={styles.icon}>{leftIcon}</View>}
 
         <Text style={[styles.input, !value && { color: "#999" }, inputStyle]}>
-          {selectedLabel}
+          {getSelectedLabel()}
         </Text>
 
         {rightIcon ? (
@@ -88,18 +104,47 @@ export const Dropdown: React.FC<DropdownProps> = ({
           activeOpacity={1}
         >
           <View style={styles.modalContent}>
-            <FlatList showsVerticalScrollIndicator={false}
+            <FlatList
+              showsVerticalScrollIndicator={false}
               data={options}
               keyExtractor={(item) => item.value}
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.option}
-                  onPress={() => handleSelect(item.value)}
+                  onPress={() => {
+                    handleSelect(item.value);
+                    if(setId) setId(item.id)
+                  }}
                 >
                   <Text style={styles.optionText}>{item.label}</Text>
                 </TouchableOpacity>
               )}
             />
+            {setAddOpen && ctaTitle && (
+              <Button
+                title={ctaTitle}
+                variant="ghost"
+                onPress={() => {
+                  setAddOpen(true)
+                  setOpen(false)
+                }}
+                buttonStyle={{
+                  paddingHorizontal: 16,
+                }}
+                textStyle={{
+                  color: Colors["light"].borderGray,
+                  fontSize: 12,
+                  fontWeight: 600,
+                }}
+                iconFront={
+                  <AntDesign
+                    name="plus"
+                    size={16}
+                    color={Colors["light"].borderGray}
+                  />
+                }
+              />
+            )}
           </View>
         </TouchableOpacity>
       </Modal>
@@ -160,7 +205,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   optionText: {
-    fontSize: 16,
-    color: "#333",
+    fontSize: 12,
+    fontWeight: 600,
+    color: Colors["light"].borderGray,
   },
 });

@@ -37,49 +37,103 @@ import { Colors } from "@/constants/Colors";
 import { useAuthStore } from "@/store/auth";
 import { useFormik } from "formik";
 import { profileSchema, signupSchema } from "@/schemas";
+import * as ImagePicker from "expo-image-picker";
+import { updateProfile } from "@/constants/profileService";
+import Toast from "react-native-toast-message";
+import { getUserProfile } from "@/constants/authService";
 
 const AboutYou = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, topics, seeHeader } =
     useContext(GlobalContext);
+    const { userProfile, setUserProfile } = useAuthStore();
 
-  const [idSelector, setSelector] = useState("");
+
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [nextButtonDisabled, setNextButtonDisabled] = useState<boolean>(false);
-  const { userProfile } = useAuthStore();
+  const [imgLoad, setImgLoad] = useState<boolean>(false);
+  const [imageLink, setImageLink] = useState<string>("");
 
-  const onSubmit = () => {};
+
+  const getUserData = async () => {
+    // setLoadingProfile(true);
+    try {
+      const res = await getUserProfile(); 
+
+      if (res) {
+        // console.log("USER PROFILE SUCCESS:::::::", res.user);
+        setUserProfile(res.user);
+      }
+      Toast.show({
+        type: "success",
+        text1: "Authenticated!",
+      });
+      // setLoadingProfile(false);
+    } catch (err: any) {
+      console.log("USER PROFILE ERROR::::: ", err);
+      Toast.show({
+        type:'error',
+        text1: "An error occurred",
+        text2: err.message
+      })
+      // setLoadingProfile(false);
+    }
+  };
+
+  const onSubmit = async () => {
+    console.log("SENT!!!!::::::")
+    const payload = {
+      firstName: values.firstname,
+      lastName: values.lastname,
+      country: values.country,
+      photoUrl: imageLink,
+      email: userProfile.email,
+      // phone: values.phone,
+    };
+    setLoading(true);
+    try {
+      const res = await updateProfile(payload);
+      if (res) {
+        console.log("PROFILE UPDATE SUCCESS::::::", res);
+        Toast.show({
+          type: "success",
+          text1: "Updated"
+        })
+      }
+      setLoading(false);
+    } catch (err:any) {
+      console.log("PROFILE UPDATE ERROR::::::", err);
+      Toast.show({
+        type: "error",
+        text1: "An error occurred",
+        text2: err.message
+      })
+      setLoading(false);
+    }
+  };
 
   const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
     useFormik({
       initialValues: {
         firstname: userProfile.firstName,
         lastname: userProfile.lastName,
-        email: userProfile.email,
-        phone: userProfile.phone ? userProfile.phone : "null" ,
+        country: userProfile.country,
+        // phone: userProfile.phone ? userProfile.phone : "null",
       },
       validationSchema: profileSchema,
       onSubmit,
     });
-
-  const result = useFindData(partnerPrompts, "selector", idSelector);
-
-  const handleChats = (data: any, sel: string) => {
-    const result = data.find((item: chat) => item.selector === sel);
-    setChat(result);
-  };
-
-  console.log("PROFILE DETAILS:::::::", userProfile);
+ 
 
   useEffect(() => {
     if (
       values.firstname !== "" &&
       values.lastname !== "" &&
-      values.email !== "" &&
+      values.country !== "" &&
+      imageLink !== "" &&
       !errors.firstname &&
       !errors.lastname &&
-      !errors.email 
+      !errors.country 
     ) {
       setFormButtonDisabled(true);
     } else if (loading === true) {
@@ -89,6 +143,11 @@ const AboutYou = () => {
     }
     console.log("values", values);
   }, [values, errors, loading]);
+
+  useEffect(() => {
+    getUserData();
+    setImageLink(userProfile.photoUrl);
+  }, [])
 
   return (
     <>
@@ -105,7 +164,7 @@ const AboutYou = () => {
           paddingBottom: 23,
         }}
       >
-        <UploadAvatar />
+        <UploadAvatar imageLink={imageLink} setImageLink={setImageLink} loading={imgLoad} setLoading={setImgLoad} />
       </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -124,7 +183,7 @@ const AboutYou = () => {
             placeholder="Jossie"
             containerStyle={{
               width: "48%",
-              }}
+            }}
           />
           <Input
             id="lastname"
@@ -137,7 +196,7 @@ const AboutYou = () => {
             placeholder="Joe"
             containerStyle={{
               width: "48%",
-              }}
+            }}
           />
           {/* <Input
             containerStyle={{
@@ -156,12 +215,22 @@ const AboutYou = () => {
                 /> */}
         </View>
         <Input
-          id="email"
-          value={values.email}
-          onChangeText={handleChange("email")}
-          error={errors.email as string}
+          id="country"
+          value={values.country}
+          onChangeText={handleChange("country")}
+          error={errors.country as string}
           onBlur={handleBlur}
-          touched={touched.email as boolean}
+          touched={touched.country as boolean}
+          label="Location"
+          placeholder="United Kingdom"
+          // containerStyle={{
+          //   width: "48%",
+          // }}
+        />
+        <Input
+          id="email"
+          value={userProfile.email}
+          onBlur={handleBlur}
           label="Email Address"
           placeholder="JossieJoe@gmail.com"
         />
@@ -193,8 +262,9 @@ const AboutYou = () => {
 
       <View style={styles.buttons}>
         <Button
-          title="Save Changes"
+          title={loading ? "Saving" : "Save Changes"}
           disabled={!formButtonDisabled}
+          onPress={() => handleSubmit()}
           fullWidth={false}
           variant="primary"
           buttonStyle={{
@@ -205,6 +275,7 @@ const AboutYou = () => {
           title="Cancel"
           fullWidth={false}
           variant="outline"
+          onPress={() => router.back()}
           buttonStyle={{
             width: "48%",
           }}

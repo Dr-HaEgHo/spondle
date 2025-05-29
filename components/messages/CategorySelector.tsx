@@ -6,8 +6,8 @@ type Category = "All" | "Chat" | "Task" | "Prompt";
 
 const categories: Category[] = [
   "All",
-  // 'Chat',
-  "Task",
+  'Chat',
+  // "Task",
   "Prompt",
 ];
 

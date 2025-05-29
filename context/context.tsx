@@ -62,6 +62,8 @@ interface ContextProps {
   setLoadingProfile: Dispatch<SetStateAction<boolean>>;
   promptChat : Prompt | null;
   setPromptChat: Dispatch<SetStateAction<Prompt | null>>
+  rmId: string | null;
+  setRmId: Dispatch<SetStateAction<string | null>>
 }
 
 export const GlobalContext = createContext<ContextProps>({
@@ -78,7 +80,9 @@ export const GlobalContext = createContext<ContextProps>({
   loadingProfile: false,
   setLoadingProfile: () : boolean => false,
   promptChat: null,
-  setPromptChat: () : Prompt | null => null 
+  setPromptChat: () : Prompt | null => null,
+  rmId: null,
+  setRmId: () : string | null => null,
 });
 
 const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -90,6 +94,7 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [seeHeader, setSeeHeader] = useState<string>("");
   const  [loadingProfile, setLoadingProfile ] = useState<boolean>(false)
   const [ promptChat, setPromptChat ] = useState<Prompt | null> (null);
+  const [rmId, setRmId] = useState<string | null>(null);
  
   return (
     <GlobalContext.Provider
@@ -107,7 +112,9 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
         loadingProfile,
         setLoadingProfile,
         promptChat,
-        setPromptChat
+        setPromptChat,
+        rmId, 
+        setRmId
       }}
     >
       {children}

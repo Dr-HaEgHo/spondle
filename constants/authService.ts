@@ -2,7 +2,7 @@ import axiosInstance from "@/constants/axiosInstance";
 import navigationService from "@/constants/navigationService";
 import * as SecureStore from "expo-secure-store";
 
-interface RegisterUserPayload {
+export interface RegisterUserPayload {
   firstName: string;
   lastName: string;
   email: string;
@@ -11,39 +11,39 @@ interface RegisterUserPayload {
   password: string;
 }
 
-interface LoginUserPayload {
+export interface LoginUserPayload {
   email: string;
   password: string;
 }
 
-interface ResendOtpPayload {
+export interface ResendOtpPayload {
   email: string;
 }
 
-interface EmailVerifyPayload {
+export interface EmailVerifyPayload {
   code: any;
   email: string;
 }
 
-interface UpdatePasswordPayload {
+export interface UpdatePasswordPayload {
   userId: any;
   password: string;
 }
 
-interface RegisterFamilyPayload {
+export interface RegisterFamilyPayload {
   adminId: string;
   name: string;
   setup: string;
   topics: string[];
 }
 
-interface InviteFamily {
+export interface InviteFamily {
   firstName: string;
   lastName: string;
   email: string;
   roleId?: string;
 }
-interface RegisterUserResponse {
+export interface RegisterUserResponse {
   message: string;
   userId: string;
   [key: string]: any; // if API returns more fields
@@ -192,7 +192,7 @@ export const registerFamily = async (payload: RegisterFamilyPayload) => {
 export const inviteSpouse = async (payload: InviteFamily, id: string) => {
   console.log("FAMILY IDEEEEEE:::::::", id, payload)
   try {
-    const response = await axiosInstance.post(`/family/invite/${id}`, payload);
+    const response = await axiosInstance.post(`/family/inviteSpouse/${id}`, payload);
     return response.data;
   } catch (error: any) {
     console.log(
