@@ -6,6 +6,7 @@ type AuthState = {
   userProfile: any | null;
   userId: string;
   familyName: string;
+  familyId: string | null;
   userEmail: string;
   token: string | null;
 
@@ -16,6 +17,7 @@ type AuthState = {
   setUserProfile: (data: any) => void;
   setId: (id: string) => void;
   setFamilyName: (name: string) => void;
+  setFamilyId: (name: string) => void;
   setSetup: (setup: string) => void;
   setToken: (token: string) => void;
   setUserEmail: (email: string) => void;
@@ -29,6 +31,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
   userId: "",
   familyName: "",
+  familyId: "",
   setup: "",
   userEmail: "",
   token: null,
@@ -38,6 +41,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setUserProfile: (data) => set({ userProfile: data }),
   setId: (id) => set({ userId: id }),
   setFamilyName: (name) => set({ familyName: name }),
+  setFamilyId: (id) => set({ familyId: id }),
   setUserEmail: (email) => set({ userEmail: email }),
   setSetup: (setup) => set({ setup: setup }),
   setToken: (token) => set({ token: token }),

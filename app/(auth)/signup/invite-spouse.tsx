@@ -2,7 +2,6 @@ import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
 import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -17,68 +16,77 @@ import {
   useColorScheme,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
-import { FileUploadInput } from "@/components/ui/FileUploadInput";
 import { useAuthStore } from "@/store/auth";
-import { forgotPassword } from "@/constants/authService";
-import { emailSchema } from "@/schemas";
+import { inviteSpouse } from "@/constants/authService";
+import { inviteFamilySchema } from "@/schemas";
 import { useFormik } from "formik";
 import Toast from "react-native-toast-message";
+import { NotificationModal } from "@/components/ui/NotificationModal";
 
 const InvviteSpouse = () => {
   const colorScheme = useColorScheme();
 
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  // const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [member, setMember] = useState("");
+  const [showModal, setShowModal] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
 
-  const { setUserEmail } = useAuthStore();
-
-  // const  { login } = useAuthStore()
+  const { setUserEmail, userProfile, familyId } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
+    if (familyId === null) return;
     // console.log("Registration Successful:", values);
     try {
-      const newUser = {
+      const newSpouse = {
+        firstName: values.firstName,
+        lastName: values.lastName,
         email: values.email.toLowerCase(),
       };
 
-      const response = await forgotPassword(newUser);
-      console.log("Invite Sent, Successful:", response.user.email);
+      const response = await inviteSpouse(newSpouse, familyId);
+      console.log("INVITE SENT SUCCESFUL::::::", response.user.email);
       if (response) {
-        // setUserEmail(response.user.email)
         Toast.show({
-          type: "Success", // 'success' | 'error' | 'info'
+          type: "success", // 'success' | 'error' | 'info'
           text1: "Invite Sent",
-          // text2: error.toString(),
         });
-        router.push("/(auth)/forgot-password/confirm-email");
+        setShowModal(true)
+        // router.push("(auth)/signup/invite-family");
       }
       setLoading(false);
     } catch (error: any) {
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'
-        text1: "An Error Occured",
-        text2: error.toString(),
+        text1: error?.message,
       });
+      console.error("INVITE SENT ERROR::::::", error);
       setLoading(false);
-      console.error("Error registering user:", error.msg);
     }
   };
 
   const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
     useFormik({
       initialValues: {
+        firstName: "",
+        lastName: "",
         email: "",
       },
-      validationSchema: emailSchema,
+      validationSchema: inviteFamilySchema,
       onSubmit,
     });
 
   useEffect(() => {
-    if (values.email !== "" && !errors.email && loading === false) {
+    if (
+      values.email !== "" &&
+      values.firstName !== "" &&
+      values.lastName !== "" &&
+      !errors.firstName &&
+      !errors.lastName &&
+      !errors.email &&
+      loading === false
+    ) {
       setFormButtonDisabled(true);
     } else if (loading === true) {
       setFormButtonDisabled(true);
@@ -98,7 +106,7 @@ const InvviteSpouse = () => {
                 marginLeft: 24,
                 // position: "relative",
               }}
-              onPress={() => router.push('/(auth)/signup/interest-topic')}
+              onPress={() => router.back()}
             >
               <AntDesign name="arrowleft" size={24} color="black" />
             </TouchableOpacity>
@@ -140,6 +148,26 @@ const InvviteSpouse = () => {
 
               <View>
                 <Input
+                  id="firstName"
+                  value={values.firstName}
+                  onChangeText={handleChange("firstName")}
+                  error={errors.firstName}
+                  onBlur={handleBlur}
+                  touched={touched.firstName}
+                  label="First Name"
+                  placeholder="Jossie"
+                />
+                <Input
+                  id="lastName"
+                  value={values.lastName}
+                  onChangeText={handleChange("lastName")}
+                  error={errors.lastName}
+                  onBlur={handleBlur}
+                  touched={touched.lastName}
+                  label="Last Name"
+                  placeholder="Joe"
+                />
+                <Input
                   id="email"
                   value={values.email}
                   onChangeText={handleChange("email")}
@@ -159,7 +187,9 @@ const InvviteSpouse = () => {
                   width: "100%",
                   alignSelf: "center",
                 }}
-                onPress={() => {}}
+                onPress={() => {
+                  handleSubmit();
+                }}
               />
               <Button
                 title="Skip"
@@ -169,13 +199,108 @@ const InvviteSpouse = () => {
                   alignSelf: "center",
                 }}
                 onPress={() => {
-                  router.push("/(auth)/signup/invite-family");
+                  router.push("/(auth)/welcome");;
                 }}
               />
             </ScrollView>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
       </View>
+      <NotificationModal
+        title="Allow Push Notification"
+        subtitle="Enable Push Notification"
+        image={
+          <Image
+            source={require("@/assets/images/bell.png")}
+            style={{ width: 65, height: 65, marginBottom: 24 }}
+            width={65}
+            height={65}
+            resizeMode="contain"
+          />
+        }
+        visible={showModal}
+        onClose={() => setShowModal(false)}
+        onEnable={() => {
+          setShowModal(false);
+          // handle permission logic here
+        }}
+      >
+        <View style={{ flexDirection: "column" }}>
+          <Button
+            title="Allow Notification"
+            buttonStyle={{
+              marginTop: 12,
+              width: "100%",
+              alignSelf: "center",
+            }}
+            onPress={() => {
+              // router.push("/(auth)/signup/interest-topic");
+              setShowModal(false);
+              setShowCalendar(true);
+            }}
+          />
+          <Button
+            title="Maybe Later"
+            variant="ghost"
+            buttonStyle={{
+              width: "100%",
+              alignSelf: "center",
+            }}
+            onPress={() => {
+              setShowModal(false);
+              setShowCalendar(true);
+              // router.push("/(auth)/signup/interest-topic");
+            }}
+          />
+        </View>
+      </NotificationModal>
+
+      <NotificationModal
+        title="Sync Calendar"
+        subtitle="Sync parentCo with your phone calendar"
+        image={
+          <Image
+            source={require("@/assets/images/calendar.png")}
+            style={{ width: 65, height: 65, marginBottom: 24 }}
+            width={65}
+            height={65}
+            resizeMode="contain"
+          />
+        }
+        visible={showCalendar}
+        onClose={() => setShowCalendar(false)}
+        onEnable={() => {
+          setShowCalendar(false);
+          // handle permission logic here
+        }}
+      >
+        <View style={{ flexDirection: "column" }}>
+          <Button
+            title="Sync Calendar"
+            buttonStyle={{
+              marginTop: 10,
+              width: "100%",
+              alignSelf: "center",
+            }}
+            onPress={() => {
+              setShowCalendar(false);
+              router.push("/(auth)/welcome");
+            }}
+          />
+          <Button
+            title="Maybe Later"
+            variant="ghost"
+            buttonStyle={{
+              width: "100%",
+              alignSelf: "center",
+            }}
+            onPress={() => {
+              setShowCalendar(false);
+              router.push("/(auth)/welcome");
+            }}
+          />
+        </View>
+      </NotificationModal>
     </>
   );
 };

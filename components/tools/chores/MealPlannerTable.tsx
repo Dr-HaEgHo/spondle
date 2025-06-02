@@ -1,0 +1,162 @@
+import { Colors } from "@/constants/Colors";
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Linking,
+  Pressable,
+  TouchableOpacity,
+} from "react-native";
+
+type CellData = {
+  text: string;
+  link?: string;
+};
+
+type MealPlannerTableProps = {
+  days?: string[];
+  meals?: string[];
+  data?: Record<string, Record<string, CellData>>; // data[day][meal] = { text, link }
+  cellHeight?: number;
+  onCellPress?: (day: string, meal: string, cell: CellData) => void;
+};
+
+const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
+  days = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"],
+  meals = ["Breakfast", "Lunch", "Dinner", "Snacks"],
+  data = {},
+  cellHeight = 50,
+  onCellPress,
+}) => {
+  return (
+    <View style={styles.container}>
+      {/* Header Row */}
+      <View style={styles.headerRow}>
+        <View style={styles.firstColumnHeader} />
+        {meals.map((meal) => (
+          <View key={meal} style={styles.headerCell}>
+            <Text style={styles.headerText}>{meal}</Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={styles.rowWrapper}>
+        {/* Body Rows */}
+        {days.map((day) => (
+          <View key={day} style={styles.row}>
+            {/* Day Label */}
+            <View style={styles.dayCell}>
+              <Text style={styles.dayText}>{day}</Text>
+            </View>
+
+            {/* Meal Cells */}
+            {meals.map((meal) => {
+              const cellData = data?.[day]?.[meal];
+              return (
+                <TouchableOpacity
+                  key={meal}
+                  style={[styles.cell, { height: cellHeight }]}
+                  onPress={() =>
+                    onCellPress?.(day, meal, cellData ?? { text: "" })
+                  }
+                >
+                  {cellData?.text || cellData?.link ? (
+                    <View style={styles.card}>
+                      <Text style={[styles.cellText]}>
+                        {cellData?.text || ""}
+                      </Text>
+                      <Text style={[cellData?.link && styles.link]}>
+                        {cellData?.link || ""}
+                      </Text>
+                    </View>
+                  ) : (
+                    ""
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+};
+
+export default MealPlannerTable;
+
+const styles = StyleSheet.create({
+  container: {
+    overflow: "hidden",
+    marginTop: -36,
+  },
+  headerRow: {
+    flexDirection: "row",
+    backgroundColor: Colors["light"].purpleLight1, // light purple Colors['light'].purpleLight1
+  },
+  firstColumnHeader: {
+    width: 50,
+  },
+  headerCell: {
+    flex: 1,
+    paddingVertical: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    // borderLeftWidth: 1,
+    // borderColor: "#e5e7eb",
+  },
+  headerText: {
+    fontWeight: 500,
+    color: "#fff",
+    fontSize: 12,
+  },
+  rowWrapper: {
+    borderTopWidth: 0,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+  },
+  row: {
+    borderTopWidth: 0,
+    // borderWidth: 1,
+    flexDirection: "row",
+    borderColor: "#e5e7eb",
+  },
+  dayCell: {
+    width: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    // borderRightWidth: 1,
+  },
+  dayText: {
+    fontWeight: "500",
+    fontSize: 12,
+    color: Colors["light"].neutral500,
+  },
+  cell: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderLeftWidth: 1,
+    borderTopWidth: 1,
+    borderColor: "#e5e7eb",
+    padding: 4,
+  },
+  card: {
+    backgroundColor: Colors["light"].purpleLight2,
+    width: "100%",
+    borderRadius: 3,
+    aspectRatio: 1.9,
+    padding: 4,
+    justifyContent: "space-between",
+  },
+  cellText: {
+    fontSize: 10,
+    color: Colors["light"].purpleLight6,
+    // backgroundColor: "green",
+    lineHeight: 10,
+  },
+  link: {
+    fontSize: 6,
+    color: Colors["light"].purpleLight6,
+  },
+});

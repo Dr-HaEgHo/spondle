@@ -10,14 +10,19 @@ import { array } from "yup";
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
 
-const ScheduleCard: React.FC = () => {
+interface CardProps {
+  description?: string;
+  array?: number;
+}
+
+const ScheduleCard: React.FC<CardProps> = ({description, array = 2}) => {
   return (
     <View style={styles.container}>
       <Text style={styles.date}>Week 4</Text>
 
 
         {/* DETAILS WRAPPER */}
-      {[...Array(2)].map((_, idx:number) => (<View key={idx} style={styles.detailWrapper}>
+      {[...Array(array)].map((_, idx:number) => (<View key={idx} style={styles.detailWrapper}>
         {/* DETAILS */}
         <View style={styles.detail}>
           <Text style={styles.title}>General cleaning</Text>

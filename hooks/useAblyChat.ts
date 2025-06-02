@@ -19,6 +19,7 @@ export const useAblyChat = (
 
     const messageHandler = (message: any) => {
       setLoChat(true);
+      console.log("CHAT RESPONSE::::::", message)
 
       // setMessages((prevMessages: any) => {
       //   console.log("PREV MESSAGES:::::::", prevMessages);

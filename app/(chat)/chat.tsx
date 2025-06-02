@@ -90,7 +90,7 @@ const Chat: React.FC = () => {
     try {
       const res = await getPromptById(promptId);
       if (res) { 
-        // console.log("ID PROMPT SUCCESSFUL :::::::", res);
+        console.log("ID PROMPT SUCCESSFUL :::::::", res);
         setPromptDetails(res.prompt);
         fetchMessages(res.room.id);
         setRmId(res.room.id);
@@ -98,7 +98,11 @@ const Chat: React.FC = () => {
       setLoadingMsg(false);
       setLoadingPrompt(false);
     } catch (err: any) {
-      // console.log("ID PROMPT ERROR :::::::", err);
+      if(err.message === "Please add your spouse"){
+        console.log("Please add the spouse oh");
+        router.push('(chat)/invite-spouse')
+      }
+      // console.log("ID PROMPT ERROR :::::::", err.message);
       Toast.show({
         type: "error",
         text1: "error getting prompt",

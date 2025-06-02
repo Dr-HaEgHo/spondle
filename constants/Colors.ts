@@ -32,6 +32,13 @@ export const Colors = {
     // PASTEL =========================
     tools100: "#F9F5FF",
     chorePurple: "#8959C6",
+    purpleLight: "#F0E5FF",
+    purpleLight1: "#D8B9FF",
+    purpleLight2: "#EFE2FF",
+    purpleLight3: "#EDDEFF",
+    purpleLight5: "#CDB8E8",
+    purpleLight6: "#9747FF",
+    border50: "#F8F8F9",
 
     
     // STATES =========================
@@ -42,6 +49,7 @@ export const Colors = {
 
 
     //  NEUTRAL =======================
+    neutral50: "#F9FAFB",
     neutral200: "#F9FAFB",
     neutral400: "#9CA3AF",
     neutral500: "#6B7280",

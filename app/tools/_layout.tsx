@@ -21,31 +21,7 @@ export default function ToolsLayout() {
         },
       }}
     >
-      {/* <Tabs.Screen
-        name="chores"
-        options={{
-          title: "Chores",
-          headerLeft: () => (
-            <TouchableOpacity
-              style={{
-                marginLeft: 24,
-                position: "relative",
-              }}
-              onPress={() => router.back()}
-            >
-              <Entypo name="chevron-left" size={24} color="#000" />
-            </TouchableOpacity>
-          ),
-          headerShadowVisible: true,
-          // headerTitle: () => (
-          //   <View style={{ paddingLeft: 16 }}>
-          //     <Text style={{ fontSize: 18, fontWeight: 600 }}>
-          //       Change Password
-          //     </Text>
-          //   </View>
-          // ),
-        }}
-      /> */}
+      
     </Tabs>
   );
 }

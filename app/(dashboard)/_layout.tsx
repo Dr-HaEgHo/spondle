@@ -80,7 +80,7 @@ export default function DashboardLayout() {
       const res = await getUserProfile(); 
 
       if (res) {
-        // console.log("USER PROFILE SUCCESS:::::::", res.user);
+        console.log("USER PROFILE SUCCESS:::::::", res);
         setUserProfile(res.user);
       }
       Toast.show({

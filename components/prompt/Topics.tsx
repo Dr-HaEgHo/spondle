@@ -11,6 +11,7 @@ import { getPromptById, getPrompts } from "@/constants/promptService";
 import { usePromptStore } from "@/store/prompts";
 import { PromptCardLoader } from "../home/PromptCardLoader";
 import { TaskCardLoader } from "../home/TaskCardLoader";
+import { replaceAndWithAmpersand } from "@/constants/functions";
 
 interface PromptSectionProps {
   title: string;
@@ -22,7 +23,7 @@ interface PromptSectionProps {
   color?: string; 
   identifier: string;
   image?: string;
-}
+} 
 
 export const Topics: React.FC<PromptSectionProps> = ({
   title,
@@ -85,7 +86,7 @@ export const Topics: React.FC<PromptSectionProps> = ({
   return (
     <View>
       <View style={styles.headerRow}>
-        <ThemedText style={styles.headerText}>{title}</ThemedText>
+        <ThemedText style={styles.headerText}>{replaceAndWithAmpersand(title)}</ThemedText>
         <TouchableOpacity onPress={() => {
           setSeeHeader(title);
           setTopicId(identifier) 

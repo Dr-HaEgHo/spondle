@@ -60,7 +60,7 @@ const Signin = () => {
       setLoading(false);
     } catch (error: any) {
       setLoading(false);
-      console.error("LOGIN ERROR::::::", error.message);
+      console.error("LOGIN ERROR::::::", error);
 
       Toast.show({
         type: "error", // 'success' | 'error' | 'info'

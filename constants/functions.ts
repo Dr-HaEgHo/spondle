@@ -13,3 +13,6 @@ export const addIdIfExists = (selectedInputs: string[], id: string): string[] =>
   return newArr;
 };
 
+export function replaceAndWithAmpersand(str: string) {
+  return str.replace(/\band\b/gi, '&');
+}

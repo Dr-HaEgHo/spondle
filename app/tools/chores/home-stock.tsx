@@ -1,0 +1,282 @@
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Image,
+  FlatList,
+  ActivityIndicator,
+} from "react-native";
+import { router, Stack } from "expo-router";
+import { Colors } from "@/constants/Colors";
+import Entypo from "@expo/vector-icons/Entypo";
+import { useFonts } from "expo-font";
+import { useRef, useState } from "react";
+import { ThemedText } from "@/components/ThemedText";
+import { chores, stockCount } from "@/constants/data";
+import ChoresCard from "@/components/tools/chores/ChoresCard";
+import { Button } from "@/components/ui/Button";
+import ScheduleCard from "@/components/tools/chores/ScheduleCard";
+import EmptyChore from "@/components/tools/chores/EmptyChore";
+import { FontAwesome6 } from "@expo/vector-icons";
+import StockCard from "@/components/tools/chores/StockCard";
+
+const image = require("@/assets/icons/meal-planning.png");
+
+const HomeStock: React.FC = () => {
+  const scrollViewRef = useRef<ScrollView>(null);
+  const [fontsLoaded] = useFonts({
+    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
+    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
+  });
+  const [loading, setLoading] = useState<boolean>(false);
+  const [chores, setChores] = useState<any[] | null>([...Array(1)]);
+
+  if (!fontsLoaded) {
+    return null; // or a loading spinner
+  }
+
+  return (
+    <>
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          headerStyle: {
+            backgroundColor: "#EFE2FF", // change to your desired color
+          },
+          headerTitle: () => null,
+          headerLeft: () => (
+            <TouchableOpacity
+              style={{
+                marginLeft: 24,
+                position: "relative",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 46,
+              }}
+              onPress={() => {
+                router.back();
+              }}
+            >
+              <Entypo
+                name="chevron-left"
+                size={20}
+                color={Colors["light"].dashHead}
+              />
+              <View style={{ paddingLeft: 0 }}>
+                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                  Home stock up list
+                </Text>
+              </View>
+            </TouchableOpacity>
+          ),
+          headerShadowVisible: false,
+        }}
+      />
+
+      {/* Existing return structure here */}
+      {loading ? (
+        <ActivityIndicator />
+      ) : (
+        <View style={styles.container}>
+          {/* Header */}
+          <View style={[styles.header]}>
+            <View style={styles.imageView}>
+              <Image
+                source={image}
+                style={styles.image}
+                // resizeMode="contain"
+              />
+            </View>
+          </View>
+
+          <View style={styles.contain}>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <View>
+                <ThemedText style={styles.headerText}>
+                  {" "}
+                  Home stock up list
+                </ThemedText>
+                <ThemedText style={styles.headerSubtext}>
+                  Manage your stocks here
+                </ThemedText>
+              </View>
+              <Button
+                variant="outline"
+                title="Add New"
+                onPress={() => router.push("tools/chores/new-stock")}
+                textStyle={{
+                  fontSize: 10,
+                  color: "#000",
+                  fontWeight: 400,
+                }}
+                buttonStyle={{
+                  paddingVertical: 10,
+                  paddingHorizontal: 24,
+                  backgroundColor: Colors["light"].borderCheck,
+                  borderColor: Colors["light"].bgCheck,
+                }}
+              />
+            </View>
+
+            {/* DASHBOARD COUNTER */}
+            <View style={styles.dashCount}>
+              {stockCount.map((item, idx: number) => (
+                <View key={idx} style={styles.dashCountView}>
+                  <Text style={styles.dashCountNum}>{item.count}</Text>
+                  <Text style={styles.dashCountLabel}>{item.label}</Text>
+                </View>
+              ))}
+            </View>
+
+            {chores === null ? (
+              <Button
+                title="Add a Meal"
+                onPress={() => router.push("tools/chores/new-meal")}
+                variant="primary"
+                buttonStyle={{
+                  width: "100%",
+                  backgroundColor: Colors["light"].neutral50,
+                  borderColor: Colors["light"].border50,
+                  paddingVertical: 18,
+                  paddingHorizontal: 10,
+                  borderRadius: 16,
+                  marginTop: 14,
+                  justifyContent: "flex-start",
+                }}
+                textStyle={{
+                  color: Colors["light"].neutral600,
+                  fontWeight: 500,
+                  fontSize: 12,
+                }}
+                iconFront={
+                  <FontAwesome6
+                    name="add"
+                    size={14}
+                    color={Colors["light"].neutral700}
+                  />
+                }
+              />
+            ) : (
+              <View style={styles.container}>
+                <FlatList
+                  showsVerticalScrollIndicator={false}
+                  data={chores}
+                  numColumns={1}
+                  style={{
+                    paddingVertical: 24,
+                    // backgroundColor:"orange",
+                    flex: 1,
+                    marginBottom: 10,
+                  }}
+                  scrollEnabled={true}
+                  keyExtractor={(_, idx: number) => idx.toString()}
+                  contentContainerStyle={styles.flatContainer}
+                  renderItem={({ item }) => <StockCard 
+                    onPress={() => {
+                      router.push('tools/chores/stock-details')
+                    }}
+                  />}
+                />
+              </View>
+            )}
+          </View>
+        </View>
+      )}
+    </>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    // flexGrow: 1,
+    flex: 1,
+    backgroundColor: Colors["light"].background,
+  },
+  contain: {
+    paddingHorizontal: 24,
+    flex: 1,
+  },
+  header: {
+    paddingHorizontal: 24,
+    marginBottom: 33,
+    backgroundColor: "#EFE2FF",
+    borderBottomLeftRadius: 15,
+    borderBottomRightRadius: 15,
+    height: 60,
+  },
+  headerText: {
+    color: Colors["light"].neutral700,
+    fontSize: 12,
+    fontWeight: 700,
+    lineHeight: 12,
+    marginBottom: 5,
+    marginTop: 4,
+  },
+  headerSubtext: {
+    color: Colors["light"].neutral700,
+    lineHeight: 12,
+    fontSize: 10,
+    fontWeight: 400,
+  },
+  imageView: {
+    right: 0,
+    width: 66,
+    height: 66,
+    borderRadius: 999,
+    backgroundColor: "#8959C6",
+    overflow: "hidden",
+    padding: 12,
+    bottom: -24,
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+    resizeMode: "contain",
+    // backgroundColor:"orange"
+  },
+  flatContainer: {
+    flexDirection: "column",
+    justifyContent: "space-between",
+    gap: 0,
+    marginTop: 0,
+    width: "100%",
+    // backgroundColor: "brown",
+  },
+  dashCount: {
+    paddingTop: 24,
+    flexDirection: "row",
+    gap: 20,
+  },
+  dashCountView: {
+    borderColor: Colors["light"].purpleLight5,
+    backgroundColor: Colors["light"].purpleLight3,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    gap: 4,
+    alignItems: "center",
+    justifyContent: "space-between",
+    flex: 1,
+  },
+  dashCountNum: {
+    fontSize: 28,
+    fontWeight: 400,
+    color: Colors["light"].purple,
+  },
+  dashCountLabel: {
+    fontSize: 12,
+    fontWeight: 400,
+    color: Colors["light"].purple,
+  },
+});
+
+export default HomeStock;

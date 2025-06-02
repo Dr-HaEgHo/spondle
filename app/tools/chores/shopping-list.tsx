@@ -20,6 +20,9 @@ import { Button } from "@/components/ui/Button";
 import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
 import ShoppingCard from "@/components/tools/chores/ShoppingCard";
+import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
+import { FontAwesome6 } from "@expo/vector-icons";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -78,12 +81,38 @@ const ShoppingList: React.FC = () => {
       {loading ? (
         <ActivityIndicator />
       ) : list === null ? (
-        <EmptyChore
-          actionLabel="Add new chore"
-          onActionPress={() => {
-            router.push("tools/chores/new-chore");
-          }}
-        />
+        <EmptyShoppingList containerStyles={{
+          padding: 24,
+          paddingTop: 33,
+        }}>
+            <Button
+              title="Create a shopping list"
+              onPress={() => router.push('tools/chores/create-shopping-list')}
+              variant="primary"
+              buttonStyle={{
+                width: "100%",
+                backgroundColor: Colors["light"].neutral50,
+                borderColor: Colors["light"].border50,
+                paddingVertical: 18,
+                paddingHorizontal: 10,
+                borderRadius: 16,
+                marginTop: 14,
+                justifyContent: "flex-start",
+              }}
+              textStyle={{
+                color: Colors["light"].neutral600,
+                fontWeight: 500,
+                fontSize: 12
+              }}
+              iconFront={
+                <FontAwesome6
+                  name="add"
+                  size={14}
+                  color={Colors["light"].neutral700}
+                />
+              }
+            />
+        </EmptyShoppingList>
       ) : (
         <View style={styles.container}>
           {/* Header */}
@@ -122,6 +151,7 @@ const ShoppingList: React.FC = () => {
                   color: "#000",
                   fontWeight: 400,
                 }}
+                onPress={() => router.push('tools/chores/create-shopping-list')}
                 buttonStyle={{
                   paddingVertical: 10,
                   paddingHorizontal: 24,

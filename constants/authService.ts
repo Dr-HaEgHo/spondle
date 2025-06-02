@@ -100,7 +100,9 @@ export const loginUser = async (payload: LoginUserPayload) => {
 
     return response.data;
   } catch (error: any) {
-    const errorMessage = error?.response?.data?.message || "Login failed";
+
+    console.log("LOGIN SERVICE ERROR::::::" , error)
+    const errorMessage = error?.response?.data?.msg || "Login failed";
 
     if (error?.response?.data?.msg === "Email address is not verified") {
       navigationService.navigate("/(auth)/signup/confirm-email");

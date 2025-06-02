@@ -3,6 +3,8 @@ import { Colors } from "@/constants/Colors";
 import { FC, useState } from "react";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { shopList } from "@/constants/data";
+import { useToolStore } from "@/store/tools";
+import { router } from "expo-router";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -18,7 +20,7 @@ interface ShoppingCardProps {
   // setChecked: Function;
 };
 
-const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
+export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
   const [isChecked, setIsChecked] = useState<boolean>(checked);
   const toggleCheck = () => {
     setIsChecked(!isChecked);
@@ -37,7 +39,7 @@ const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
           width: 15,
           height: 15,
           borderColor: Colors["light"].purple,
-          borderWidth: 0.68,
+          borderWidth: 0.68, 
           borderRadius: 3.5,
           alignItems: "center",
           justifyContent: "center",
@@ -64,10 +66,17 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({
   item,
 }) => {
 
-  const [ checked, setChecked] = useState<boolean>(false)
+  const [ checked, setChecked] = useState<boolean>(false);
+  const {setShopList} = useToolStore();
+
+  const handleOpenList = () => {
+    setShopList(item)
+    router.push('tools/chores/full-shopping-list');
+    console.log("SHOP LIST::::::", item.subCategories.items)
+  }
 
   return (
-    <TouchableOpacity style={styles.container}>
+    <TouchableOpacity onPress={() => handleOpenList()} style={styles.container}>
       <Text style={styles.date}>{item.category}</Text>
 
       {/* DETAILS WRAPPER */}

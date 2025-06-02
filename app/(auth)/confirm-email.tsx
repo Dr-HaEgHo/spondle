@@ -32,7 +32,7 @@ const ConfirmEmail = () => {
   const [ isVerified, setIsVerified ] = useState<string>("false")
   // const userEmail = SecureStore.getItemAsync('user-email');
 
-  const { setId, userEmail,  } = useAuthStore.getState();
+  const { setId, userEmail, setFamilyId } = useAuthStore.getState();
 
   const deleteData = async () => {
     // await SecureStore.deleteItemAsync("user-email");
@@ -96,6 +96,7 @@ const ConfirmEmail = () => {
         // await SecureStore.setItemAsync("verified", "true")
         await SecureStore.setItemAsync("userId", response?.userId)
         setId(response?.userId)
+        setFamilyId(response?.familyId);
         setLoading(false);
         router.push("/(auth)/email-verified");
       }

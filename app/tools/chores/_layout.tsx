@@ -46,6 +46,12 @@ export default function ChatLayout() {
           title: "Shopping List",
         }}
       />
+      <Tabs.Screen
+        name="create-shopping-list"
+        options={{
+          title: "Create a Shopping List",
+        }}
+      />
     </Tabs>
   );
 }

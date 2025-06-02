@@ -15,7 +15,9 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
 type InputProps = TextInputProps & {
-  label?: string;
+  label?:string;
+  startlabel?: string;
+  endlabel?: string;
   error?: string;
   startDate: Date;
   setStartDate: Function;  
@@ -26,6 +28,8 @@ type InputProps = TextInputProps & {
 
 export const MultipleDateInput: React.FC<InputProps> = ({
   label,
+  startlabel = "Start",
+  endlabel = "End",
   error,
   startDate,
   setStartDate,
@@ -88,13 +92,13 @@ export const MultipleDateInput: React.FC<InputProps> = ({
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          <Text style={n.start}>Start</Text>
+          <Text style={n.start}>{startlabel}</Text>
           <TouchableOpacity onPress={() => showDatePicker()} style={n.button}>
             <Text style={n.start}>{formatDate(startDate) ?? formatDate(date)}</Text>
           </TouchableOpacity>
         </View>
         <View style={n.startDate}>
-          <Text style={n.start}>End</Text>
+          <Text style={n.start}>{endlabel}</Text>
           <TouchableOpacity onPress={() => showEndDatePicker()} style={n.button}>
             <Text style={n.start}>{formatDate(endDate) ?? formatDate(date)}</Text>
           </TouchableOpacity>

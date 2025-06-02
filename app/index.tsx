@@ -160,14 +160,14 @@ const Onboarding = () => {
               title="Get Started"
               icon={<AntDesign name="arrowright" size={22} color="white" />}
               onPress={() => {
-                router.replace("/(auth)/signup/signup");
+                router.replace("/(auth)/signup/invite-spouse");
               }}
             />
           </View>
         </ScrollView>
       </SafeAreaView>
     </>
-  );
+  ); 
 };
 
 export default Onboarding;

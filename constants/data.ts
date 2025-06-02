@@ -177,7 +177,6 @@ export const tools = [
   },
 ];
 
-
 export const chats = [
   {
     id: 12,
@@ -189,7 +188,7 @@ export const chats = [
   //   message: "Babe, i saw this prompt and i think we should have a conversation about it.",
   //   sender: "partner"
   // },
-]
+];
 
 export const feedbacks = [
   {
@@ -202,7 +201,7 @@ export const feedbacks = [
     message: "Babe, i saw this prompt and i think we should have a conversation about it.",
     sender: "partner"
   },
-]
+];
 
 export const partnerPrompts = [
   {
@@ -289,7 +288,7 @@ export const partnerPrompts = [
     },
     chats
   },
-]
+];
 
 export const parentPrompts = [
   {
@@ -379,7 +378,7 @@ export const parentPrompts = [
     },
     chats
   },
-]
+];
 
 export const healthPrompts = [
   {
@@ -472,8 +471,7 @@ export const healthPrompts = [
     },
     chats
   }
-]
-
+];
 
 type ListItem = {
   id: number;
@@ -552,9 +550,6 @@ export const LIST_DATA: ListItem[] = [
     icon: require('@/assets/images/david.png'),
   },
 ];
-
-
-
 
 export const FamilySetup = [
   { label: "Partnered", value: "PARTNERED" },
@@ -655,7 +650,6 @@ export const notifications = [
     avatar: require('@/assets/images/emily.png'),
   },
 ];
-
 
 export const countryList = [
   'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola',
@@ -922,7 +916,8 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores"
+    route: "tools/chores/meal-board"
+    // route: "tools/chores/meal-planning"
   },
   {
     title: "Home stock up list",
@@ -930,7 +925,7 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores"
+    route: "tools/chores/home-stock"
   },
   {
     title: "Notes",
@@ -938,7 +933,7 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores"
+    route: "tools/chores/notes"
   },
 ];
 
@@ -959,26 +954,26 @@ const vegetables = [
     name: "Cucumber",
     isDone: true
   },
-]
+];
 
 const clothes = [
   {
-    name: "Celery",
+    name: "Panties for Tom",
     isDone: false
   },
   {
-    name: "Carrot",
+    name: "Sleep shorts",
     isDone: true,
   },
   {
-    name: "Kale",
+    name: "Singlets",
     isDone: false
   },
   {
-    name: "Cucumber",
+    name: "Shorts",
     isDone: true
   },
-]
+];
 
 export const shopList = [
   {
@@ -995,4 +990,30 @@ export const shopList = [
       items: clothes
     }
   },
-]
+];
+
+export const categories = [
+  { label: "Food", value: "food" },
+  { label: "Household essentials", value: "household essentials" },
+  { label: "Personal care", value: "personal care" },
+  { label: "Baby & Kids", value: "baby & kids" },
+  { label: "Clothing", value: "clothing" },
+  { label: "Pet", value: "pet" }
+];
+
+export const subcategories = [
+  { label: "Fresh Produce", value: "fresh produce" },
+  { label: "Meat & Seafood", value: "meat & seafood" },
+  { label: "Dairy & Egg", value: "dairy & egg" },
+  { label: "Pantry Staples", value: "pantry staples" },
+  { label: "Frozen food", value: "frozen food" },
+  { label: "Snacks & Treats", value: "snacks & treats" },
+  { label: "Breakfast item", value: "breakfast item" },
+  { label: "Beverages", value: "beverages" }
+];
+
+export const stockCount = [
+  { label: "Total stock", count: 4},
+  { label: "Low stock", count: 0},
+  { label: "Out of stock", count: 0},
+];
