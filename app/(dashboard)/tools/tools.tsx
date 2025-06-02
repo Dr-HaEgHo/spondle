@@ -72,11 +72,7 @@ const Tools = () => {
           }}
         >
           {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
-          <View style={styles.fabWrapper}>
-            <TouchableOpacity style={styles.fab}>
-              <Entypo name="plus" size={24} color={Colors["light"].primary} />
-            </TouchableOpacity>
-          </View>
+          
           <View
             // refreshControl={
             //   <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -98,7 +94,7 @@ const Tools = () => {
 
                 columnWrapperStyle={{
                   justifyContent: "space-between", // or 'flex-start' with margins
-                  gap: 12, // optional if supported (RN 0.71+)
+                  // gap: 12, // optional if supported (RN 0.71+)
                   marginBottom: 50,
                   flex: 1, // vertical gap
                   

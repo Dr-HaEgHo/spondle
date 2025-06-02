@@ -22,6 +22,7 @@ import { RefreshControl } from "react-native";
 import ably from "@/lib/ably";
 import { useAuthStore } from "@/store/auth";
 import { useAblyMessage } from "@/hooks/useAblyMessage";
+import { Entypo } from "@expo/vector-icons";
 
 const MessagesHome = () => {
   const [cat, setCat] = useState("All");
@@ -92,6 +93,11 @@ const MessagesHome = () => {
 
   return (
     <SafeAreaView style={styles.safeContainer}>
+      <View style={styles.fabWrapper}>
+            <TouchableOpacity style={styles.fab}>
+              <Entypo name="plus" size={24} color={Colors["light"].primary} />
+            </TouchableOpacity>
+          </View>
       <CategorySelector
         onSelectCategory={(cate) => {
           setCat(cate);
@@ -194,5 +200,23 @@ const styles = StyleSheet.create({
   safeContainer: {
     backgroundColor: Colors["light"].background,
     flex: 1,
+  },
+  fabWrapper: {
+    position: "absolute",
+    bottom: 20,
+    right: 20,
+  },
+  fab: {
+    width: 50,
+    height: 50,
+    borderRadius: 102,
+    backgroundColor: Colors["light"].primaryLight,
+    zIndex: 9999,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
 });

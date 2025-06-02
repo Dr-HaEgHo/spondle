@@ -79,20 +79,20 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
-  // useEffect(() => {
-  //   console.log("this is our secure token:::::", token)
+  useEffect(() => {
+    console.log("this is our secure token:::::", token)
 
-  //   if(!loaded){
-  //     return;
-  //   }
+    if(!loaded){
+      return;
+    }
 
-  //   if(token){
-  //     router.replace('/(dashboard)/home/home')
-  //   }else{
-  //     router.replace('/(auth)/signin/login')
-  //   }
+    if(token){
+      router.replace('/(dashboard)/home/home')
+    }else{
+      router.replace('/(auth)/signin/login')
+    }
     
-  // }, [token, loaded]);
+  }, [token, loaded]);
 
   if (!loaded) {
     return null;

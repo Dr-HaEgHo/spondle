@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 14,
     fontSize: 14,
-    color: "#9CA3AF",
+    color: "#000",
   },
   sendButton: {
     backgroundColor: "#fff",

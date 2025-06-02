@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingTop: 0,
     alignItems: "center",
-    width: 160,
+    width: "48%",
     height: 118
   },
   iconWrapper: {
