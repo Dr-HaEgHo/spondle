@@ -15,15 +15,17 @@ const empty = require("@/assets/icons/empty-chore.png");
 type EmptyChoreProps = {
   children: ReactNode;
   containerStyles?: ViewStyle;
+  headerStyles?: ViewStyle;
 };
 
 const EmptyShoppingList: React.FC<EmptyChoreProps> = ({
   children,
   containerStyles,
+  headerStyles
 }) => {
   return (
     <View style={styles.container}>
-      <View style={[styles.header]}></View>
+      <View style={[styles.header, headerStyles]}></View>
       <View
         style={[
           containerStyles,

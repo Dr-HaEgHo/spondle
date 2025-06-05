@@ -18,6 +18,7 @@ import { usePromptStore } from "@/store/prompts";
 import { getChatrooms, getMessages } from "@/constants/messageService";
 import { useMessagesStore } from "@/store/messages";
 import ably from "@/lib/ably";
+import { getFamily } from "@/constants/profileService";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
@@ -27,6 +28,7 @@ export default function DashboardLayout() {
   const { setTopics, topics, setPromptId } = usePromptStore();
   const { rooms, setRooms } = useMessagesStore();
   const { userProfile } = useAuthStore();
+  const { setFamilyMembers } = useMessagesStore();
 
   const fetchTopics = async () => {
     try {
@@ -48,7 +50,7 @@ export default function DashboardLayout() {
     let newArr: any = [];
     try {
       const response = await getChatrooms();
-      console.log("ROOMS SUCCESS::::::", response.rooms[0]);
+      console.log("ROOMS SUCCESS::::::", response.rooms);
 
       if (response && response.rooms) {
         newArr = response.rooms
@@ -63,7 +65,7 @@ export default function DashboardLayout() {
       console.log("ROOMS ERROR::::::", err);
     }
   };
-  
+
   const fetchMessages = async () => {
     try {
       const response = await getMessages();
@@ -77,7 +79,7 @@ export default function DashboardLayout() {
   const getUserData = async () => {
     setLoadingProfile(true);
     try {
-      const res = await getUserProfile(); 
+      const res = await getUserProfile();
 
       if (res) {
         console.log("USER PROFILE SUCCESS:::::::", res);
@@ -95,16 +97,27 @@ export default function DashboardLayout() {
     }
   };
 
-  
+  const fetchFamilyMembers = async () => {
+    // setLoading(true);
+    try {
+      const res = await getFamily();
+      console.log("FAMILY MEMBERS SUCCESS::::::", res.users);
+      if (res) setFamilyMembers(res.users);
+      // setLoading(false);
+    } catch (err: any) {
+      console.log("FAMILY MEMBERS ERROR::::::", err);
+      // setLoading(false);
+    }
+  };
 
   useEffect(() => {
     // handleRealTime();
   }, []);
 
-
   useEffect(() => {
     getUserData();
     fetchChatRooms();
+    fetchFamilyMembers();
   }, []);
 
   return (

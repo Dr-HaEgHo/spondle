@@ -77,7 +77,8 @@ export const msgStyles = StyleSheet.create({
     height: 32,
     overflow: "hidden",
     marginRight: 19,
-    position: "relative"
+    position: "relative",
+    // backgroundColor: Colors["light"].neutral50,
   },
   indicator:{
     width: 9,
@@ -96,6 +97,7 @@ export const msgStyles = StyleSheet.create({
     height: "100%",
     resizeMode: "contain",
     borderRadius: 999,
+    backgroundColor: Colors["light"].neutral100,
   },
   content: {
     flex: 1,

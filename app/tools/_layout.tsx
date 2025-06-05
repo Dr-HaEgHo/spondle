@@ -17,11 +17,22 @@ export default function ToolsLayout() {
         headerShown: false,
         headerTitle: "",
         tabBarStyle: {
-          display: "none",
+          // display: "none",
         },
       }}
     >
-      
+      {/* <Tabs.Screen
+        name="chores"
+        options={{
+          title: "Chores",
+        }}
+      />
+      <Tabs.Screen
+        name="finance"
+        options={{
+          title: "Finance",
+        }}
+      /> */}
     </Tabs>
   );
 }

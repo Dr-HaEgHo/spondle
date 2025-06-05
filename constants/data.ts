@@ -125,7 +125,7 @@ export const tools = [
     backgroundColor: "#FFECF4",       // light pink
     accentColor: "#FB81B7",           // vibrant pink
     icon: require("@/assets/images/finance.png"),
-    route: "tools/"
+    route: "finance/finance-home"
   },
   {
     title: "Chore Board",
@@ -133,7 +133,7 @@ export const tools = [
     backgroundColor: "#EFE2FF",       // light purple
     accentColor: "#8959C6",           // violet
     icon: require("@/assets/images/chores.png"),
-    route: "tools/chores/chores-errands"
+    route: "chores/chores-errands"
   },
   {
     title: "Family Health",
@@ -892,6 +892,50 @@ export const countries = [
   { label: 'Zambia', value: 'Zambia' },
   { label: 'Zimbabwe', value: 'Zimbabwe' },
 ];
+
+export const financeList = [
+  {
+    title: "Budget Planner",
+    icon: require("@/assets/icons/budget.png"),
+    backgroundColor: "#FFEFF8",
+    iconBackground: "#FFFFFF",
+    color: "#E0479E",
+    route: "tools/finance/budget-planner"
+  },
+  {
+    title: "Bill payment schedule",
+    icon: require("@/assets/icons/bills.png"),
+    backgroundColor: "#FFEFF8",
+    iconBackground: "#FFFFFF",
+    color: "#E0479E",
+    route: "tools/finance/bill-payment-schedule"
+  },
+  {
+    title: "Travel Budget table",
+    icon: require("@/assets/icons/travel-planner.png"),
+    backgroundColor: "#FFEFF8",
+    iconBackground: "#FFFFFF",
+    color: "#E0479E",
+    route: "tools/finance/travel-budget"
+  },
+  {
+    title: "Kids budget tracker",
+    icon: require("@/assets/icons/kids-budget.png"),
+    backgroundColor: "#FFEFF8",
+    iconBackground: "#FFFFFF",
+    color: "#E0479E",
+    route: "tools/finance/kids-budget-tracker"
+  },
+  {
+    title: "Notes",
+    icon: require("@/assets/icons/notes.png"),
+    backgroundColor: "#FFEFF8",
+    iconBackground: "#FFFFFF",
+    color: "#E0479E",
+    route: "tools/finance/notes"
+  }
+];
+
 
 export const chores = [
   {

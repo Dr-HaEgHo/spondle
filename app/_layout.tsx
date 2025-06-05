@@ -86,7 +86,7 @@ export default function RootLayout() {
       return;
     }
 
-    if(token){
+    if(loaded && token){
       router.replace('/(dashboard)/home/home')
     }else{
       router.replace('/(auth)/signin/login')

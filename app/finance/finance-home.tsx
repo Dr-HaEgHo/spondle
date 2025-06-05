@@ -13,10 +13,10 @@ import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
 import { useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores } from "@/constants/data";
+import { chores, financeList } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 
-const image = require("@/assets/images/chores.png");
+const image = require("@/assets/images/finance.png");
 
 const FinanceHome: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
@@ -24,7 +24,7 @@ const FinanceHome: React.FC = () => {
     Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
     "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
   });
-
+ 
   if (!fontsLoaded) {
     return null; // or a loading spinner
   }
@@ -35,7 +35,7 @@ const FinanceHome: React.FC = () => {
         options={{
           headerShown: true,
           headerStyle: {
-            backgroundColor: "#EFE2FF", // change to your desired color
+            backgroundColor: Colors["light"].financeLight, // change to your desired color
           },
           headerTitle: () => null,
           headerLeft: () => (
@@ -58,7 +58,7 @@ const FinanceHome: React.FC = () => {
               />
               <View style={{ paddingLeft: 0 }}>
                 <Text style={{ fontSize: 14, fontWeight: 600 }}>
-                  Chores & Errands
+                  Finance
                 </Text>
               </View>
             </TouchableOpacity>
@@ -109,17 +109,17 @@ const FinanceHome: React.FC = () => {
 
         <View style={styles.contain}>
           <View>
-            <ThemedText style={styles.headerText}> Chores & Errands</ThemedText>
+            <ThemedText style={styles.headerText}> Finance</ThemedText>
             <ThemedText style={styles.headerSubtext}>
               {" "}
-              Manage your home chores and errands
+              Schedule bills and track your expenses
             </ThemedText>
           </View>
 
           <View style={styles.container}>
             <FlatList
               showsVerticalScrollIndicator={false}
-              data={chores}
+              data={financeList}
               numColumns={2}
               style={{
                 paddingTop: 24,
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 24,
     marginBottom: 33,
-    backgroundColor: "#EFE2FF",
+    backgroundColor: Colors["light"].financeLight,
     borderBottomLeftRadius: 15,
     borderBottomRightRadius: 15,
     height: 60,
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
     width: 66,
     height: 66,
     borderRadius: 999,
-    backgroundColor: "#8959C6",
+    backgroundColor: Colors["light"].financePrimary,
     overflow: "hidden",
     padding: 12,
     bottom: -24,

@@ -19,6 +19,7 @@ export const Colors = {
     tint: tintColorLight,
     borderGray: "#9CA3AF", 
     borderGrayLight: "#E5E7EB", 
+    borderGrayLighter: "#EEEEEF",
     grayUnfocused: "#9CA3AF",
     bgCheck: "#D1D5DB",
     borderCheck: "#F9FAFB",
@@ -26,6 +27,7 @@ export const Colors = {
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected:tintColorLight,
+
     emptyHeader: "#4C4C4C",
     emptySubheader: "#BCBCBC",
     
@@ -39,6 +41,8 @@ export const Colors = {
     purpleLight5: "#CDB8E8",
     purpleLight6: "#9747FF",
     border50: "#F8F8F9",
+    financePrimary: "#C95A89",
+    financeLight: "#FFF6FA",
 
     
     // STATES =========================
@@ -50,6 +54,7 @@ export const Colors = {
 
     //  NEUTRAL =======================
     neutral50: "#F9FAFB",
+    neutral100: "#F3F4F6",
     neutral200: "#F9FAFB",
     neutral400: "#9CA3AF",
     neutral500: "#6B7280",

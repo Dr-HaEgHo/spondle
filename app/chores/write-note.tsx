@@ -7,6 +7,7 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  TextInput,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -41,6 +42,7 @@ const FullShoppingList: React.FC = () => {
   const [checked, setChecked] = useState<boolean>(false);
   const [openEdit, setOpenEdit] = useState<boolean>(false);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [note, setNote] = useState("");
 
   if (!fontsLoaded) {
     return null; // or a loading spinner
@@ -115,7 +117,15 @@ const FullShoppingList: React.FC = () => {
           paddingTop: 33,
         }}
       >
-        <Text>This is timothy the best man ever liveth</Text>
+         <TextInput
+          style={styles.input}
+          multiline
+          placeholder="Write your note here..."
+          value={note}
+          onChangeText={setNote}
+          textAlignVertical="top"
+        />
+        <View style={{flex: 1, backgroundColor:"orange"}}></View>
       </EmptyShoppingList>
 
       <NotificationModal
@@ -221,6 +231,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   detail: {},
+  input: {
+    flex: 1,
+    fontSize: 16,
+    backgroundColor: "#f9f9f9",
+    borderRadius: 8,
+    color: "#333",
+  },
   title: {
     fontSize: 16,
     fontWeight: 400,

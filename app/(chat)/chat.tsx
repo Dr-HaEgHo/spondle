@@ -89,7 +89,7 @@ const Chat: React.FC = () => {
     // console.log("PROMPT IDEEE :::::::", promptId);
     try {
       const res = await getPromptById(promptId);
-      if (res) { 
+      if (res) {
         console.log("ID PROMPT SUCCESSFUL :::::::", res);
         setPromptDetails(res.prompt);
         fetchMessages(res.room.id);
@@ -98,9 +98,9 @@ const Chat: React.FC = () => {
       setLoadingMsg(false);
       setLoadingPrompt(false);
     } catch (err: any) {
-      if(err.message === "Please add your spouse"){
+      if (err.message === "Please add your spouse") {
         console.log("Please add the spouse oh");
-        router.push('(chat)/invite-spouse')
+        router.push("(chat)/invite-spouse");
       }
       // console.log("ID PROMPT ERROR :::::::", err.message);
       Toast.show({
@@ -126,13 +126,13 @@ const Chat: React.FC = () => {
       userId: userProfile.id,
       content: message,
       status: "pending",
-      dedupId: tempId
+      dedupId: tempId,
       // senderId: currentUser.id,
     };
     const chat = {
       roomId: rmId,
       content: message,
-      dedupId: tempId
+      dedupId: tempId,
     };
 
     setMessages((prevMessages) => [...prevMessages, newMessage]);
@@ -259,15 +259,17 @@ const Chat: React.FC = () => {
                 justifyContent: "center",
               }}
               onPress={() => {
-                setModalVisible(true)
+                setModalVisible(true);
               }}
             >
-              <Feather name="share" size={24}
-              color={
-                promptDetails === null
-                  ? promptChat?.color
-                  : promptDetails.topic.colour
-              }
+              <Feather
+                name="share"
+                size={24}
+                color={
+                  promptDetails === null
+                    ? promptChat?.color
+                    : promptDetails.topic.colour
+                }
               />
             </TouchableOpacity>
           ),
@@ -364,7 +366,7 @@ const Chat: React.FC = () => {
                   )}
 
                   {loadingMsg ? (
-                    <ChatLoader/>
+                    <ChatLoader />
                   ) : messages === null ? (
                     <></>
                   ) : (
@@ -411,7 +413,7 @@ const Chat: React.FC = () => {
                     onPress={handleNudgePartner}
                   >
                     <Text style={[styles.nudgeButtonText, {}]}>
-                      { loadNudge ? "Nudging..." : "Nudge your partner" }
+                      {loadNudge ? "Nudging..." : "Nudge your partner"}
                     </Text>
                   </TouchableOpacity>
                 )}
@@ -453,8 +455,6 @@ const Chat: React.FC = () => {
                   />
                 )} */}
 
-                
-
                 <SocialShareModal
                   visible={modalVisible}
                   onClose={() => setModalVisible(false)}
@@ -463,45 +463,45 @@ const Chat: React.FC = () => {
                 />
               </View>
             </TouchableWithoutFeedback>
+
             {/* Input Field */}
             <View
+              style={[
+                styles.inputContainer,
+                {
+                  backgroundColor: "white",
+                  borderColor: chatThemes[chatTheme].inputBorder,
+                },
+              ]}
+            >
+              <TextInput
+                style={styles.input}
+                placeholder="Type Response"
+                value={message}
+                onChangeText={setMessage}
+              />
+
+              {disabled ? (
+                <></>
+              ) : (
+                <TouchableOpacity
                   style={[
-                    styles.inputContainer,
+                    styles.sendButton,
                     {
-                      backgroundColor: "white",
-                      borderColor: chatThemes[chatTheme].inputBorder,
+                      opacity: disabled ? 0.5 : 1,
                     },
                   ]}
+                  onPress={sendNewChat}
                 >
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Type Response"
-                    value={message}
-                    onChangeText={setMessage}
+                  <Ionicons
+                    name="send"
+                    size={20}
+                    color={promptDetails.topic.colour ?? promptChat?.color}
                   />
-                  
-                  {disabled ? (
-                    <></>
-                  )
-                  : (
-                    <TouchableOpacity
-                      style={[
-                        styles.sendButton,
-                        {
-                          opacity: disabled ? 0.5 : 1,
-                        },
-                      ]}
-                      onPress={sendNewChat}
-                    >
-                      <Ionicons
-                        name="send"
-                        size={20}
-                        color={promptDetails.topic.colour ?? promptChat?.color}
-                      />
-                      {/* <Codicon name="codicon-save" size={30} color="#000" /> */}
-                    </TouchableOpacity>
-                  )}
-                </View>
+                  {/* <Codicon name="codicon-save" size={30} color="#000" /> */}
+                </TouchableOpacity>
+              )}
+            </View>
           </KeyboardAvoidingView>
         )
       }

@@ -23,6 +23,8 @@ export interface chat {
   tag: string;
   image: ImageSourcePropType;
   icon?:any;
+  rmId?: string;
+  photoUrl?: string;
   colors: {
     bubble?: string;
     bg: string;
@@ -35,6 +37,12 @@ export interface chat {
     message: string;
     sender: string // "me" | "partner";
   }[];
+}
+export interface messageProp {
+  id: string;
+  firstName: string;
+  photoUrl: string;
+  roomId: string;
 }
 export interface Prompt {
   id: number;
@@ -54,6 +62,8 @@ interface ContextProps {
   setChatTheme: Dispatch<SetStateAction<number>>;
   chat: chat | null;
   setChat: Dispatch<SetStateAction<chat | null>>;
+  userMsg: messageProp | null;
+  setUserMsg: Dispatch<SetStateAction<messageProp | null>>;
   topics: any[] | null;
   setTopics: Dispatch<SetStateAction<any[] | null>>;
   seeHeader: string;
@@ -72,6 +82,8 @@ export const GlobalContext = createContext<ContextProps>({
   chatTheme: 0,
   setChatTheme: (): number => 0,
   chat: null,
+  userMsg: null,
+  setUserMsg: (): messageProp | null => null,
   setChat: (): chat | null => null,
   topics: null,
   setTopics: (): any[] | null => null,
@@ -95,6 +107,7 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const  [loadingProfile, setLoadingProfile ] = useState<boolean>(false)
   const [ promptChat, setPromptChat ] = useState<Prompt | null> (null);
   const [rmId, setRmId] = useState<string | null>(null);
+  const [ userMsg, setUserMsg ] = useState<messageProp | null>(null);
  
   return (
     <GlobalContext.Provider
@@ -114,7 +127,9 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
         promptChat,
         setPromptChat,
         rmId, 
-        setRmId
+        setRmId,
+        userMsg, 
+        setUserMsg
       }}
     >
       {children}

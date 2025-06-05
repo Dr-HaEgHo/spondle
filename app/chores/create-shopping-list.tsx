@@ -23,7 +23,7 @@ import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { NotificationModal } from "@/components/ui/NotificationModal";
-import { DropdownPush } from "../../../components/tools/chores/DropDownPush";
+import { DropdownPush } from "../../components/tools/chores/DropDownPush";
 
 const image = require("@/assets/images/chores.png");
 

@@ -66,7 +66,7 @@ export const Topics: React.FC<PromptSectionProps> = ({
     setLoading(true);
     try {
       const res = await getPrompts(identifier);
-      console.log("FETCH PROMPTS SUCCESS:::::", res);
+      // console.log("FETCH PROMPTS SUCCESS:::::", res);
 
       if (res) {
         // Do the needful thing to the prompts

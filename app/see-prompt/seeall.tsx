@@ -41,7 +41,7 @@ const Prompt = () => {
     setLoading(true);
     try {
       const res = await getPrompts(topicId);
-      console.log("FETCH PROMPTS SUCCESS:::::", res.prompts);
+      // console.log("FETCH PROMPTS SUCCESS:::::", res.prompts);
       
       if (res) {
         // Do the needful thing to the prompts
