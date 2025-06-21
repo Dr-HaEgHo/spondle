@@ -39,6 +39,7 @@ import { getUserTasks } from "@/constants/taskService";
 import { DailyPromptCard } from "@/components/home/DailyPromptCard";
 import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
 import Entypo from "@expo/vector-icons/Entypo";
+import { getTasks } from "@/constants/homeService";
 
 const Home = () => {
   const colorScheme = useColorScheme();
@@ -119,13 +120,14 @@ const Home = () => {
   const fetchTasks = async () => {
     setLoadingPrompt(true);
     try {
-      const res = await getUserTasks();
+      const res = await getTasks();
       if (res) {
-        setUpcomingTasks(res.tasks);
+        console.log("THESE ARE THE TASKS SUCCESS::::::", res)
+        // setUpcomingTasks(res.tasks);
       }
       setLoadingPrompt(false);
     } catch (err) {
-      Toast.show({
+      Toast.show({ 
         type: "error",
         text1: "Error Loading tasks",
       });
@@ -135,7 +137,7 @@ const Home = () => {
 
   useEffect(() => {
     fetchDailyPrompt();
-    // fetchTasks();
+    fetchTasks();
   }, []);
 
   return (

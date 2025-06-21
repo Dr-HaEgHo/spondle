@@ -4,37 +4,186 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  Image,
-  FlatList,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
-import { ThemedText } from "@/components/ThemedText";
-import { categories, chores, NotificationFrequencies, subcategories } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
+import { useContext, useEffect, useState } from "react";
+import { categories, subcategories } from "@/constants/data";
 import { Input } from "@/components/ui/Input";
-import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
-import { MultipleTimeInput } from "@/components/tools/chores/MultipleTimeInput";
-import { AssingTask } from "@/components/tools/chores/AssignTask";
-import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import { DropdownPush } from "../../components/tools/chores/DropDownPush";
+import {
+  addCategory,
+  addShoppingList,
+  addSubCategory,
+  getCategories,
+} from "@/constants/toolService";
+import ShoppingListItem from "@/components/tools/chores/ShoppingListItem";
+import { AddShopItem } from "@/components/tools/chores/AddShopItem";
+import { GlobalContext } from "@/context/context";
+import Toast from "react-native-toast-message";
 
 const image = require("@/assets/images/chores.png");
 
-const NewChore: React.FC = () => {
-  const [freq, setFreq] = useState("");
-  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [open, setOpen] = useState<boolean>(false);
-  const [ subCat, setSubCat ] = useState<string>("")
+const NewChore = () => {
+  const { folderId } = useContext(GlobalContext);
 
-  const handleSubmit = () => {};
+  const [cat, setCat] = useState<string>("");
+  const [subCat, setSubCat] = useState<string>("");
+  const [subCatId, setSubCatId] = useState<string>("");
+  const [items, setItems] = useState<string[]>([]);
+  const [open, setOpen] = useState<boolean>(false);
+  const [subOpen, setSubOpen] = useState<boolean>(false);
+
+  const [catItem, setCatItem] = useState<any | null>(null);
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [catDisable, setCatDisable] = useState<boolean>(false);
+  const [subCatDisable, setSubCatDisable] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [catList, setCatList] = useState<any[]>([]);
+  const [subCatList, setSubCatList] = useState<any[]>([]);
+  const [catName, setCatName] = useState<string>("");
+  const [subCatName, setSubCatName] = useState<string>("");
+  const [loadCat, setLoadCat] = useState<boolean>(false);
+  const [catId, setCatId] = useState<string>("");
+
+  // const debouncedSearch = useCallback(debounce(searchProducts, 2000), []);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // debouncedSearch(e.target.value);
+  };
+
+  const handleSelectCategory = (item: any) => {
+    console.log("CAT SELECTED:::::", item);
+    setCat(item);
+    // setCatItem(item);
+  };
+
+  const fetchCategory = async () => {
+    try {
+      const res = await getCategories();
+      if (res) {
+        console.log("CATEGORIES::::", res);
+        setCatList(res.categories);
+      }
+    } catch (err: any) {}
+  };
+
+  const addNewCategory = async () => {
+    setLoadCat(true);
+    const data = {
+      name: catName,
+    };
+    console.log("CATEGORY DATA ::::::", data);
+    try {
+      const res = await addCategory(data);
+      if (res) {
+        console.log("CATEGORIES::::", res.categories[0].subCategories);
+        // setCatList(res)
+        fetchCategory();
+      }
+      setLoadCat(false);
+    } catch (err: any) {
+      setLoadCat(false);
+    }
+  };
+
+  const addNewSubCategory = async () => {
+    setLoadCat(true);
+    const data = {
+      categoryId: catId,
+      name: subCatName,
+    };
+    console.log("SUB CATEGORY DATA ::::::", data);
+    try {
+      const res = await addSubCategory(data);
+      if (res) {
+        console.log("SUB CATEGORIES::::", res);
+        // setCatList(res)
+        fetchCategory();
+        setSubOpen(false);
+      }
+      setLoadCat(false);
+    } catch (err: any) {
+      setLoadCat(false);
+    }
+  };
+
+  const fetchSubCategory = async () => {};
+
+  const handleSubmit = async () => {
+    const data = {
+      folderId: folderId as unknown as string,
+      subCategoryId: subCatId,
+      items,
+    };
+    try {
+      const res = await addShoppingList(data);
+      if (res) {
+        console.log("ADD SHOPPING LIST SUCCESS::::::", res);
+        Toast.show({
+          type: "success",
+          text1: "List Added!",
+        });
+        router.back();
+      }
+    } catch (err: any) {
+      console.log("ADD SHOPPING LIST ERROR::::::", err);
+    }
+    console.log("SHOPPING LIST DATA", data);
+  };
+
+  useEffect(() => {
+    setCatItem(catList.filter((n: any) => (n.name === cat ? n.name : null)));
+    const selectedCat = catList.find((n: any) => n.name === cat);
+    setCatId(selectedCat ? selectedCat.id : null);
+    console.log("CAT ITEM NOW::::::", catId);
+  }, [cat]);
+
+  useEffect(() => {
+    if (catItem === null) return;
+    const selectedSubCat = catItem[0].subCategories.find(
+      (n: any) => n.name === subCat
+    );
+    setSubCatId(selectedSubCat ? selectedSubCat.id : null);
+
+    console.log("THE SUBCAT IDEEEE:::::::", subCatId);
+  }, [subCat]);
+
+  const logValues = () => {
+    console.log("CAT ITEM LOGGED NOW::::::", catId);
+  };
+
+  useEffect(() => {
+    if (subCatId !== "" && items.length) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [subCatId, items]);
+
+  useEffect(() => {
+    if (catName !== "") {
+      setCatDisable(true);
+    } else {
+      setCatDisable(false);
+    }
+  }, [catName]);
+
+  useEffect(() => {
+    if (subCatName !== "") {
+      setSubCatDisable(true);
+    } else {
+      setSubCatDisable(false);
+    }
+  }, [subCatName]);
+
+  useEffect(() => {
+    fetchCategory();
+  }, []);
 
   return (
     <>
@@ -74,30 +223,70 @@ const NewChore: React.FC = () => {
         }}
       />
 
+      {/* <TouchableOpacity onPress={logValues}>
+  <Text>This is where we press</Text>
+</TouchableOpacity> */}
       {/* Existing return structure here */}
       <ScrollView style={styles.container}>
         <View style={styles.contain}>
           <View style={styles.form}>
             <DropdownPush
               label="Category"
-              options={categories}
-              value={freq}
-              onSelect={setFreq}
+              options={catList.map((item) => ({
+                label: item.name,
+                value: item.name,
+              }))}
+              value={cat}
+              onSelect={(value) => handleSelectCategory(value)}
               setAddOpen={setOpen}
               ctaTitle="Add new category"
-              />
-            <DropdownPush
-              label="Category"
-              options={subcategories}
-              value={subCat}
-              onSelect={setSubCat}
-              setAddOpen={setOpen}
-              ctaTitle="Add new sub category"
             />
+            {catItem === null || !catItem.length ? null : (
+              <DropdownPush
+                label="Sub category"
+                options={catItem[0].subCategories.map((item: any) => ({
+                  label: item.name,
+                  value: item.name,
+                }))}
+                value={subCat}
+                onSelect={setSubCat}
+                setAddOpen={setSubOpen}
+                ctaTitle="Add new sub category"
+              />
+            )}
 
-            <Input label="Item 1" value="Celery" />
-            <Input label="Item 2" value="Carrot" />
-            <Button
+            <View
+              style={{
+                gap: 8,
+                marginTop: 8,
+              }}
+            >
+              {items !== null && items.length
+                ? items.map((item, idx: number) => (
+                    <ShoppingListItem
+                      key={idx}
+                      name={item}
+                      deleteAction={(input: string) => {
+                        setItems((prev) =>
+                          prev.filter((item) => item !== input)
+                        );
+                      }}
+                    />
+                  ))
+                : ""}
+            </View>
+
+            <AddShopItem
+              values={items as string[]}
+              onAdd={(input: string) => {
+                setItems((prev) =>
+                  prev?.includes(input)
+                    ? prev.filter((item) => item !== input)
+                    : [...prev, input]
+                );
+              }}
+            />
+            {/* <Button
               title="Add new item"
               variant="outline"
               buttonStyle={{
@@ -119,7 +308,7 @@ const NewChore: React.FC = () => {
                   color={Colors["light"].neutral700}
                 />
               }
-            />
+            /> */}
           </View>
           <View style={styles.buttons}>
             <Button
@@ -149,10 +338,11 @@ const NewChore: React.FC = () => {
           </View>
         </View>
       </ScrollView>
+
       <NotificationModal
         title="Add new category"
         titleStyles={{
-          textAlign: "left"
+          textAlign: "left",
         }}
         // subtitle="Enable Push Notification"
         visible={open}
@@ -170,7 +360,8 @@ const NewChore: React.FC = () => {
         <View>
           <Input
             label="Category Name"
-            // onChangeText={(value) => setRole(value)}
+            value={catName}
+            onChangeText={setCatName}
             labelStyle={{
               fontWeight: 500,
               fontSize: 12,
@@ -190,15 +381,15 @@ const NewChore: React.FC = () => {
           }}
         >
           <Button
-            title={loading ? "Saving..." : "Save"}
+            title={loadCat ? "Saving..." : "Save"}
             buttonStyle={{
               width: "48%",
               alignSelf: "center",
-              backgroundColor: Colors["light"].chorePurple
+              backgroundColor: Colors["light"].chorePurple,
             }}
-            disabled={!formButtonDisabled}
+            disabled={!catDisable}
             onPress={() => {
-              // addNewRole();
+              addNewCategory();
               setOpen(false);
             }}
           />
@@ -209,10 +400,9 @@ const NewChore: React.FC = () => {
               width: "48%",
               alignSelf: "center",
               borderColor: Colors["light"].chorePurple,
-
             }}
             textStyle={{
-              color: Colors["light"].chorePurple
+              color: Colors["light"].chorePurple,
             }}
             onPress={() => {
               setOpen(false);
@@ -221,19 +411,20 @@ const NewChore: React.FC = () => {
           />
         </View>
       </NotificationModal>
+
       <NotificationModal
         title="Add new sub category"
         titleStyles={{
-          textAlign: "left"
+          textAlign: "left",
         }}
         // subtitle="Enable Push Notification"
-        visible={open}
-        onClose={() => setOpen(false)}
+        visible={subOpen}
+        onClose={() => setSubOpen(false)}
         onEnable={() => {
           setOpen(false);
           // handle permission logic here
         }}
-        setClose={setOpen}
+        setClose={setSubOpen}
         actionStyles={{
           flexDirection: "column",
           paddingHorizontal: 18,
@@ -247,6 +438,8 @@ const NewChore: React.FC = () => {
               fontWeight: 500,
               fontSize: 12,
             }}
+            value={subCatName}
+            onChangeText={setSubCatName}
             containerStyle={{
               marginBottom: 26,
               marginTop: -6,
@@ -262,16 +455,17 @@ const NewChore: React.FC = () => {
           }}
         >
           <Button
-            title={loading ? "Saving..." : "Save"}
+            title={loadCat ? "Saving..." : "Save"}
             buttonStyle={{
               width: "48%",
               alignSelf: "center",
-              backgroundColor: Colors["light"].chorePurple
+              backgroundColor: Colors["light"].chorePurple,
             }}
-            disabled={!formButtonDisabled}
+            disabled={!subCatDisable}
             onPress={() => {
               // addNewRole();
-              setOpen(false);
+              addNewSubCategory();
+              // setSubOpen(false);
             }}
           />
           <Button
@@ -281,13 +475,12 @@ const NewChore: React.FC = () => {
               width: "48%",
               alignSelf: "center",
               borderColor: Colors["light"].chorePurple,
-
             }}
             textStyle={{
-              color: Colors["light"].chorePurple
+              color: Colors["light"].chorePurple,
             }}
             onPress={() => {
-              setOpen(false);
+              setSubOpen(false);
               // router.push("/(auth)/signup/interest-topic");
             }}
           />

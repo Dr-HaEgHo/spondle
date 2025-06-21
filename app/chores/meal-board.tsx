@@ -12,28 +12,51 @@ import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
 import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
+import { getFolders, getMeals } from "@/constants/toolService";
+import { MealPlanTableCard } from "@/components/tools/chores/MealPlanTableCard";
+import { GlobalContext } from "@/context/context";
 
 const image = require("@/assets/icons/meal-planning.png");
 
-const MealBoard: React.FC = () => {
+const MealBoard: React.FC = () => { 
   const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
   const [loading, setLoading] = useState<boolean>(false);
-  const [chores, setChores] = useState<any[] | null>([...Array(1)]);
+  const [meals, setMeals] = useState<any[] | null>(null);
+  const { setFolderId } = useContext(GlobalContext);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
+  const handlePress = (item: any) => { 
+    console.log("BUTTON PRESS WORKING");
+    setFolderId(item.id);
+    router.push('/chores/meal-planning')
+  };
+
+  const nullIdAndRoute = () => {
+    setFolderId(null);
+    router.push("chores/new-meal");
   }
+  const fetchFolders = async () => {
+    try {
+      const res = await getFolders("MEAL_BOARD");
+      if (res) {
+        console.log("GET MEAL_PLAN FOLDERS SUCCESS::::::", res);
+        setMeals(res.folders)
+      }
+    } catch (err: any) {
+      console.log("GET MEAL_PLAN FOLDERS ERROR::::::", err.message);
+    }
+  };
+
+  useEffect(() => {
+    fetchFolders();
+    // setMeals(["one", "two", "three", "Foir"]);
+  }, []);
 
   return (
     <>
@@ -69,33 +92,6 @@ const MealBoard: React.FC = () => {
               </View>
             </TouchableOpacity>
           ),
-          // headerRight: () => (
-          //   <TouchableOpacity
-          //     style={{
-          //       marginRight: 24,
-          //       width: 30,
-          //       height: 30,
-          //       backgroundColor: Colors["light"].background,
-          //       position: "relative",
-          //       borderRadius: 5,
-          //       alignItems: "center",
-          //       justifyContent: "center",
-          //     }}
-          //     onPress={() => {
-          //       setModalVisible(true);
-          //     }}
-          //   >
-          //     <Feather
-          //       name="share"
-          //       size={24}
-          //       color={
-          //         promptDetails === null
-          //           ? promptChat?.color
-          //           : promptDetails.topic.colour
-          //       }
-          //     />
-          //   </TouchableOpacity>
-          // ),
           headerShadowVisible: false,
         }}
       />
@@ -103,12 +99,11 @@ const MealBoard: React.FC = () => {
       {/* Existing return structure here */}
       {loading ? (
         <ActivityIndicator />
-      ) : chores === null ? (
-        <EmptyChore 
-        actionLabel="Add new chore"
-        onActionPress={() => {
-          router.push('tools/chores/new-chore')
-        }}
+      ) : meals === null || meals === undefined || !meals.length ? (
+        <EmptyChore
+          title="No meal plans available yet"
+          actionLabel="Add new Meal"
+          onActionPress={() => nullIdAndRoute()}
         />
       ) : (
         <View style={styles.container}>
@@ -143,7 +138,7 @@ const MealBoard: React.FC = () => {
               <Button
                 variant="outline"
                 title="Add New"
-                onPress={() => router.push('tools/chores/new-chore')}
+                onPress={() => nullIdAndRoute()}
                 textStyle={{
                   fontSize: 10,
                   color: "#000",
@@ -161,18 +156,23 @@ const MealBoard: React.FC = () => {
             <View style={styles.container}>
               <FlatList
                 showsVerticalScrollIndicator={false}
-                data={chores}
-                numColumns={1}
+                data={meals}
+                numColumns={2}
+                columnWrapperStyle={{
+                  justifyContent: "space-between"
+                }}
                 style={{
                   paddingVertical: 24,
-                  // backgroundColor:"orange",
+                  // backgroundColor: "orange",
                   flex: 1,
                   marginBottom: 10,
                 }}
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ScheduleCard />}
+                renderItem={({ item }: {item: any}) => (
+                  <MealPlanTableCard onPress={() => handlePress(item)} />
+                )}
               />
             </View>
           </View>
@@ -231,12 +231,9 @@ const styles = StyleSheet.create({
     // backgroundColor:"orange"
   },
   flatContainer: {
-    flexDirection: "column",
     justifyContent: "space-between",
-    gap: 0,
-    marginTop: 0,
-    width: "100%",
-    // backgroundColor: "brown",
+    gap: 12,
+    // backgroundColor:"orange",
   },
 });
 

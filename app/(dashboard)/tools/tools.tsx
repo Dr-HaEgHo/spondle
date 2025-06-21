@@ -32,6 +32,7 @@ import { DailyPromptCard } from "@/components/home/DailyPromptCard";
 import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
 import Entypo from "@expo/vector-icons/Entypo";
 import ToolsCard from "@/components/tools/chores/ToolsCard";
+import { getFolders } from "@/constants/toolService";
 const piggy = require("@/assets/images/finance.png");
 
 const Tools = () => {
@@ -57,6 +58,7 @@ const Tools = () => {
   const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState(false);
 
+
   return (
     <>
       <Stack.Screen
@@ -72,7 +74,7 @@ const Tools = () => {
           }}
         >
           {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
-          
+
           <View
             // refreshControl={
             //   <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -91,13 +93,12 @@ const Tools = () => {
                   paddingTop: 16,
                   // flex:1
                 }}
-
                 columnWrapperStyle={{
                   justifyContent: "space-between", // or 'flex-start' with margins
                   // gap: 12, // optional if supported (RN 0.71+)
                   marginBottom: 50,
                   flex: 1, // vertical gap
-                  
+
                   // backgroundColor: "pink"
                 }}
                 scrollEnabled={true}

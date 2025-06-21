@@ -11,31 +11,76 @@ import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores, NotificationFrequencies } from "@/constants/data";
+import { chores, metricUnits, NotificationFrequencies } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Input } from "@/components/ui/Input";
 import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
-import { MultipleTimeInput } from "@/components/tools/chores/MultipleTimeInput";
-import { AssingTask } from "@/components/tools/chores/AssignTask";
-import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
 import { DropdownPush } from "@/components/tools/chores/DropDownPush";
 import ToggleSwitch from "@/components/profile/ToggleSwitch";
+import { addStock } from "@/constants/toolService";
+import { QuantityInput } from "@/components/tools/chores/QuantityInput";
+import { NotificationModal } from "@/components/ui/NotificationModal";
 
 const image = require("@/assets/images/chores.png");
 
-const NewChore: React.FC = () => {
+const NewStock: React.FC = () => {
+  const [name, setName] = useState<string>("");
+  const [quantity, setQuantity] = useState<number>(0);
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
-  const [startTime, setStartTime] = useState(new Date());
-  const [endTime, setEndTime] = useState(new Date());
+  const [reminder, setReminder] = useState<boolean>(false);
   const [freq, setFreq] = useState("");
+  const [metric, setMetric] = useState("Liter");
+  const [metricOpen, setMetricOpen] = useState<boolean>(false);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const handleSubmit = () => {};
+  const handleChange = (text: string) => {
+    // Remove any non-digit characters
+    const numericText = text.replace(/[^0-9]/g, "");
+    setQuantity(parseInt(numericText));
+  };
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    const data = {
+      folderId: "",
+      name: name,
+      metric: metric,
+      quantity: quantity,
+      start: startDate as unknown as string,
+      end: endDate as unknown as string,
+      reminderMe: reminder,
+      reminder: freq,
+    };
+
+    // console.log("HOME STOCK PAYLOAD::::::", data);
+    try {
+      const res = await addStock(data);
+      if (res) {
+        setName("");
+        setQuantity(0);
+        setReminder(true);
+        setMetric("");
+        console.log("HOME STOCK PAYLOAD SUCCESS::::::", data);
+        router.back();
+      }
+      setLoading(false);
+    } catch (err: any) {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (name !== "" && quantity !== 0 && freq !== "") {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [name, quantity, freq]);
 
   return (
     <>
@@ -79,40 +124,57 @@ const NewChore: React.FC = () => {
       <View style={styles.container}>
         <View style={styles.contain}>
           <View style={styles.form}>
-            <Input label="Item Name" placeholder="Breakfast" />
-            <Input label="Quantity" placeholder="Omlete and toasts" />
+            <Input
+              label="Item Name"
+              value={name}
+              onChangeText={setName}
+              placeholder="Toilet Rolls"
+            />
+            <QuantityInput
+              // people={['1', '2', ]}
+              label="Quantity"
+              placeholder="1, 2 ,35, 1000..."
+              value={quantity.toString()}
+              setValue={(value) => handleChange(value)}
+              // onChangeText={handleChange}
+              onAdd={() => {
+                setMetricOpen(true);
+              }}
+              metric={metric}
+            />
             <MultipleDateInput
-            label="How long will this product last"
-            startlabel="From"
-            endlabel="To"
+              label="How long will this product last"
+              startlabel="From"
+              endlabel="To"
               startDate={startDate}
               setStartDate={setStartDate}
               endDate={endDate}
               setEndDate={setEndDate}
             />
             <ToggleSwitch
-
-            label="Reminder on low stock"
-            containerStyle={{
-              padding: 0,
-              // paddingVertical: 0,
-              backgroundColor:Colors["light"].background,
-              borderBottomWidth: 0
-            }}
-            textStyle={{
-              color: Colors["light"].neutral700,
-              fontSize: 15,
-              fontWeight: 600
-            }}
-            trackColorOn={Colors["light"].purple}
-            value={true}
-            onChange={(value) => {
-            }}
-          />
+              label="Reminder on low stock"
+              containerStyle={{
+                padding: 0,
+                // paddingVertical: 0,
+                backgroundColor: Colors["light"].background,
+                borderBottomWidth: 0,
+              }}
+              textStyle={{
+                color: Colors["light"].neutral700,
+                fontSize: 15,
+                fontWeight: 600,
+              }}
+              trackColorOn={Colors["light"].purple}
+              value={reminder}
+              onChange={(value) => {
+                setReminder(value);
+              }}
+            />
             <DropdownPush
               label="Set Reminder"
               options={NotificationFrequencies}
-              onSelect={() => {}}
+              value={freq}
+              onSelect={setFreq}
             />
           </View>
           <View style={styles.buttons}>
@@ -143,6 +205,50 @@ const NewChore: React.FC = () => {
           </View>
         </View>
       </View>
+
+      <NotificationModal
+        title="Add Metric"
+        titleStyles={{
+          textAlign: "left",
+        }}
+        // subtitle="Enable Push Notification"
+        visible={metricOpen}
+        onClose={() => setMetricOpen(false)}
+        onEnable={() => {
+          // setOpen(false);
+        }}
+        setClose={setMetricOpen}
+        actionStyles={{
+          flexDirection: "row",
+          paddingHorizontal: 18,
+        }}
+      >
+        <ScrollView
+          contentContainerStyle={{
+            gap: 6,
+            // alignItems: "center",
+            // justifyContent: "space-between",
+          }}
+        >
+          {metricUnits &&
+            metricUnits.map((item, idx: number) => (
+              <TouchableOpacity
+              key={idx}
+              onPress={() => {
+                setMetric(item.value)
+                setMetricOpen(false)
+              }}
+                style={{
+                  padding: 8,
+                  backgroundColor: Colors["light"].softGray,
+                  alignItems: "center",
+                  borderRadius: 8,
+                }}>
+                <Text>{item.label}</Text>
+              </TouchableOpacity>
+            ))}
+        </ScrollView>
+      </NotificationModal>
     </>
   );
 };
@@ -157,7 +263,7 @@ const styles = StyleSheet.create({
   },
   form: {
     paddingTop: 20,
-    gap: 10
+    gap: 10,
   },
   header: {
     paddingHorizontal: 24,
@@ -214,4 +320,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default NewChore;
+export default NewStock;

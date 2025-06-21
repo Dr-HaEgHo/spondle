@@ -18,7 +18,7 @@ export default function AuthLayout() {
         headerLeft: () => (
           <Image
             source={require("@/assets/images/logo-hifi.png")}
-            style={{ width: 96, height: 16, resizeMode: "contain", marginLeft: 16 }}
+            style={{ width: 106, height: 22, resizeMode: "contain", marginLeft: 16 }}
           />
         ),
         headerShadowVisible: false,

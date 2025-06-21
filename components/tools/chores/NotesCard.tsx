@@ -1,37 +1,77 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { array } from "yup";
+import { useEffect, useState } from "react";
+import { getNotes } from "@/constants/toolService";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
 
 interface CardProps {
   description?: string;
-  array?: number;
+  item: any;
+  data: any;
   onPress: () => void;
+  title: string;
 }
 
-const NotesCard: React.FC<CardProps> = ({ description, array = 2, onPress }) => {
+const NotesCard: React.FC<CardProps> = ({
+  description,
+  data = [],
+  onPress,
+  item,
+  title,
+}) => {
+  const [loading, setLoading] = useState<boolean>(false);
+  const [list, setList] = useState<any[] | null>(null);
+
+  const fetchNotes = async () => {
+    // if (folderId === null) return;
+
+    setLoading(true);
+    try {
+      const res = await getNotes(item.id);
+      if (res) {
+        console.log("DATA OF NOTES FOLDERS::::::", res);
+        // setList(res);
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("DATA OF NOTES FOLDERS ERROR::::::", err);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotes();
+  }, []);
+
   return (
-    <TouchableOpacity onPress={() => onPress()} style={styles.container}>
+    <View style={styles.container}>
       <Text style={styles.date}>April 2025</Text>
 
       {/* DETAILS WRAPPER */}
-      {[...Array(array)].map((_, idx: number) => (
-        <View key={idx} style={styles.detailWrapper}>
+      {data?.map((item: any, idx: number) => (
+        <TouchableOpacity
+          onPress={() => onPress()}
+          key={idx}
+          style={styles.detailWrapper}
+        >
           {/* DETAILS */}
           <View style={styles.detail}>
             <Text style={styles.title}>Hello There</Text>
-            <Text style={styles.time}>Finally stumbled on something i thing will really help us.</Text>
+            <Text style={styles.time}>
+              Finally stumbled on something i thing will really help us.
+            </Text>
             <View style={styles.timeWrapper}>
               <Text style={styles.time}>10th April, 2025</Text>
               <View style={styles.dot}></View>
               <Text style={styles.time}>10:00 am</Text>
             </View>
           </View>
-        </View>
+        </TouchableOpacity>
       ))}
-    </TouchableOpacity>
+    </View>
   );
 };
 export default NotesCard;

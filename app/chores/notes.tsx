@@ -11,32 +11,67 @@ import {
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores, stockCount } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
-import ScheduleCard from "@/components/tools/chores/ScheduleCard";
-import EmptyChore from "@/components/tools/chores/EmptyChore";
 import { FontAwesome6 } from "@expo/vector-icons";
-import StockCard from "@/components/tools/chores/StockCard";
 import NotesCard from "@/components/tools/chores/NotesCard";
+import { addNote, getFolders } from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
+import { formatMonth, groupByDate } from "@/constants/functions";
 
 const image = require("@/assets/icons/home-stock.png");
 
 const HomeStock: React.FC = () => {
-  const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
   const [loading, setLoading] = useState<boolean>(false);
-  const [chores, setChores] = useState<any[] | null>([...Array(1)]);
+  const [ addLoading, setAddLoading ] = useState<boolean>(false)
+  const [notes, setNotes] = useState<any[] | null>(null);
+  const { folderId, setFolderId } = useContext(GlobalContext);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
+  const group = () => {
+    if(notes === null) return;
+    console.log("DATE GROUPING ::::::", groupByDate(notes))
   }
+
+  const createNote = async () => {
+    setFolderId(null);
+    const payload = {
+      title: "Notes",
+      body: " ",
+    };
+    try {
+      const res = await addNote(payload);
+      if (res) {
+        console.log("ADD NOTE SUCCESS::::::", res.data.folderId);
+        setFolderId(res.data.folderId);
+        router.push("chores/write-note");
+      }
+    } catch (err: any) {
+      console.log("ADD NOTE ERROR::::::", err);
+    }
+  };
+
+  const fetchNotes = async () => {
+    try {
+      const res = await getFolders("NOTES");
+      if (res) {
+        console.log("FETCH NOTES SUCCESS::::::", res);
+        setNotes(res.folders);
+      }
+    } catch (err: any) {
+      console.log("FETCH ERROR SUCCESS::::::", err);
+    }
+  };
+
+  const selectNote = (id: string) => {
+    setFolderId(id)
+    router.push('chores/write-note');
+  }
+
+  useEffect(() => {
+    setFolderId(null);
+    fetchNotes();
+  }, []);
 
   return (
     <>
@@ -66,9 +101,7 @@ const HomeStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
-                  Notes
-                </Text>
+                <Text style={{ fontSize: 14, fontWeight: 600 }}>Notes</Text>
               </View>
             </TouchableOpacity>
           ),
@@ -101,18 +134,16 @@ const HomeStock: React.FC = () => {
               }}
             >
               <View>
-                <ThemedText style={styles.headerText}>
-                  {" "}
-                  Notes
-                </ThemedText>
+                <ThemedText style={styles.headerText}> Notes</ThemedText>
                 <ThemedText style={styles.headerSubtext}>
                   You'll find notes history here
                 </ThemedText>
               </View>
-              {/* <Button
+              <Button
                 variant="outline"
                 title="Add New"
-                onPress={() => router.push("tools/chores/new-stock")}
+                onPress={createNote}
+                loading={addLoading}
                 textStyle={{
                   fontSize: 10,
                   color: "#000",
@@ -124,13 +155,30 @@ const HomeStock: React.FC = () => {
                   backgroundColor: Colors["light"].borderCheck,
                   borderColor: Colors["light"].bgCheck,
                 }}
-              /> */}
+              />
+
+              {/* { notes !== null && (<Button
+                variant="outline"
+                title="Add New Group"
+                onPress={() => group()}
+                textStyle={{
+                  fontSize: 10,
+                  color: "#000",
+                  fontWeight: 400,
+                }}
+                buttonStyle={{
+                  paddingVertical: 10,
+                  paddingHorizontal: 24,
+                  backgroundColor: Colors["light"].borderCheck,
+                  borderColor: Colors["light"].bgCheck,
+                }}
+              />)} */}
             </View>
 
-            {chores === null ? (
+            {notes === null || !notes.length ? (
               <Button
                 title="Add a note"
-                onPress={() => router.push("tools/chores/new-meal")}
+                onPress={createNote}
                 variant="primary"
                 buttonStyle={{
                   width: "100%",
@@ -159,7 +207,7 @@ const HomeStock: React.FC = () => {
               <View style={styles.container}>
                 <FlatList
                   showsVerticalScrollIndicator={false}
-                  data={chores}
+                  data={notes}
                   numColumns={1}
                   style={{
                     paddingVertical: 24,
@@ -170,13 +218,15 @@ const HomeStock: React.FC = () => {
                   scrollEnabled={true}
                   keyExtractor={(_, idx: number) => idx.toString()}
                   contentContainerStyle={styles.flatContainer}
-                  renderItem={({ item }) => <NotesCard 
-                    onPress={() => {
-                      router.push('tools/chores/write-note')
-                    }}
-
-                    description="This is it oh"
-                  />}
+                  renderItem={({ item }: {item : any}) => (
+                    <NotesCard
+                      title={formatMonth(new Date(item.createdAt))}
+                      item={item}
+                      onPress={() => selectNote(item.id)}
+                      description="This is it oh"
+                      data={[]}
+                    />
+                  )}
                 />
               </View>
             )}

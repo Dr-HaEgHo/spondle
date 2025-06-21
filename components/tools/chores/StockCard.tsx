@@ -4,42 +4,96 @@ import {
   StyleSheet,
   Image,
   TouchableOpacity,
+  ActivityIndicator,
 } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { array } from "yup";
+import { useContext, useEffect, useState } from "react";
+import { GlobalContext } from "@/context/context";
+import { getStock, getStockById } from "@/constants/toolService";
+import { router } from "expo-router";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
 
 interface CardProps {
   description?: string;
+  item: any;
+  title?: string;
   array?: number;
-  onPress: () => void
+  onPress: () => void;
 }
 
-const StockCard: React.FC<CardProps> = ({description, array = 4, onPress}) => {
-  return (
-    <TouchableOpacity onPress={() => onPress()} style={styles.container}>
-      <Text style={styles.date}>Week 4</Text>
+const StockCard: React.FC<CardProps> = ({
+  description,
+  item,
+  title,
+  array = 4,
+  onPress,
+}) => {
+  const { folderId, setFolderId } = useContext(GlobalContext);
+  const [list, setList] = useState<any[] | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const { setStockDetails } = useToolStore();
 
+  const getAllStock = async () => {
+    // if (folderId === null) return;
 
-        {/* DETAILS WRAPPER */}
-      {[...Array(array)].map((_, idx:number) => (<View key={idx} style={styles.detailWrapper}>
-        {/* DETAILS */}
-        <View style={styles.detail}>
-          <Text style={styles.title}>Rice</Text>
-          {
-            description && <Text style={styles.time}>Finally stumbled on something i thing will really help us.</Text>
-          }
-          <View style={styles.timeWrapper}>
-            <Text style={styles.time}>1 bag</Text>
-          </View>
-        </View>
-
-        
-      </View>))
+    setLoading(true);
+    console.log("this is folder iD for stock up::::::", folderId);
+    try {
+      const res = await getStockById(item.id);
+      if (res) {
+        console.log("DATA OF STOCK FOLDERS::::::", res);
+        setList(res.data.stockItems);
       }
-    </TouchableOpacity>
+      setLoading(false);
+    } catch (err: any) {
+      console.log("DATA OF STOCK FOLDERS ERROR::::::", err);
+      setLoading(false);
+    }
+  };
+
+  const setIdAndRoute = (item: any) => {
+    setFolderId(item.id);
+    setStockDetails(item);
+    console.log("STOCK ITEM TO BE PUSHED::::::", item)
+    router.push('/chores/stock-details');
+  }
+
+  useEffect(() => {
+    getAllStock();
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      { title && <Text style={styles.date}>{title}</Text>}
+
+      {/* DETAILS WRAPPER */}
+      {loading ? (
+        <ActivityIndicator />
+      ) : list === null ? (
+        <View></View>
+      ) : (
+        list.map((item: any, idx: number) => (
+          <TouchableOpacity onPress={() => setIdAndRoute(item)}  key={idx} style={styles.detailWrapper}>
+            {/* DETAILS */}
+            <View style={styles.detail}>
+              <Text style={styles.title}>{item.name}</Text>
+              {description && (
+                <Text style={styles.time}>
+                  Finally stumbled on something I think will really help us.
+                </Text>
+              )}
+              <View style={styles.timeWrapper}>
+                <Text style={styles.time}>{item.quantity} {item.metric}(s)</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ))
+      )}
+    </View>
   );
 };
 export default StockCard;
@@ -52,30 +106,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
     paddingBottom: 15,
-    marginBottom: 20
+    marginBottom: 20,
   },
   date: {
-    color: Colors['light'].neutral500,
+    color: Colors["light"].neutral500,
     fontWeight: 500,
-    fontSize: 10
+    fontSize: 10,
   },
   detailWrapper: {
-    backgroundColor: Colors['light'].background,
+    backgroundColor: Colors["light"].background,
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,
     marginTop: 16,
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center"
+    alignItems: "center",
   },
-  detail: {
-
-  },
+  detail: {},
   title: {
     fontSize: 14,
     fontWeight: 500,
-    color: Colors['light'].neutral600,
+    color: Colors["light"].neutral600,
     lineHeight: 20,
   },
   timeWrapper: {
@@ -86,25 +138,24 @@ const styles = StyleSheet.create({
   time: {
     lineHeight: 20,
     fontSize: 10,
-    color: Colors['light'].neutral400,
-
+    color: Colors["light"].neutral400,
   },
   dot: {
     width: 4,
     height: 4,
     borderRadius: 3,
-    backgroundColor: Colors['light'].neutral400,
+    backgroundColor: Colors["light"].neutral400,
   },
   imgWrapper: {
     width: 20,
     height: 20,
     borderRadius: 20,
-    alignItems:"center",
+    alignItems: "center",
     overflow: "hidden",
   },
   img: {
     width: "100%",
     height: "100%",
-    resizeMode: "contain"
-  }
+    resizeMode: "contain",
+  },
 });

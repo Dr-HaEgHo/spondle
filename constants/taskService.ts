@@ -14,7 +14,7 @@ export const getUserTasks = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Error Fetching Prompts");

@@ -112,8 +112,8 @@ export const MultipleDateInput: React.FC<InputProps> = ({
         onCancel={hideDatePicker}
         // optional customizations:
         // locale="en_GB"
-        // minimumDate={new Date()}
-        maximumDate={new Date(date)}
+        // minimumDate={new Date(date)}
+        // maximumDate={new Date(date)}
         // isDarkModeEnabled={true}
       />
 
@@ -126,7 +126,7 @@ export const MultipleDateInput: React.FC<InputProps> = ({
         // optional customizations:
         // locale="en_GB"
         // minimumDate={new Date()}
-        maximumDate={new Date(date)}
+        // maximumDate={new Date(date)}
         // isDarkModeEnabled={true}
       />
 

@@ -68,7 +68,7 @@ export default function DashboardLayout() {
 
   const fetchMessages = async () => {
     try {
-      const response = await getMessages();
+      const response = await getMessages("");
 
       console.log("MESAGES SUCCESS::::::", response);
     } catch (err) {
@@ -128,8 +128,8 @@ export default function DashboardLayout() {
           <Image
             source={require("@/assets/images/logo-hifi.png")}
             style={{
-              width: 96,
-              height: 16,
+              width: 106,
+              height: 22,
               marginLeft: 16,
               resizeMode: "contain",
             }}

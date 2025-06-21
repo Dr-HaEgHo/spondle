@@ -12,7 +12,7 @@ import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores, shopList } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
@@ -23,28 +23,45 @@ import ShoppingCard from "@/components/tools/chores/ShoppingCard";
 import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
-import MealPlannerTable from "@/components/tools/chores/MealPlannerTable";
+import MealPlannerTable, { CellData } from "@/components/tools/chores/MealPlannerTable";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import { Input } from "@/components/ui/Input";
+import { GlobalContext } from "@/context/context";
+import { getMeals } from "@/constants/toolService";
+import { mapMeals, MappedMeals } from "@/constants/functions";
 
 const image = require("@/assets/icons/shopping-list.png");
 
 const MealPlanning: React.FC = () => {
-  const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<any[] | null>([...Array(2)]);
+  const [list, setList] = useState<MappedMeals | null>(null);
   const [open, setOpen] = useState<boolean>(false);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const { folderId, setFolderId } = useContext(GlobalContext);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+  const fetchMeal = async () => {
+    console.log("the meal folderID:::::", folderId)
+    try {
+      const res = await getMeals(folderId as string);
+      if(res){
+        console.log("SET OF MEAL TABLE SUCCESS:::::", res.data.meals);
+        setList(mapMeals(res.data.meals));
+      };
+    } catch (err: any) {
+      console.log("SET OF MEAL TABLE ERROR:::::", err);
+    };
+  }; 
 
-  return (
+  const handlePress = () => { 
+    console.log("BUTTON PRESS WORKING");
+    router.push("/chores/new-meal");
+  }; 
+
+  useEffect(() => {
+    fetchMeal();
+  }, []);
+
+  return ( 
     <>
       <Stack.Screen
         options={{
@@ -86,24 +103,38 @@ const MealPlanning: React.FC = () => {
       <EmptyShoppingList
         containerStyles={{
           padding: 24,
-          paddingTop: 0,
+          paddingTop: 0, 
         }}
       >
         <MealPlannerTable
-          data={{
+          data={list as unknown as Record<string, Record<string, CellData>> | undefined }
+        />
+        {/* <MealPlannerTable
+          data={{ 
             Mon: {
+              Breakfast: { text: "Toast", link: "The Link" }, 
+              Lunch: { text: "Salad", link: "Recipe Link" },
+              Dinner: {
+                text: "Amala and Soup",
+                link: "The link here", 
+              },
+              Snacks: {
+                text: "Biscuits", link: ""
+              }
+            },
+            Tues: {
               Breakfast: { text: "Toast", link: "The Link" },
               Lunch: { text: "Salad", link: "Recipe Link" },
               Dinner: {
                 text: "Amala and Soul",
                 link: "The link here",
               },
-            },
+            }, 
           }}
-        />
+        /> */}
         <Button
           title="Add a Meal"
-          onPress={() => router.push("tools/chores/new-meal")}
+          onPress={() => handlePress()}
           variant="primary"
           buttonStyle={{
             width: "100%",

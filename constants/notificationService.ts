@@ -13,7 +13,7 @@ export const getNotifications = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Couldn't get notifications");
@@ -26,7 +26,7 @@ export const getNotificationSettings = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Couldn't get notifications");
@@ -40,7 +40,7 @@ export const setNotificationSettings = async (payload:NotificationSettingPayload
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Couldn't get notifications");

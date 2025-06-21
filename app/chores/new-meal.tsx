@@ -11,29 +11,79 @@ import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores, NotificationFrequencies } from "@/constants/data";
+import {
+  cateoryOptions,
+  chores,
+  NotificationFrequencies,
+  weekDays,
+} from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Input } from "@/components/ui/Input";
 import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
 import { MultipleTimeInput } from "@/components/tools/chores/MultipleTimeInput";
-import { AssingTask } from "@/components/tools/chores/AssignTask";
 import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
+import { DropdownPush } from "@/components/tools/chores/DropDownPush";
+import { GlobalContext } from "@/context/context";
+import { addMeals } from "@/constants/toolService";
+import Toast from "react-native-toast-message";
 
 const image = require("@/assets/images/chores.png");
 
 const NewChore: React.FC = () => {
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(new Date());
-  const [startTime, setStartTime] = useState(new Date());
-  const [endTime, setEndTime] = useState(new Date());
-  const [freq, setFreq] = useState("");
-  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const [category, setCategory] = useState<string>("");
+  const [mealName, setMealName] = useState<string>("");
+  const [day, setDay] = useState<string>("");
+  const [link, setLink] = useState<string>("");
+  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
+  const { folderId } = useContext(GlobalContext);
 
-  const handleSubmit = () => {};
+  const handleSubmit = async() => {
+    setLoading(true);
+    const data = {
+      folderId: folderId === null ? "" : folderId,
+      name: mealName,
+      category: category,
+      weekDay: day, 
+      link: link,
+    };
+    console.log("meal data::::::", data);
+    try {
+      const res = await addMeals(data);
+      if(res){
+        console.log("ADDED MEAL SUCCESS::::::", res);
+        setMealName("");
+        setCategory("");
+        setDay("");
+        setLink("");
+        Toast.show({
+          type: "success",
+          text1: "Meal Added"
+        })
+        router.back();
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("ADDED MEAL ERROR::::::", err);
+      Toast.show({
+        type: "success",
+        text1: "Meal Added",
+        text2: err.message,
+      });
+      setLoading(false);
+    }
+  }; 
+
+  useEffect(() => {
+    if (category !== "" && mealName !== "" && day !== "" && loading === false) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [category, mealName, day, link, loading]);
 
   return (
     <>
@@ -64,7 +114,8 @@ const NewChore: React.FC = () => {
               />
               <View style={{ paddingLeft: 0 }}>
                 <Text style={{ fontSize: 14, fontWeight: 600 }}>
-                  Add a meal
+                  Add a meal 
+                  {/* {`to ${folderId}`} */}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -77,11 +128,33 @@ const NewChore: React.FC = () => {
       <View style={styles.container}>
         <View style={styles.contain}>
           <View style={styles.form}>
-            <Input label="Category" placeholder="Breakfast" />
-            <Input label="Name of meal" placeholder="Omlete and toasts" />
-            <Input label="Day of the week" placeholder="Omlete and toasts" />
-            <Input label="Meal recipe link (Optional)" placeholder="Omlete and toasts" />
-            
+
+            <DropdownPush
+              label="Category"
+              placeholder="Breakfast"
+              value={category}
+              onSelect={setCategory}
+              options={cateoryOptions}
+            />
+            <Input
+              label="Name of meal"
+              placeholder="Omlete and toasts"
+              value={mealName}
+              onChangeText={setMealName}
+            />
+            <DropdownPush
+              label="Day of the week"
+              placeholder="Select"
+              value={day}
+              onSelect={setDay} 
+              options={weekDays}
+            />
+            <Input 
+              label="Meal recipe link (Optional)"
+              placeholder="Omlete and toasts"
+              value={link}
+              onChangeText={setLink}
+            />
           </View>
           <View style={styles.buttons}>
             <Button
@@ -98,6 +171,7 @@ const NewChore: React.FC = () => {
             <Button
               title="Cancel"
               fullWidth={false}
+              disabled={formButtonDisabled}
               onPress={() => router.back()}
               variant="outline"
               textStyle={{
@@ -107,7 +181,7 @@ const NewChore: React.FC = () => {
                 borderColor: Colors["light"].chorePurple,
                 width: "48%",
               }}
-            />
+            /> 
           </View>
         </View>
       </View>

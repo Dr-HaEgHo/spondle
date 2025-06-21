@@ -13,6 +13,7 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
+import { formatTime } from "@/constants/functions";
 
 type InputProps = TextInputProps & {
   label?: string;
@@ -55,17 +56,7 @@ export const MultipleTimeInput: React.FC<InputProps> = ({
     hideEndTimePicker();
   };
 
-  const formatTime = (date: Date): string => {
-    let hours = date.getHours();
-    const minutes = date.getMinutes();
-    const ampm = hours >= 12 ? "pm" : "am";
   
-    hours = hours % 12 || 12; // Convert 0 to 12 for 12 AM
-  
-    const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-  
-    return `${hours}:${formattedMinutes}${ampm}`;
-  };
   
 
   return (
@@ -81,7 +72,7 @@ export const MultipleTimeInput: React.FC<InputProps> = ({
         </View>
         
         <View style={n.startDate}>
-          <Text style={n.start}>Start</Text>
+          <Text style={n.start}>End</Text>
           <TouchableOpacity onPress={() => showEndTimePicker()} style={n.button}>
             <Text style={n.start}>{formatTime(endTime)}</Text>
           </TouchableOpacity>

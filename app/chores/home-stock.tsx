@@ -7,12 +7,13 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores, stockCount } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
@@ -21,21 +22,69 @@ import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
 import { FontAwesome6 } from "@expo/vector-icons";
 import StockCard from "@/components/tools/chores/StockCard";
+import { getFolders, getStock } from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
+import { formatMonth } from "@/constants/functions";
 
 const image = require("@/assets/icons/meal-planning.png");
 
 const HomeStock: React.FC = () => {
-  const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
-  const [loading, setLoading] = useState<boolean>(false);
-  const [chores, setChores] = useState<any[] | null>([...Array(1)]);
+  const { setFolderId } = useContext(GlobalContext);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+  const [loading, setLoading] = useState<boolean>(false);
+  const [stock, setStock] = useState<any[] | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [count, setCount] = useState<any[] | null>(null);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await fetchStocks(); // or fetchDashboardData()
+      await fetchFolders(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+
+  const fetchStocks = async () => {
+    try {
+      const res = await getStock();
+      if (res) {
+        console.log("GET HOME STOCK FOLDERS SUCCESS::::::", res);
+        const stockArray = [
+          { label: "Total Stock", point : "/stocks", count: res.total },
+          { label: "Low Stock", point : "/stocks/low", count: res.lowStock },
+          { label: "Out of Stock", point : "/stocks/out", count: res.outOfStock },
+        ];
+        setCount(stockArray);
+      }
+    } catch (err: any) {
+      console.log("GET HOMESTOCK FOLDERS ERROR::::::", err);
+    }
+  };
+
+  const fetchFolders = async () => {
+    try {
+      const res = await getFolders("STOCKUP_LIST");
+      if (res) {
+        console.log("GET HOME STOCK FOLDERS SUCCESS::::::", res);
+        // setFolderId()
+        setStock(res.folders);
+      }
+    } catch (err: any) {
+      console.log("GET HOMESTOCK FOLDERS ERROR::::::", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchStocks();
+    fetchFolders();
+  }, []);
 
   return (
     <>
@@ -111,7 +160,10 @@ const HomeStock: React.FC = () => {
               <Button
                 variant="outline"
                 title="Add New"
-                onPress={() => router.push("tools/chores/new-stock")}
+                onPress={() => {
+                  setFolderId(null);
+                  router.push("chores/new-stock");
+                }}
                 textStyle={{
                   fontSize: 10,
                   color: "#000",
@@ -128,18 +180,33 @@ const HomeStock: React.FC = () => {
 
             {/* DASHBOARD COUNTER */}
             <View style={styles.dashCount}>
-              {stockCount.map((item, idx: number) => (
-                <View key={idx} style={styles.dashCountView}>
-                  <Text style={styles.dashCountNum}>{item.count}</Text>
-                  <Text style={styles.dashCountLabel}>{item.label}</Text>
-                </View>
-              ))}
+              {count === null
+                ? stockCount.map((item, idx: number) => (
+                    <View key={idx} style={styles.dashCountView}>
+                      <Text style={styles.dashCountNum}>{item.count}</Text>
+                      <Text style={styles.dashCountLabel}>{item.label}</Text>
+                    </View>
+                  ))
+                : count.map((item, idx: number) => (
+                    <TouchableOpacity onPress={() => {
+                      router.push({
+                        pathname: "/chores/stock-list",
+                        params: { route: item.point},
+                      });
+                    }} key={idx} style={styles.dashCountView}>
+                      <Text style={styles.dashCountNum}>{item.count}</Text>
+                      <Text style={styles.dashCountLabel}>{item.label}</Text>
+                    </TouchableOpacity>
+                  ))}
             </View>
 
-            {chores === null ? (
+            {stock === null || !stock.length ? (
               <Button
-                title="Add a Meal"
-                onPress={() => router.push("tools/chores/new-meal")}
+                title="Add a new Item"
+                onPress={() => {
+                  setFolderId(null);
+                  router.push("chores/new-stock");
+                }}
                 variant="primary"
                 buttonStyle={{
                   width: "100%",
@@ -168,7 +235,7 @@ const HomeStock: React.FC = () => {
               <View style={styles.container}>
                 <FlatList
                   showsVerticalScrollIndicator={false}
-                  data={chores}
+                  data={stock}
                   numColumns={1}
                   style={{
                     paddingVertical: 24,
@@ -176,14 +243,24 @@ const HomeStock: React.FC = () => {
                     flex: 1,
                     marginBottom: 10,
                   }}
+                  refreshControl={
+                    <RefreshControl
+                      refreshing={refreshing}
+                      onRefresh={onRefresh}
+                    />
+                  }
                   scrollEnabled={true}
                   keyExtractor={(_, idx: number) => idx.toString()}
                   contentContainerStyle={styles.flatContainer}
-                  renderItem={({ item }) => <StockCard 
-                    onPress={() => {
-                      router.push('tools/chores/stock-details')
-                    }}
-                  />}
+                  renderItem={({ item }) => (
+                    <StockCard
+                      title={formatMonth(new Date(item.createdAt))}
+                      item={item}
+                      onPress={() => {
+                        router.push("tools/chores/stock-details");
+                      }}
+                    />
+                  )}
                 />
               </View>
             )}

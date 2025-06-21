@@ -1,18 +1,182 @@
-export const removeIdIfExists = (selectedInputs: string[], id: string): string[] => {
+export const removeIdIfExists = (
+  selectedInputs: string[],
+  id: string
+): string[] => {
   return selectedInputs.includes(id)
-    ? selectedInputs.filter(item => item !== id)
+    ? selectedInputs.filter((item) => item !== id)
     : selectedInputs;
 };
 
-export const addIdIfExists = (selectedInputs: string[], id: string): string[] => {
+export const addIdIfExists = (
+  selectedInputs: string[],
+  id: string
+): string[] => {
   let newArr: any[];
   selectedInputs.includes(id)
-    ? newArr = [...selectedInputs, id]
-    : newArr = selectedInputs;
+    ? (newArr = [...selectedInputs, id])
+    : (newArr = selectedInputs);
 
   return newArr;
 };
 
 export function replaceAndWithAmpersand(str: string) {
-  return str.replace(/\band\b/gi, '&');
+  return str.replace(/\band\b/gi, "&");
 }
+
+export function combineDateTime(date: Date, time: Date): Date {
+  const combined = new Date(`${date}T${time}`);
+  return combined;
+}
+
+// utils/debounce.ts
+export function debounce<F extends (...args: any[]) => void>(
+  func: F,
+  delay: number
+): F {
+  let timeoutId: ReturnType<typeof setTimeout>;
+
+  return function (...args: Parameters<F>) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func(...args), delay);
+  } as F;
+}
+
+export function groupByDate(items: any[]) {
+  return items.reduce((acc, item) => {
+    const date = new Date(item.createdAt).toISOString().split("T")[0]; // "YYYY-MM-DD"
+    console.log("dateyyyy::::", date);
+    if (!acc[date]) acc[date] = [];
+    acc[date].push(item);
+    return acc;
+  });
+}
+
+export const formatDate = (date: Date): string => {
+  const day = date.getDate();
+  const month = date.toLocaleString("default", { month: "long" }); // e.g., "April"
+  const year = date.getFullYear();
+
+  // Get ordinal suffix
+  const getOrdinal = (n: number): string => {
+    if (n > 3 && n < 21) return "th";
+    switch (n % 10) {
+      case 1:
+        return "st";
+      case 2:
+        return "nd";
+      case 3:
+        return "rd";
+      default:
+        return "th";
+    }
+  };
+
+  return `${day}${getOrdinal(day)} ${month}, ${year}`;
+};
+
+export const formatMonth = (date: Date): string => {
+  const day = date.getDate();
+  const month = date.toLocaleString("default", { month: "long" }); // e.g., "April"
+  const year = date.getFullYear();
+
+  // Get ordinal suffix
+  const getOrdinal = (n: number): string => {
+    if (n > 3 && n < 21) return "th";
+    switch (n % 10) {
+      case 1:
+        return "st";
+      case 2:
+        return "nd";
+      case 3:
+        return "rd";
+      default:
+        return "th";
+    }
+  };
+
+  return `${month}, ${year}`;
+};
+
+export const formatTime = (date: Date): string => {
+  let hours = date.getHours();
+  const minutes = date.getMinutes();
+  const ampm = hours >= 12 ? "pm" : "am";
+
+  hours = hours % 12 || 12; // Convert 0 to 12 for 12 AM
+
+  const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
+
+  return `${hours}:${formattedMinutes}${ampm}`;
+};
+
+export const formatDateCons = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+export const formatTimeCons = (date: Date): string => {
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
+
+  return `${hours}:${minutes}:${seconds}`;
+};
+
+export function consolidateTimestamp(dateStr: string, timeStr: string) {
+  const combined = new Date(`${dateStr}T${timeStr}`);
+  return combined;
+}
+
+
+type MealEntry = {
+  category: string; // "BREAKFAST", "LUNCH", or "DINNER"
+  createdAt: string;
+  familyId: string;
+  folderId: string;
+  id: string;
+  link: string;
+  name: string;
+  weekDay: string; // e.g., "MON"
+};
+
+export type MappedMeals = {
+  [day: string]: {
+    [meal: string]: {
+      text: string;
+      link: string;
+    };
+  };
+};
+
+export const mapMeals = (data: MealEntry[]): MappedMeals => {
+  const daysMap: Record<string, string> = {
+    MON: "Mon",
+    TUE: "Tues",
+    WED: "Wed",
+    THU: "Thurs",
+    FRI: "Fri",
+    SAT: "Sat",
+    SUN: "Sun",
+  };
+
+  const result: MappedMeals = {};
+
+  data.forEach((item) => {
+    const day = daysMap[item.weekDay] || item.weekDay;
+    const meal = item.category.charAt(0) + item.category.slice(1).toLowerCase(); // BREAKFAST -> Breakfast
+
+    if (!result[day]) {
+      result[day] = {};
+    }
+
+    result[day][meal] = {
+      text: item.name,
+      link: item.link,
+    };
+  });
+
+  return result;
+};

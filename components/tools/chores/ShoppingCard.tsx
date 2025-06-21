@@ -1,10 +1,19 @@
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import { Colors } from "@/constants/Colors";
-import { FC, useState } from "react";
+import { FC, useContext, useEffect, useState } from "react";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { shopList } from "@/constants/data";
 import { useToolStore } from "@/store/tools";
 import { router } from "expo-router";
+import { getShoppingList, getShoppingListById } from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -13,12 +22,13 @@ interface CheckBoxProps {
   checked: boolean;
   setChecked: Function;
   name: string;
+  id? :string
 }
 
 interface ShoppingCardProps {
   item: any;
   // setChecked: Function;
-};
+}
 
 export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
   const [isChecked, setIsChecked] = useState<boolean>(checked);
@@ -31,7 +41,9 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
       onPress={() => toggleCheck()}
       style={{
         flexDirection: "row",
+        alignItems: "center",
         gap: 12,
+        paddingVertical: 4,
       }}
     >
       <View
@@ -39,13 +51,13 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
           width: 15,
           height: 15,
           borderColor: Colors["light"].purple,
-          borderWidth: 0.68, 
+          borderWidth: 0.68,
           borderRadius: 3.5,
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        {!isChecked && (
+        {isChecked && (
           <AntDesign name="check" size={10} color={Colors["light"].purple} />
         )}
       </View>
@@ -54,44 +66,80 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
           color: Colors["light"].neutral600,
           fontWeight: 400,
           fontSize: 12,
+          // flex: 1
         }}
       >
-        { name ?? 'Celery'}
+        {name ?? "Celery"}
       </Text>
     </TouchableOpacity>
   );
 };
 
-const ShoppingCard: React.FC<ShoppingCardProps> = ({
-  item,
-}) => {
-
-  const [ checked, setChecked] = useState<boolean>(false);
-  const {setShopList} = useToolStore();
+const ShoppingCard: React.FC<ShoppingCardProps> = ({ item }) => {
+  const [checked, setChecked] = useState<boolean>(false);
+  const { setShopList } = useToolStore();
+  const [listItems, setListItems] = useState<any[] | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const { setFolderId } = useContext(GlobalContext);
 
   const handleOpenList = () => {
-    setShopList(item)
-    router.push('tools/chores/full-shopping-list');
-    console.log("SHOP LIST::::::", item.subCategories.items)
-  }
+    setShopList(item);
+    setFolderId(item.id);
+    router.push("chores/full-shopping-list");
+    console.log("SHOP LIST::::::", item);
+  };
+
+  const fetchLists = async (id: string) => {
+    setLoading(true);
+    console.log("This is the IDEEEEE:::::::", id);
+    try {
+      const res = await getShoppingListById(id);
+      if (res) {
+        console.log(
+          "EACH LIST ITEM SUCCESS ::::::",
+          res.data.shoppingList.shopItem[0]
+        );
+        setListItems(res.data.shoppingList.shopItem);
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("EACH LIST ITEM ERROR ::::::", err);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLists(item.id);
+  }, []);
 
   return (
     <TouchableOpacity onPress={() => handleOpenList()} style={styles.container}>
-      <Text style={styles.date}>{item.category}</Text>
+      <Text style={styles.date}>{item.Category}</Text>
 
       {/* DETAILS WRAPPER */}
       <View style={styles.detailWrapper}>
         {/* DETAILS */}
         <View style={styles.detail}>
-          <Text style={styles.title}>{item.subCategories.title}</Text>
+          <Text style={styles.title}>{item.subCategory}</Text>
           <View style={styles.timeWrapper}>
             {/* CHECK ITEM ON THE LIST */}
-            <View style={{gap: 18, pointerEvents: "none"}}>
-              {
-                item.subCategories.items.map((item: any, idx: number) => (
-                  <CheckBox key={idx} setChecked={setChecked} checked={item.isDone}  name={item.name}/>
+            <View style={{ gap: 10, pointerEvents: "none" }}>
+              {loading ? (
+                <ActivityIndicator />
+              ) : listItems === null ? (
+                <>
+                  <Text>No data</Text>
+                </>
+              ) : (
+                listItems.map((item: any, idx: number) => (
+                  <CheckBox
+                    key={idx}
+                    setChecked={setChecked}
+                    checked={item.marked}
+                    name={item.name}
+                  />
                 ))
-              }
+              )}
             </View>
           </View>
         </View>

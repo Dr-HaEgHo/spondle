@@ -10,7 +10,7 @@ export const getMessages = async (roomId: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Topics");
@@ -23,7 +23,7 @@ export const getChatrooms = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Verification Failed");
@@ -37,7 +37,7 @@ export const getChatroomsById = async (id: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data.msg || error?.msg
     );
     throw new Error(error?.response?.data?.msg || "Verification Failed");
@@ -53,7 +53,7 @@ export const creatOrGetRoom = async (id: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data.msg || error?.msg
     );
     throw new Error(error?.response?.data?.msg || "Verification Failed");

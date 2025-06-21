@@ -50,12 +50,12 @@ const MyProfile = () => {
       section: "Subscription",
       items: [
         {
-          title: "ParentCo Basic",
+          title: "SpondleBasic",
           icon: basic,
           action: "/profile/basic",
         },
         {
-          title: "ParentCo Premium",
+          title: "SpondlePremium",
           icon: premium,
           action: "/profile/premium",
         },
@@ -164,7 +164,7 @@ const MyProfile = () => {
 
       <NotificationModal
         title="Sync Calendar"
-        subtitle="Will you like to sync parentCo with your google calendar?"
+        subtitle="Will you like to sync Spondlewith your google calendar?"
         visible={open}
         onClose={() => setOpen(false)}
         onEnable={() => {

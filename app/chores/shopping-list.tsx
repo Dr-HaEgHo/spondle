@@ -7,38 +7,59 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
-import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores, shopList } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
+import { chores } from "@/constants/data";
 import { Button } from "@/components/ui/Button";
-import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
 import ShoppingCard from "@/components/tools/chores/ShoppingCard";
 import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
-import { FontAwesome6 } from "@expo/vector-icons";
+import { Entypo, FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
+import { getFolders, getShoppingList } from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
 
 const image = require("@/assets/icons/shopping-list.png");
 
 const ShoppingList: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
+  const { setFolderId } = useContext(GlobalContext);
+
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<any[] | null>([...Array(2)]);
+  const [list, setList] = useState<any[] | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+  const handleFetchData = async () => {
+    const payload = {};
+    try {
+      const res = await getShoppingList();
+      if (res) {
+        console.log("SHOPPING_LIST_SUCCESS::::::", res.data.shoppingLists[0])
+        setList(res.data.shoppingLists);
+      } 
+    } catch (err: any) {} 
+  };
 
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await handleFetchData(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+  useEffect(() => {
+    handleFetchData();
+  }, []);
   return (
     <>
       <Stack.Screen
@@ -80,38 +101,43 @@ const ShoppingList: React.FC = () => {
       {/* Existing return structure here */}
       {loading ? (
         <ActivityIndicator />
-      ) : list === null ? (
-        <EmptyShoppingList containerStyles={{
-          padding: 24,
-          paddingTop: 33,
-        }}>
-            <Button
-              title="Create a shopping list"
-              onPress={() => router.push('tools/chores/create-shopping-list')}
-              variant="primary"
-              buttonStyle={{
-                width: "100%",
-                backgroundColor: Colors["light"].neutral50,
-                borderColor: Colors["light"].border50,
-                paddingVertical: 18,
-                paddingHorizontal: 10,
-                borderRadius: 16,
-                marginTop: 14,
-                justifyContent: "flex-start",
-              }}
-              textStyle={{
-                color: Colors["light"].neutral600,
-                fontWeight: 500,
-                fontSize: 12
-              }}
-              iconFront={
-                <FontAwesome6
-                  name="add"
-                  size={14}
-                  color={Colors["light"].neutral700}
-                />
-              }
-            />
+      ) : list === null || !list.length ? (
+        <EmptyShoppingList
+          containerStyles={{
+            padding: 24,
+            paddingTop: 33,
+          }}
+        >
+          <Button
+            title="Create a shopping list"
+            onPress={() => {
+              setFolderId(null);
+              router.push("/chores/create-shopping-list");
+            }}
+            variant="primary"
+            buttonStyle={{
+              width: "100%",
+              backgroundColor: Colors["light"].neutral50,
+              borderColor: Colors["light"].border50,
+              paddingVertical: 18,
+              paddingHorizontal: 10,
+              borderRadius: 16,
+              marginTop: 14,
+              justifyContent: "flex-start",
+            }}
+            textStyle={{
+              color: Colors["light"].neutral600,
+              fontWeight: 500,
+              fontSize: 12,
+            }}
+            iconFront={
+              <FontAwesome6
+                name="add"
+                size={14}
+                color={Colors["light"].neutral700}
+              />
+            }
+          />
         </EmptyShoppingList>
       ) : (
         <View style={styles.container}>
@@ -151,7 +177,7 @@ const ShoppingList: React.FC = () => {
                   color: "#000",
                   fontWeight: 400,
                 }}
-                onPress={() => router.push('tools/chores/create-shopping-list')}
+                onPress={() => router.push("chores/create-shopping-list")}
                 buttonStyle={{
                   paddingVertical: 10,
                   paddingHorizontal: 24,
@@ -161,29 +187,35 @@ const ShoppingList: React.FC = () => {
               />
             </View>
 
+
             <View style={styles.container}>
               <FlatList
                 showsVerticalScrollIndicator={false}
-                data={shopList}
-                numColumns={1}
+                data={list}
+                numColumns={1} 
                 style={{
                   paddingVertical: 24,
                   // backgroundColor:"orange",
-                  flex: 1,
+                  flex: 1, 
                   marginBottom: 10,
                 }}
+                refreshControl={
+                  <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                }
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ShoppingCard item={item}/>}
+                renderItem={({ item }) => <ShoppingCard item={item} />}
               />
             </View>
+
+
           </View>
         </View>
       )}
     </>
   );
-};
+}; 
 
 const styles = StyleSheet.create({
   container: {

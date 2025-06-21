@@ -10,30 +10,113 @@ import {
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
-import { ThemedText } from "@/components/ThemedText";
-import { chores, NotificationFrequencies } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
+import { useContext, useEffect, useState } from "react";
+import { NotificationFrequencies } from "@/constants/data";
 import { Input } from "@/components/ui/Input";
 import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
 import { MultipleTimeInput } from "@/components/tools/chores/MultipleTimeInput";
-import { AssingTask } from "@/components/tools/chores/AssignTask";
+import { AssignTask } from "@/components/tools/chores/AssignTask";
 import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
+import { NotificationModal } from "@/components/ui/NotificationModal";
+import { useMessagesStore } from "@/store/messages";
+import { SelectableUserItem } from "@/components/tools/chores/SelectableUserItem";
+import { addChores } from "@/constants/toolService";
+import {
+  consolidateTimestamp,
+  formatDate,
+  formatDateCons,
+  formatTime,
+  formatTimeCons,
+} from "@/constants/functions";
+import { Global, People } from "iconsax-react-native";
+import { GlobalContext } from "@/context/context";
+import Toast from "react-native-toast-message";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 
 const NewChore: React.FC = () => {
+
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [startTime, setStartTime] = useState(new Date());
   const [endTime, setEndTime] = useState(new Date());
+  const [choreName, setChoreName] = useState<string>("");
   const [freq, setFreq] = useState("");
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [assignees, setAssignees] = useState<any[]>([]);
+  const [openAdd, setOpenAdd] = useState<boolean>(false);
+  const [start, setStart] = useState<Date>();
+  const [end, setEnd] = useState<Date>();
+  const [people, setPeople] = useState<any[]>([]);
 
-  const handleSubmit = () => {};
+  const { familyMembers } = useMessagesStore();
+  const { folderId } = useContext(GlobalContext);
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    let userIdees: string[] = assignees.map((item) => item.id);
+
+    const payload = {
+      folderId: folderId === null ? "" : folderId,
+      name: choreName,
+      start: start as unknown as string,
+      end: end as unknown as string,
+      frequency: freq,
+      userIds: userIdees,
+    };
+
+    try {
+      console.log("THIS IS THE PAYLOAD OF ADD CHORE::::::", payload);
+      const res = await addChores(payload);
+      if (res) {
+        console.log("ADD CHORE SUCCESS::::::", res);
+        setChoreName("");
+        setAssignees([]);
+        setFreq("");
+        router.back();
+        Toast.show({
+          type: "success",
+          text1: "Chore Added!",
+        });
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("ADD CHORE ERROR::::::", err);
+      Toast.show({
+        type: "error",
+        text1: "Something went wrong",
+        text2: err.message,
+      });
+      setLoading(false);
+    }
+  };
+
+  const doSth = () => {};
+
+  useEffect(() => {
+    if (choreName !== "" && assignees.length && loading === false) {
+      setFormButtonDisabled(true);
+    } else if (loading === true) {
+      setFormButtonDisabled(true);
+    } else {
+      setFormButtonDisabled(false);
+    }
+  }, [choreName, assignees, freq]);
+
+  useEffect(() => {
+    setStart(
+      consolidateTimestamp(formatDateCons(startDate), formatTimeCons(startTime))
+    );
+    setEnd(
+      consolidateTimestamp(formatDateCons(endDate), formatTimeCons(endTime))
+    );
+
+    // console.log("START",formatDate(start as Date));
+    // console.log("END", formatDate(end as Date));
+  }, [startDate, endDate, startTime, endTime]);
 
   return (
     <>
@@ -72,12 +155,18 @@ const NewChore: React.FC = () => {
           headerShadowVisible: false,
         }}
       />
-
+      {/* <TouchableOpacity onPress={doSth}>
+        <Text>I will press here: {folderId}</Text>
+      </TouchableOpacity> */}
       {/* Existing return structure here */}
       <View style={styles.container}>
         <View style={styles.contain}>
           <View style={styles.form}>
-            <Input label="Chore Name" />
+            <Input
+              label="Chore Name"
+              value={choreName}
+              onChangeText={setChoreName}
+            />
             <MultipleDateInput
               label="Add Date"
               startDate={startDate}
@@ -92,7 +181,14 @@ const NewChore: React.FC = () => {
               endTime={endTime}
               setEndTime={setEndTime}
             />
-            <AssingTask label="Assign Task" />
+            <AssignTask
+              people={assignees}
+              label="Assign Task"
+              onAdd={() => {
+                setOpenAdd(true);
+                setPeople(assignees);
+              }}
+            />
             <Dropdown
               label="Chore Frequency"
               options={NotificationFrequencies}
@@ -128,6 +224,83 @@ const NewChore: React.FC = () => {
           </View>
         </View>
       </View>
+
+      <NotificationModal
+        title="Assign Task"
+        titleStyles={{
+          textAlign: "left",
+        }}
+        // subtitle="Enable Push Notification"
+        visible={openAdd}
+        onClose={() => setOpenAdd(false)}
+        onEnable={() => {
+          setOpenAdd(false);
+          // handle permission logic here
+        }}
+        setClose={setOpenAdd}
+        actionStyles={{
+          flexDirection: "column",
+          paddingHorizontal: 18,
+        }}
+      >
+        <View>
+          {familyMembers?.map((item: any, idx: number) => (
+            <SelectableUserItem
+              key={idx}
+              label={item.role}
+              name={item.firstName + " " + item.lastName}
+              photoUrl={item.photoUrl}
+              onPress={() => {
+                setPeople((prev) =>
+                  prev.includes(item)
+                    ? prev.filter((person) => person.id !== item.id)
+                    : [...prev, item]
+                );
+                // setPeople([...people, item])
+              }}
+              selected={people.includes(item)}
+            />
+          ))}
+        </View>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Button
+            title={loading ? "Saving..." : "Save"}
+            buttonStyle={{
+              width: "48%",
+              alignSelf: "center",
+              backgroundColor: Colors["light"].chorePurple,
+            }}
+            // disabled={!formButtonDisabled}
+            onPress={() => {
+              // addNewRole();
+              setAssignees(people);
+              setOpenAdd(false);
+            }}
+          />
+          <Button
+            title="Cancel"
+            variant="outline"
+            buttonStyle={{
+              width: "48%",
+              alignSelf: "center",
+              borderColor: Colors["light"].chorePurple,
+            }}
+            textStyle={{
+              color: Colors["light"].chorePurple,
+            }}
+            onPress={() => {
+              setOpenAdd(false);
+              // router.push("/(auth)/signup/interest-topic");
+            }}
+          />
+        </View>
+      </NotificationModal>
     </>
   );
 };

@@ -125,7 +125,7 @@ export const tools = [
     backgroundColor: "#FFECF4",       // light pink
     accentColor: "#FB81B7",           // vibrant pink
     icon: require("@/assets/images/finance.png"),
-    route: "finance/finance-home"
+    route: "finance/finance-home", 
   },
   {
     title: "Chore Board",
@@ -133,7 +133,7 @@ export const tools = [
     backgroundColor: "#EFE2FF",       // light purple
     accentColor: "#8959C6",           // violet
     icon: require("@/assets/images/chores.png"),
-    route: "chores/chores-errands"
+    route: "chores/chores-errands", 
   },
   {
     title: "Family Health",
@@ -141,7 +141,7 @@ export const tools = [
     backgroundColor: "#F1FEEE",       // mint green
     accentColor: "#6FB062",           // green
     icon: require("@/assets/images/health.png"),
-    route: "tools/"
+    route: "", 
   },
   {
     title: "Baby Prep",
@@ -149,7 +149,7 @@ export const tools = [
     backgroundColor: "#FFE2F4",       // blush pink
     accentColor: "#C659B0",           // deep pink
     icon: require("@/assets/images/baby-prep.png"),
-    route: "tools/"
+    route: "", 
   },
   {
     title: "Kids",
@@ -157,7 +157,7 @@ export const tools = [
     backgroundColor: "#FFE5D9",       // soft orange
     accentColor: "#FF681D",           // bright orange
     icon: require("@/assets/images/kids.png"),
-    route: "tools/"
+    route: "", 
   },
   {
     title: "Travel Planning",
@@ -165,7 +165,7 @@ export const tools = [
     backgroundColor: "#EEF2FF",       // light blue
     accentColor: "#668CFF",           // bright blue
     icon: require("@/assets/images/travel.png"),
-    route: "tools/"
+    route: "", 
   },
   {
     title: "New Folder",
@@ -173,7 +173,7 @@ export const tools = [
     backgroundColor: "#FFEEFC",       // light blue
     accentColor: "#FF0D69",           // bright blue
     icon: require("@/assets/images/new-folder.png"),
-    route: "tools/"
+    route: "", 
   },
 ];
 
@@ -900,7 +900,7 @@ export const financeList = [
     backgroundColor: "#FFEFF8",
     iconBackground: "#FFFFFF",
     color: "#E0479E",
-    route: "tools/finance/budget-planner"
+    route: "finance/budget-planner"
   },
   {
     title: "Bill payment schedule",
@@ -908,7 +908,7 @@ export const financeList = [
     backgroundColor: "#FFEFF8",
     iconBackground: "#FFFFFF",
     color: "#E0479E",
-    route: "tools/finance/bill-payment-schedule"
+    route: "finance/bill-payment-schedule"
   },
   {
     title: "Travel Budget table",
@@ -916,7 +916,7 @@ export const financeList = [
     backgroundColor: "#FFEFF8",
     iconBackground: "#FFFFFF",
     color: "#E0479E",
-    route: "tools/finance/travel-budget"
+    route: "finance/travel-budget"
   },
   {
     title: "Kids budget tracker",
@@ -924,7 +924,7 @@ export const financeList = [
     backgroundColor: "#FFEFF8",
     iconBackground: "#FFFFFF",
     color: "#E0479E",
-    route: "tools/finance/kids-budget-tracker"
+    route: "finance/kids-budget-tracker"
   },
   {
     title: "Notes",
@@ -932,7 +932,7 @@ export const financeList = [
     backgroundColor: "#FFEFF8",
     iconBackground: "#FFFFFF",
     color: "#E0479E",
-    route: "tools/finance/notes"
+    route: "finance/notes"
   }
 ];
 
@@ -944,7 +944,8 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores/chores-schedule"
+    route: "chores/chores-schedule",
+    type: "CHORES"
   },
   {
     title: "Shopping list",
@@ -952,7 +953,8 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores/shopping-list"
+    route: "chores/shopping-list",
+    type: "SHOPPING_LIST"
   },
   {
     title: "Meal planning board",
@@ -960,8 +962,10 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores/meal-board"
-    // route: "tools/chores/meal-planning"
+    route: "chores/meal-board",
+    type: "MEAL_BOARD"
+    // route: "chores/meal-planning"
+    // type: "CHORES/SHOPPING_LIST/MEAL_BOARD/STOCKUP_LIST/NOTES"
   },
   {
     title: "Home stock up list",
@@ -969,7 +973,8 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores/home-stock"
+    route: "chores/home-stock",
+    type: "STOCKUP_LIST"
   },
   {
     title: "Notes",
@@ -977,7 +982,8 @@ export const chores = [
     backgroundColor: "#F5EDFF",
     iconBackground: "#FFFFFF",
     color: "#8D3FCF",
-    route: "tools/chores/notes"
+    route: "chores/notes",
+    type: "NOTES"
   },
 ];
 
@@ -1057,7 +1063,36 @@ export const subcategories = [
 ];
 
 export const stockCount = [
-  { label: "Total stock", count: 4},
+  { label: "Total stock", count: 0},
   { label: "Low stock", count: 0},
   { label: "Out of stock", count: 0},
 ];
+
+export const cateoryOptions = [
+  { label: "Breakfast", value: "BREAKFAST"},
+  { label: "Lunch", value: "LUNCH"},
+  { label: "Dinner", value: "DINNER"},
+  { label: "Snacks", value: "SNACKS"},
+];
+
+export const weekDays = [
+  { label: "Monday", value: "MON"},
+  { label: "Tuesday", value: "TUE"},
+  { label: "Wednesday", value: "WED"},
+  { label: "Thursday", value: "THU"},
+  { label: "Friday", value: "FRI"},
+  { label: "Saturday", value: "SAT"},
+  { label: "Sunday", value: "SUN"},
+];
+
+export const metricUnits = [
+  { label: "Liter", value: "Liter" },
+  { label: "KG", value: "KG" },
+  { label: "Gram", value: "Gram" },
+  { label: "Bag", value: "Bag" },
+  { label: "Bottle", value: "Bottle" },
+  { label: "Pieces", value: "Pieces" },
+  { label: "Tuber", value: "Tuber" },
+  { label: "Pack", value: "Pack" },
+];
+

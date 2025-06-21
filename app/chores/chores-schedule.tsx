@@ -7,33 +7,63 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
 import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
+import { getChores, getFolders } from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
 
 const image = require("@/assets/icons/calendar-chore.png");
 
 const ChoreSchedule: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
   const [loading, setLoading] = useState<boolean>(false);
-  const [chores, setChores] = useState<any[] | null>([...Array(2)]);
+  const [chores, setChores] = useState<any[] | null>(null);
+  const { setFolderId } = useContext(GlobalContext);
+  const [refreshing, setRefreshing] = useState(false);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      await fetchFolders();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+
+  const fetchFolders = async () => {
+    try {
+      // const res = await getFolders("CHORES");
+      const res = await getChores();
+      if (res) {
+        console.log("GET CHORE FOLDERS SUCCESS::::::", res.data.currentWeekChores[0]);
+        const formattedData = [
+          { title: "This Week", chores: res.data.currentWeekChores },
+          { title: "Upcoming", chores: res.data.upcomingChores },
+        ];
+        setChores(formattedData);
+      }
+    } catch (err: any) {
+      // console.log("GET CHORE FOLDERS ERROR::::::", err.message);
+    }
+  };
+
+  useEffect(() => {
+    fetchFolders();
+  }, []);
 
   return (
     <>
@@ -104,11 +134,12 @@ const ChoreSchedule: React.FC = () => {
       {loading ? (
         <ActivityIndicator />
       ) : chores === null ? (
-        <EmptyChore 
-        actionLabel="Add new chore"
-        onActionPress={() => {
-          router.push('tools/chores/new-chore')
-        }}
+        <EmptyChore
+          actionLabel="Add new chore"
+          onActionPress={() => {
+            setFolderId(null);
+            router.push("chores/new-chore");
+          }}
         />
       ) : (
         <View style={styles.container}>
@@ -143,7 +174,7 @@ const ChoreSchedule: React.FC = () => {
               <Button
                 variant="outline"
                 title="Create New"
-                onPress={() => router.push('tools/chores/new-chore')}
+                onPress={() => router.push("chores/new-chore")}
                 textStyle={{
                   fontSize: 10,
                   color: "#000",
@@ -163,6 +194,12 @@ const ChoreSchedule: React.FC = () => {
                 showsVerticalScrollIndicator={false}
                 data={chores}
                 numColumns={1}
+                refreshControl={
+                  <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                  />
+                }
                 style={{
                   paddingVertical: 24,
                   // backgroundColor:"orange",
@@ -172,7 +209,7 @@ const ChoreSchedule: React.FC = () => {
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ScheduleCard />}
+                renderItem={({ item }) => <ScheduleCard item={item} />}
               />
             </View>
           </View>

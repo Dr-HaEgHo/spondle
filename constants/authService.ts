@@ -123,7 +123,7 @@ export const verifyOtp = async (payload: EmailVerifyPayload) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Verification Failed");
@@ -168,7 +168,7 @@ export const resendOtp = async (payload: ResendOtpPayload) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Verification Failed");
@@ -184,7 +184,7 @@ export const registerFamily = async (payload: RegisterFamilyPayload) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Verification Failed");
@@ -211,7 +211,7 @@ export const getTopicsNoAuth = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.message || "Verification Failed");
@@ -225,7 +225,7 @@ export const getUserProfile = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.msg
     );
     throw new Error(error?.response?.data?.msg );
@@ -238,7 +238,7 @@ export const getUserFamily = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.msg
     );
     throw new Error(error?.response?.data?.msg );

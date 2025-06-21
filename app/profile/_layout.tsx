@@ -144,7 +144,7 @@ export default function DashboardLayout() {
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
               <Text style={{ fontSize: 18, fontWeight: 600 }}>
-                ParentCo Basic
+                SpondleBasic
               </Text>
             </View>
           ),
@@ -170,7 +170,7 @@ export default function DashboardLayout() {
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
               <Text style={{ fontSize: 18, fontWeight: 600 }}>
-                ParentCo Premium
+                SpondlePremium
               </Text>
             </View>
           ),

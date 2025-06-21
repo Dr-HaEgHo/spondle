@@ -11,20 +11,29 @@ import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
+import { getFolders } from "@/constants/toolService";
 
 const image = require("@/assets/images/chores.png");
 
 const ChoresErrands: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
+  const [ loading, setLoading ] = useState<boolean>(false)
+  const [fontsLoaded] = useFonts({ 
     Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
     "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
   });
 
+  
+  
+
+  useEffect(() => {
+    // fetchFolders();
+  }, []);
+ 
   if (!fontsLoaded) {
     return null; // or a loading spinner
   }
@@ -135,7 +144,10 @@ const ChoresErrands: React.FC = () => {
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
                 renderItem={({ item }) => (
-                  <ChoresCard {...item} />
+                  <ChoresCard {...item} onPress={() => {
+                    router.push(item.route);
+                    // fetchFolders(item.type)
+                  }} />
                 )}
               />
             </View>

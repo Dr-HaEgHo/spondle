@@ -15,7 +15,7 @@ export const getDailyPrompt = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg);
@@ -32,7 +32,7 @@ export const getPrompts = async (topicId: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg);
@@ -46,7 +46,7 @@ export const getPromptById = async (id:string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Prompt");
@@ -59,7 +59,7 @@ export const getTopics = async () => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Topics");
@@ -76,7 +76,7 @@ export const getMessages = async (roomId: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Topics");
@@ -89,7 +89,7 @@ export const sendMessage = async (payload: SendMessagePayload) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.message
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Topics");
@@ -102,7 +102,7 @@ export const nudgePartner = async (id: string) => {
     return response.data;
   } catch (error: any) {
     console.log(
-      "Verification Failed:",
+      "Request Failed:",
       error?.response?.data || error?.msg
     );
     throw new Error(error?.response?.data?.msg || "Error Fetching Topics");

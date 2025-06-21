@@ -12,56 +12,43 @@ import {
 } from "react-native";
 import { Colors } from "@/constants/Colors";
 
-const emily = require('@/assets/images/emily.png')
+const emily = require("@/assets/images/emily.png");
 
 type InputProps = TextInputProps & {
   label?: string;
   error?: string;
+  onAdd: () => void;
+  people: any[];
   // handleChange: React.ChangeEventHandler<HTMLInputElement> | undefined
 };
 
-export const AssingTask: React.FC<InputProps> = ({
+export const AssignTask: React.FC<InputProps> = ({
   label,
   error,
+  onAdd,
+  people,
   // handleChange,
   ...props
 }) => {
-
-
-
-
-  const formatTime = (date: Date): string => {
-    let hours = date.getHours();
-    const minutes = date.getMinutes();
-    const ampm = hours >= 12 ? "pm" : "am";
-  
-    hours = hours % 12 || 12; // Convert 0 to 12 for 12 AM
-  
-    const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-  
-    return `${hours}:${formattedMinutes}${ampm}`;
-  };
-  
-
   return (
     <View style={[n.container]}>
       {label && <Text style={[n.label]}>{label}</Text>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          <View style={n.imgWrapper}>
-            <Image
-              source={emily}
-              style={n.image}
-            />
+          <View style={n.imgContainer}>
+            { people.length ? people.map((item, idx: number) => (
+              <View key={idx} style={n.imgWrapper}>
+                <Image source={{uri: item.photoUrl}} style={n.image} />
+              </View>
+            )) : ""}
           </View>
-          <Text style={[n.start,{flex:1, fontWeight: 400}]}>You</Text>
-          <TouchableOpacity onPress={() => {}} style={n.button}>
+          <TouchableOpacity onPress={() => onAdd()} style={n.button}>
             <Text style={n.start}>Add</Text>
           </TouchableOpacity>
         </View>
       </View>
-   
+
       {error && <Text style={n.errorText}>{error}</Text>}
     </View>
   );
@@ -97,8 +84,10 @@ const n = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 20,
-    overflow:"hidden",
-    marginRight: 4
+    borderWidth: 0.5,
+    borderColor: Colors["light"].purpleLight,
+    overflow: "hidden",
+    marginRight: 4,
   },
   image: {
     width: "100%",
@@ -110,6 +99,10 @@ const n = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 6,
     backgroundColor: Colors["light"].neutral200,
+  },
+  imgContainer: {
+    flexDirection: "row",
+    gap: 8,
   },
   startDate: {
     flexDirection: "row",

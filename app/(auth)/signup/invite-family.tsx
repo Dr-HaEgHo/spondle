@@ -188,7 +188,7 @@ const InvviteSpouse = () => {
 
               <NotificationModal
                 title="Sync Calendar"
-                subtitle="Sync parentCo with your phone calendar"
+                subtitle="Sync Spondlewith your phone calendar"
                 image={
                   <Image
                     source={require("@/assets/images/calendar.png")}

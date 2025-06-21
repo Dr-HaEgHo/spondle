@@ -54,7 +54,7 @@ const Welcome = () => {
           <View style={w.headContent}>
             <ThemedText style={w.headerText}>Your email has been verified</ThemedText>
             <ThemedText style={w.subText}>
-            Your ParentCo account is live. Now let's setup your family profile.
+            Your Spondleaccount is live. Now let's setup your family profile.
             </ThemedText>
           </View>
           <View style={{}}>

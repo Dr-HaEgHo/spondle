@@ -16,6 +16,7 @@ type QuickActionCardProps = {
   iconBackground: string;
   color: string;
   route: string;
+  onPress: () => void;
 };
 
 const ChoresCard: React.FC<QuickActionCardProps> = ({
@@ -24,12 +25,11 @@ const ChoresCard: React.FC<QuickActionCardProps> = ({
   backgroundColor,
   iconBackground,
   color,
-  route
+  route,
+  onPress
 }) => {
   return (
-    <TouchableOpacity onPress={() => {
-      router.push(route);
-    }} style={[styles.card, { backgroundColor }]}>
+    <TouchableOpacity onPress={() => onPress()} style={[styles.card, { backgroundColor }]}>
       <View style={[styles.iconWrapper, { backgroundColor: iconBackground }]}>
         <Image source={icon} style={[styles.icon, { tintColor: color }]} />
       </View>

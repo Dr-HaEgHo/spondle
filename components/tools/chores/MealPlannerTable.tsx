@@ -9,10 +9,10 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-type CellData = {
+export type CellData = {
   text: string;
   link?: string;
-};
+}; 
 
 type MealPlannerTableProps = {
   days?: string[];
@@ -28,7 +28,8 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
   data = {},
   cellHeight = 50,
   onCellPress,
-}) => {
+}) => { 
+  
   return (
     <View style={styles.container}>
       {/* Header Row */}

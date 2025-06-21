@@ -52,7 +52,7 @@ const Welcome = () => {
           />
 
           <View style={w.headContent}>
-            <ThemedText style={w.headerText}>Welcome to ParentCo</ThemedText>
+            <ThemedText style={w.headerText}>Welcome to Spondle</ThemedText>
             <ThemedText style={w.subText}>
               Have fun while being Productive
             </ThemedText>

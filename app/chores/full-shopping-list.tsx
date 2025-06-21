@@ -4,42 +4,88 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  Image,
-  FlatList,
   ActivityIndicator,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
-import { useRef, useState } from "react";
-import { ThemedText } from "@/components/ThemedText";
-import { chores, shopList } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
-import { Button } from "@/components/ui/Button";
-import ScheduleCard from "@/components/tools/chores/ScheduleCard";
-import EmptyChore from "@/components/tools/chores/EmptyChore";
-import ShoppingCard, { CheckBox } from "@/components/tools/chores/ShoppingCard";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
-import { FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
+import {
+  getShoppingListById,
+  updateShoppingItem,
+} from "@/constants/toolService";
+import { GlobalContext } from "@/context/context";
+import { CheckBox } from "@/components/tools/chores/ShoppingCard";
+import { debounce } from "@/constants/functions";
 
 const image = require("@/assets/icons/shopping-list.png");
 
 const FullShoppingList: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const [fontsLoaded] = useFonts({
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<any[] | null>([...Array(2)]);
+  const [list, setList] = useState<any[] | null>(null);
+  const [listItems, setListItems] = useState<any[] | null>(null);
   const { shopList } = useToolStore();
   const [checked, setChecked] = useState<boolean>(false);
+  const { folderId } = useContext(GlobalContext);
 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+  const fetchLists = async (id: string) => {
+    setLoading(true);
+    console.log("This is the IDEEEEE:::::::", id);
+    try {
+      const res = await getShoppingListById(id);
+      if (res) {
+        console.log(
+          "EACH LIST ITEM FULL SUCCESS ::::::",
+          res.data.shoppingList.shopItem
+        );
+        setListItems(res.data.shoppingList.shopItem);
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("EACH LIST ITEM ERROR ::::::", err);
+      setLoading(false);
+    }
+  };
+
+  const updateItem = async (item: any) => {
+    setLoading(true);
+    console.log("This is the IDEEEEE:::::::", item.id);
+    const data = {
+      itemId: item.id,
+      marked: item.marked,
+    };
+    console.log("THIS IS TEH NEW ITEM DEBOUNCE::::::", data);
+    try {
+      const res = await updateShoppingItem(data);
+      if (res) {
+        console.log(
+          "EACH LIST ITEM FULL SUCCESS ::::::",
+          res.data.shoppingList.shopItem
+        );
+        setListItems(res.data.shoppingList.shopItem);
+      }
+      setLoading(false);
+    } catch (err: any) {
+      console.log("EACH LIST ITEM ERROR ::::::", err);
+      setLoading(false);
+    }
+  };
+
+  const debouncedUpdate = useCallback(debounce(updateItem, 2000), []);
+
+  const handleChange = (item: any, value: any) => {
+    let newItem = { ...item, marked: value };
+    // console.log("THIS IS TEH NEW ITEM OHHHHH::::::", newItem)
+    debouncedUpdate(newItem);
+  };
+
+  useEffect(() => {
+    fetchLists(shopList.id);
+    // fetchLists(folderId as unknown as string);
+  }, [folderId]);
 
   return (
     <>
@@ -86,21 +132,29 @@ const FullShoppingList: React.FC = () => {
           paddingTop: 33,
         }}
       >
-        <Text style={styles.category}>{shopList.category}</Text>
-
+        {loading === true && <ActivityIndicator />}
+        <Text style={styles.category}>{shopList.Category}</Text>
         <View style={styles.detail}>
-          <Text style={styles.title}>{shopList.subCategories.title}</Text>
+          <Text style={styles.title}>{shopList.subCategory}</Text>
           <View style={styles.timeWrapper}>
             {/* CHECK ITEM ON THE LIST */}
-            <View style={{ gap: 18}}>
-              {shopList.subCategories.items.map((item: any, idx: number) => (
-                <CheckBox
-                  key={idx}
-                  setChecked={setChecked}
-                  checked={item.isDone}
-                  name={item.name}
-                />
-              ))}
+            <View style={{ gap: 18 }}>
+              {listItems === null ? (
+                <></>
+              ) : (
+                listItems.map((item: any, idx: number) => (
+                  <CheckBox
+                    key={idx}
+                    setChecked={(val: any) => {
+                      setChecked(val);
+                      handleChange(item, val);
+                    }}
+                    checked={item?.marked}
+                    name={item?.name}
+                    id={item.id}
+                  />
+                ))
+              )}
             </View>
           </View>
         </View>
@@ -123,7 +177,7 @@ const styles = StyleSheet.create({
     color: Colors["light"].foreground,
     fontWeight: 500,
     fontSize: 20,
-    marginBottom : 16
+    marginBottom: 16,
     // marginLeft: 10,
   },
   detailWrapper: {

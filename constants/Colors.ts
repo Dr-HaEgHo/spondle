@@ -38,11 +38,13 @@ export const Colors = {
     purpleLight1: "#D8B9FF",
     purpleLight2: "#EFE2FF",
     purpleLight3: "#EDDEFF",
+    purpleLight4: "#EEE3FB",
     purpleLight5: "#CDB8E8",
     purpleLight6: "#9747FF",
     border50: "#F8F8F9",
     financePrimary: "#C95A89",
     financeLight: "#FFF6FA",
+
 
     
     // STATES =========================
