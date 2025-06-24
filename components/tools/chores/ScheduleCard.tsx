@@ -14,12 +14,14 @@ interface CardProps {
   description?: string;
   array?: number;
   item: any;
+  reload: boolean;
 }
 
 const ScheduleCard: React.FC<CardProps> = ({
   description,
   array = 2,
   item,
+  reload
 }) => {
 
   const { setChoreDetails } = useToolStore();
@@ -49,8 +51,14 @@ const ScheduleCard: React.FC<CardProps> = ({
   }
 
   useEffect(() => {
-    // fetchChores();
+    fetchChores();
   }, []);
+
+  useEffect(() => {
+    if(reload === true){
+      fetchChores();
+    }
+  }, [reload]);
 
   return (
     <View style={styles.container}>

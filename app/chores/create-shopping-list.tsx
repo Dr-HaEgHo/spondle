@@ -20,11 +20,13 @@ import {
   addShoppingList,
   addSubCategory,
   getCategories,
+  getShoppingList,
 } from "@/constants/toolService";
 import ShoppingListItem from "@/components/tools/chores/ShoppingListItem";
 import { AddShopItem } from "@/components/tools/chores/AddShopItem";
 import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 
@@ -50,6 +52,19 @@ const NewChore = () => {
   const [loadCat, setLoadCat] = useState<boolean>(false);
   const [catId, setCatId] = useState<string>("");
 
+  const { setShoppingList } = useToolStore();
+
+  const fetchShoppingList = async () => {
+    const payload = {};
+    try {
+      const res = await getShoppingList();
+      if (res) {
+        console.log("SHOPPING_LIST_SUCCESS::::::", res.data.shoppingLists[0]);
+        setShoppingList(res.data.shoppingLists);
+      }
+    } catch (err: any) {}
+  };
+
   // const debouncedSearch = useCallback(debounce(searchProducts, 2000), []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -63,6 +78,7 @@ const NewChore = () => {
   };
 
   const fetchCategory = async () => {
+    console.log("WE DEY FETCH OH")
     try {
       const res = await getCategories();
       if (res) {
@@ -81,12 +97,15 @@ const NewChore = () => {
     try {
       const res = await addCategory(data);
       if (res) {
-        console.log("CATEGORIES::::", res.categories[0].subCategories);
-        // setCatList(res)
+        console.log("ADD CATEGORIES::::", res);
         fetchCategory();
+        // setCatList(res)
       }
+      setCatName("");
       setLoadCat(false);
+      setOpen(false);
     } catch (err: any) {
+      console.log("ADD CATEGORIES ERROR::::", err);
       setLoadCat(false);
     }
   };
@@ -106,6 +125,7 @@ const NewChore = () => {
         fetchCategory();
         setSubOpen(false);
       }
+      setSubCatName("");
       setLoadCat(false);
     } catch (err: any) {
       setLoadCat(false);
@@ -124,6 +144,7 @@ const NewChore = () => {
       const res = await addShoppingList(data);
       if (res) {
         console.log("ADD SHOPPING LIST SUCCESS::::::", res);
+        fetchShoppingList();
         Toast.show({
           type: "success",
           text1: "List Added!",
@@ -141,7 +162,7 @@ const NewChore = () => {
     const selectedCat = catList.find((n: any) => n.name === cat);
     setCatId(selectedCat ? selectedCat.id : null);
     console.log("CAT ITEM NOW::::::", catId);
-  }, [cat]);
+  }, [cat, catList]);
 
   useEffect(() => {
     if (catItem === null) return;
@@ -153,9 +174,6 @@ const NewChore = () => {
     console.log("THE SUBCAT IDEEEE:::::::", subCatId);
   }, [subCat]);
 
-  const logValues = () => {
-    console.log("CAT ITEM LOGGED NOW::::::", catId);
-  };
 
   useEffect(() => {
     if (subCatId !== "" && items.length) {
@@ -390,7 +408,7 @@ const NewChore = () => {
             disabled={!catDisable}
             onPress={() => {
               addNewCategory();
-              setOpen(false);
+              // setOpen(false);
             }}
           />
           <Button

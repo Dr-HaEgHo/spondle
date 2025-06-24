@@ -24,7 +24,7 @@ type MealPlanData = {
 };
 
 type Props = {
-  data?: MealPlanData;
+  data?: any;
   title?: string;
   onPress: () => void;
 };
@@ -58,7 +58,7 @@ export const MealPlanTableCard: React.FC<Props> = ({
           </View>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.text}>Meal Plan 1</Text>
+          <Text style={styles.text}>{data?.name}</Text>
         </View>
       </View>
     </TouchableOpacity>

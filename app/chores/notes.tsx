@@ -19,25 +19,28 @@ import NotesCard from "@/components/tools/chores/NotesCard";
 import { addNote, getFolders } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { formatMonth, groupByDate } from "@/constants/functions";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/icons/home-stock.png");
 
 const HomeStock: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
-  const [ addLoading, setAddLoading ] = useState<boolean>(false)
-  const [notes, setNotes] = useState<any[] | null>(null);
+  const [addLoading, setAddLoading] = useState<boolean>(false);
+  const [reload, setReload] = useState<boolean>(false);
+
+  const { notes, setNotes } = useToolStore();
   const { folderId, setFolderId } = useContext(GlobalContext);
 
   const group = () => {
-    if(notes === null) return;
-    console.log("DATE GROUPING ::::::", groupByDate(notes))
-  }
+    if (notes === null) return;
+    console.log("DATE GROUPING ::::::", groupByDate(notes));
+  }; 
 
   const createNote = async () => {
     setFolderId(null);
     const payload = {
       title: "Notes",
-      body: " ",
+      body: "",
     };
     try {
       const res = await addNote(payload);
@@ -49,7 +52,7 @@ const HomeStock: React.FC = () => {
     } catch (err: any) {
       console.log("ADD NOTE ERROR::::::", err);
     }
-  };
+  }; 
 
   const fetchNotes = async () => {
     try {
@@ -57,21 +60,26 @@ const HomeStock: React.FC = () => {
       if (res) {
         console.log("FETCH NOTES SUCCESS::::::", res);
         setNotes(res.folders);
-      }
+      };
     } catch (err: any) {
       console.log("FETCH ERROR SUCCESS::::::", err);
-    }
+    };
   };
-
-  const selectNote = (id: string) => {
-    setFolderId(id)
-    router.push('chores/write-note');
-  }
 
   useEffect(() => {
     setFolderId(null);
-    fetchNotes();
+    fetchNotes(); 
   }, []);
+
+  useEffect(() => {
+    setReload(true);
+
+    const timeout = setTimeout(() => {
+      setReload(false);
+    }, 2000);
+
+    return () => clearTimeout(timeout); // cleanup timeout if `chores` changes again
+  }, [notes]);
 
   return (
     <>
@@ -218,13 +226,14 @@ const HomeStock: React.FC = () => {
                   scrollEnabled={true}
                   keyExtractor={(_, idx: number) => idx.toString()}
                   contentContainerStyle={styles.flatContainer}
-                  renderItem={({ item }: {item : any}) => (
+                  renderItem={({ item }: { item: any }) => (
                     <NotesCard
                       title={formatMonth(new Date(item.createdAt))}
                       item={item}
-                      onPress={() => selectNote(item.id)}
+                      // onPress={() => selectNote(item.id)}
                       description="This is it oh"
                       data={[]}
+                      reload={reload}
                     />
                   )}
                 />

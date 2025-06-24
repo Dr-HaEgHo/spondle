@@ -6,6 +6,8 @@ import {
   ScrollView,
   Image,
   FlatList,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -27,8 +29,9 @@ import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
 import { DropdownPush } from "@/components/tools/chores/DropDownPush";
 import { GlobalContext } from "@/context/context";
-import { addMeals } from "@/constants/toolService";
+import { addMeals, getFolders } from "@/constants/toolService";
 import Toast from "react-native-toast-message";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 
@@ -39,30 +42,46 @@ const NewChore: React.FC = () => {
   const [link, setLink] = useState<string>("");
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
+  const { setMeals } = useToolStore();
+
   const { folderId } = useContext(GlobalContext);
 
-  const handleSubmit = async() => {
+  const fetchMeals = async () => {
+    console.log("WE ARE LOADING")
+    try {
+      const res = await getFolders("MEAL_BOARD");
+      if (res) {
+        console.log("GET MEAL_PLAN FOLDERS SUCCESS::::::", res);
+        setMeals(res.folders);
+      }
+    } catch (err: any) {
+      console.log("GET MEAL_PLAN FOLDERS ERROR::::::", err.message);
+    }
+  };
+
+  const handleSubmit = async () => {
     setLoading(true);
     const data = {
       folderId: folderId === null ? "" : folderId,
       name: mealName,
       category: category,
-      weekDay: day, 
+      weekDay: day,
       link: link,
     };
     console.log("meal data::::::", data);
     try {
       const res = await addMeals(data);
-      if(res){
+      if (res) {
         console.log("ADDED MEAL SUCCESS::::::", res);
         setMealName("");
         setCategory("");
         setDay("");
         setLink("");
+        fetchMeals();
         Toast.show({
           type: "success",
-          text1: "Meal Added"
-        })
+          text1: "Meal Added",
+        });
         router.back();
       }
       setLoading(false);
@@ -75,7 +94,7 @@ const NewChore: React.FC = () => {
       });
       setLoading(false);
     }
-  }; 
+  };
 
   useEffect(() => {
     if (category !== "" && mealName !== "" && day !== "" && loading === false) {
@@ -114,7 +133,7 @@ const NewChore: React.FC = () => {
               />
               <View style={{ paddingLeft: 0 }}>
                 <Text style={{ fontSize: 14, fontWeight: 600 }}>
-                  Add a meal 
+                  Add a meal
                   {/* {`to ${folderId}`} */}
                 </Text>
               </View>
@@ -125,66 +144,67 @@ const NewChore: React.FC = () => {
       />
 
       {/* Existing return structure here */}
-      <View style={styles.container}>
-        <View style={styles.contain}>
-          <View style={styles.form}>
-
-            <DropdownPush
-              label="Category"
-              placeholder="Breakfast"
-              value={category}
-              onSelect={setCategory}
-              options={cateoryOptions}
-            />
-            <Input
-              label="Name of meal"
-              placeholder="Omlete and toasts"
-              value={mealName}
-              onChangeText={setMealName}
-            />
-            <DropdownPush
-              label="Day of the week"
-              placeholder="Select"
-              value={day}
-              onSelect={setDay} 
-              options={weekDays}
-            />
-            <Input 
-              label="Meal recipe link (Optional)"
-              placeholder="Omlete and toasts"
-              value={link}
-              onChangeText={setLink}
-            />
-          </View>
-          <View style={styles.buttons}>
-            <Button
-              title={loading ? "Saving" : "Save"}
-              fullWidth={false}
-              variant="primary"
-              onPress={() => handleSubmit()}
-              disabled={!formButtonDisabled}
-              buttonStyle={{
-                backgroundColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            />
-            <Button
-              title="Cancel"
-              fullWidth={false}
-              disabled={formButtonDisabled}
-              onPress={() => router.back()}
-              variant="outline"
-              textStyle={{
-                color: Colors["light"].chorePurple,
-              }}
-              buttonStyle={{
-                borderColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            /> 
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+        <View style={styles.container}>
+          <View style={styles.contain}>
+            <View style={styles.form}>
+              <DropdownPush
+                label="Category"
+                placeholder="Breakfast"
+                value={category}
+                onSelect={setCategory}
+                options={cateoryOptions}
+              />
+              <Input
+                label="Name of meal"
+                placeholder="Omlete and toasts"
+                value={mealName}
+                onChangeText={setMealName}
+              />
+              <DropdownPush
+                label="Day of the week"
+                placeholder="Select"
+                value={day}
+                onSelect={setDay}
+                options={weekDays}
+              />
+              <Input
+                label="Meal recipe link (Optional)"
+                placeholder="Omlete and toasts"
+                value={link}
+                onChangeText={setLink}
+              />
+            </View>
+            <View style={styles.buttons}>
+              <Button
+                title={loading ? "Saving" : "Save"}
+                fullWidth={false}
+                variant="primary"
+                onPress={() => handleSubmit()}
+                disabled={!formButtonDisabled}
+                buttonStyle={{
+                  backgroundColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+              <Button
+                title="Cancel"
+                fullWidth={false}
+                disabled={formButtonDisabled}
+                onPress={() => router.back()}
+                variant="outline"
+                textStyle={{
+                  color: Colors["light"].chorePurple,
+                }}
+                buttonStyle={{
+                  borderColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </TouchableWithoutFeedback>
     </>
   );
 };

@@ -100,7 +100,7 @@ const NewPassword = () => {
     }
   }, [values, errors, loading]);
 
-  return (
+  return ( 
     <>
       <Stack.Screen
         options={{

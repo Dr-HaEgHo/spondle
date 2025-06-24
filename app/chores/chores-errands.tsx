@@ -118,7 +118,7 @@ const ChoresErrands: React.FC = () => {
 
         <View style={styles.contain}>
           <View>
-            <ThemedText style={styles.headerText}> Chores & Errands</ThemedText>
+            <ThemedText style={styles.headerText}> Chore board</ThemedText>
             <ThemedText style={styles.headerSubtext}> Manage your home chores and errands</ThemedText>
           </View>
 

@@ -22,6 +22,7 @@ interface CardProps {
   item: any;
   title?: string;
   array?: number;
+  reload?: boolean;
   onPress: () => void;
 }
 
@@ -30,6 +31,7 @@ const StockCard: React.FC<CardProps> = ({
   item,
   title,
   array = 4,
+  reload,
   onPress,
 }) => {
   const { folderId, setFolderId } = useContext(GlobalContext);
@@ -58,17 +60,23 @@ const StockCard: React.FC<CardProps> = ({
   const setIdAndRoute = (item: any) => {
     setFolderId(item.id);
     setStockDetails(item);
-    console.log("STOCK ITEM TO BE PUSHED::::::", item)
-    router.push('/chores/stock-details');
-  }
+    console.log("STOCK ITEM TO BE PUSHED::::::", item);
+    router.push("/chores/stock-details");
+  };
 
   useEffect(() => {
     getAllStock();
   }, []);
 
+  useEffect(() => {
+    if (reload === true) {
+      getAllStock();
+    }
+  }, [reload]);
+
   return (
     <View style={styles.container}>
-      { title && <Text style={styles.date}>{title}</Text>}
+      {title && <Text style={styles.date}>{title}</Text>}
 
       {/* DETAILS WRAPPER */}
       {loading ? (
@@ -77,7 +85,11 @@ const StockCard: React.FC<CardProps> = ({
         <View></View>
       ) : (
         list.map((item: any, idx: number) => (
-          <TouchableOpacity onPress={() => setIdAndRoute(item)}  key={idx} style={styles.detailWrapper}>
+          <TouchableOpacity
+            onPress={() => setIdAndRoute(item)}
+            key={idx}
+            style={styles.detailWrapper}
+          >
             {/* DETAILS */}
             <View style={styles.detail}>
               <Text style={styles.title}>{item.name}</Text>
@@ -87,7 +99,9 @@ const StockCard: React.FC<CardProps> = ({
                 </Text>
               )}
               <View style={styles.timeWrapper}>
-                <Text style={styles.time}>{item.quantity} {item.metric}(s)</Text>
+                <Text style={styles.time}>
+                  {item.quantity} {item.metric}(s)
+                </Text>
               </View>
             </View>
           </TouchableOpacity>

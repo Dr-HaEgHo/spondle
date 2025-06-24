@@ -3,7 +3,6 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
   Image,
   FlatList,
   ActivityIndicator,
@@ -12,19 +11,16 @@ import {
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores, stockCount } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
-import ScheduleCard from "@/components/tools/chores/ScheduleCard";
-import EmptyChore from "@/components/tools/chores/EmptyChore";
 import { FontAwesome6 } from "@expo/vector-icons";
 import StockCard from "@/components/tools/chores/StockCard";
 import { getFolders, getStock } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { formatMonth } from "@/constants/functions";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/icons/meal-planning.png");
 
@@ -32,9 +28,9 @@ const HomeStock: React.FC = () => {
   const { setFolderId } = useContext(GlobalContext);
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [stock, setStock] = useState<any[] | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [count, setCount] = useState<any[] | null>(null);
+  const [reload, setReload ] = useState<boolean>(false); 
+  const { stock, setStock, count, setCount} = useToolStore();
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -85,6 +81,16 @@ const HomeStock: React.FC = () => {
     fetchStocks();
     fetchFolders();
   }, []);
+
+  useEffect(() => {
+    setReload(true);
+
+    const timeout = setTimeout(() => {
+      setReload(false);
+    }, 2000);
+
+    return () => clearTimeout(timeout); // cleanup timeout if `chores` changes again
+  }, [stock]);
 
   return (
     <>
@@ -256,6 +262,7 @@ const HomeStock: React.FC = () => {
                     <StockCard
                       title={formatMonth(new Date(item.createdAt))}
                       item={item}
+                      reload={reload}
                       onPress={() => {
                         router.push("tools/chores/stock-details");
                       }}

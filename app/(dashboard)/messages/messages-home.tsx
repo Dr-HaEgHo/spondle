@@ -284,14 +284,14 @@ const MessagesHome = () => {
       {cat === "Chat" && rooms !== null && (
         <FlatList
           showsVerticalScrollIndicator={false}
-          data={LIST_DATA}
+          data={rooms}
           keyExtractor={(itemm, idx: any) => idx}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
           renderItem={({ item }:{item: any}) => (
             <View>
-              {( /*item.room.type === "Messages"  || */ item.tag === "Messages") && (
+              {( item.room.type === "CHAT") && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>

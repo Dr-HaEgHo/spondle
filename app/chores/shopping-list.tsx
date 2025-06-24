@@ -30,18 +30,20 @@ const ShoppingList: React.FC = () => {
   const { setFolderId } = useContext(GlobalContext);
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<any[] | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [reload, setReload] = useState<boolean>(false);
+
+  const { shoppingList, setShoppingList } = useToolStore();
 
   const handleFetchData = async () => {
     const payload = {};
     try {
       const res = await getShoppingList();
       if (res) {
-        console.log("SHOPPING_LIST_SUCCESS::::::", res.data.shoppingLists[0])
-        setList(res.data.shoppingLists);
-      } 
-    } catch (err: any) {} 
+        console.log("SHOPPING_LIST_SUCCESS::::::", res.data.shoppingLists[0]);
+        setShoppingList(res.data.shoppingLists);
+      }
+    } catch (err: any) {}
   };
 
   const onRefresh = useCallback(async () => {
@@ -60,6 +62,17 @@ const ShoppingList: React.FC = () => {
   useEffect(() => {
     handleFetchData();
   }, []);
+
+  useEffect(() => {
+    setReload(true);
+
+    const timeout = setTimeout(() => {
+      setReload(false);
+    }, 2000);
+
+    return () => clearTimeout(timeout); // cleanup timeout if `chores` changes again
+  }, [chores]);
+
   return (
     <>
       <Stack.Screen
@@ -101,7 +114,7 @@ const ShoppingList: React.FC = () => {
       {/* Existing return structure here */}
       {loading ? (
         <ActivityIndicator />
-      ) : list === null || !list.length ? (
+      ) : shoppingList === null || !shoppingList.length ? (
         <EmptyShoppingList
           containerStyles={{
             padding: 24,
@@ -122,7 +135,6 @@ const ShoppingList: React.FC = () => {
               paddingVertical: 18,
               paddingHorizontal: 10,
               borderRadius: 16,
-              marginTop: 14,
               justifyContent: "flex-start",
             }}
             textStyle={{
@@ -187,35 +199,37 @@ const ShoppingList: React.FC = () => {
               />
             </View>
 
-
             <View style={styles.container}>
               <FlatList
                 showsVerticalScrollIndicator={false}
-                data={list}
-                numColumns={1} 
+                data={shoppingList}
+                numColumns={1}
                 style={{
                   paddingVertical: 24,
                   // backgroundColor:"orange",
-                  flex: 1, 
+                  flex: 1,
                   marginBottom: 10,
                 }}
                 refreshControl={
-                  <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                  <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                  />
                 }
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ShoppingCard item={item} />}
+                renderItem={({ item }) => (
+                  <ShoppingCard reload={reload} item={item} />
+                )}
               />
             </View>
-
-
           </View>
         </View>
       )}
     </>
   );
-}; 
+};
 
 const styles = StyleSheet.create({
   container: {

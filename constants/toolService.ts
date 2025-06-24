@@ -283,7 +283,7 @@ export const updateNote = async (payload: addNotesPayload, id: string) => {
 
 export const getNotes = async (id: string) => {
   try {
-    const response = await axiosInstance.get(`/notes`, {
+    const response = await axiosInstance.get(`/notes/${id}`, {
       params: {
         folderId: id
       }

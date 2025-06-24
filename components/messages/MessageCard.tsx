@@ -14,10 +14,13 @@ type ListItem = {
 };
 
 interface Props {
-  item: ListItem;
+  item: any;
 }
 
 const MessageCard: React.FC<Props> = ({ item }) => {
+
+  console.log("THIS IS THE MESSAGE OBJECT:::::", item)
+
   return (
     <View style={msgStyles.container}>
       <View style={msgStyles.imageView}>
@@ -29,11 +32,11 @@ const MessageCard: React.FC<Props> = ({ item }) => {
       <View style={msgStyles.content}>
         {/* Tag and Timestamp Row */}
 
-        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <View>
+        <View style={{ flexDirection: "row", flex:1, justifyContent: "space-between" }}>
+          <View style={{ width: "90%" }}>
             {/* Title */}
             <Text style={msgStyles.title} numberOfLines={2} ellipsizeMode="tail">
-              {item.title}
+              {item?.room?.name}
             </Text>
 
             {/* Subtitle */}
@@ -42,13 +45,13 @@ const MessageCard: React.FC<Props> = ({ item }) => {
               numberOfLines={1}
               ellipsizeMode="tail"
             >
-              {item.subtitle}
+              {item?.latestMessage?.content}
             </Text>
           </View>
           <View style={msgStyles.headerRow}>
             <Text style={msgStyles.timestamp}>{item.timestamp}</Text>
             {/* Unread badge */}
-            {item.unreadCount !== undefined && (
+            {item.unreadCount === undefined || item.unreadCount === null || item.unreadCount === 0 || item.unreadCount === "0" ? (<></>) : (
               <View style={msgStyles.badge}>
                 <Text style={msgStyles.badgeText}>{item.unreadCount}</Text>
               </View>
@@ -135,6 +138,7 @@ export const msgStyles = StyleSheet.create({
     fontWeight: "700",
     color: "#1C1C1E",
     lineHeight: 24,
+    
   },
   subtitle: {
     fontSize: 14,

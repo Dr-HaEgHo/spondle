@@ -1,5 +1,9 @@
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { NotificationModal } from "@/components/ui/NotificationModal";
 import { Colors } from "@/constants/Colors";
-import React from "react";
+import { useToolStore } from "@/store/tools";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -12,7 +16,7 @@ import {
 export type CellData = {
   text: string;
   link?: string;
-}; 
+};
 
 type MealPlannerTableProps = {
   days?: string[];
@@ -28,59 +32,110 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
   data = {},
   cellHeight = 50,
   onCellPress,
-}) => { 
-  
+}) => {
+  const { mealDetails, setMealDetails } = useToolStore();
+  const [openMealDetails, setOpenMealDetails] = useState<boolean>(false);
+  const handleOpenLink = (recipeLink: string) => {
+    Linking.openURL(recipeLink);
+  };
+
   return (
-    <View style={styles.container}>
-      {/* Header Row */}
-      <View style={styles.headerRow}>
-        <View style={styles.firstColumnHeader} />
-        {meals.map((meal) => (
-          <View key={meal} style={styles.headerCell}>
-            <Text style={styles.headerText}>{meal}</Text>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.rowWrapper}>
-        {/* Body Rows */}
-        {days.map((day) => (
-          <View key={day} style={styles.row}>
-            {/* Day Label */}
-            <View style={styles.dayCell}>
-              <Text style={styles.dayText}>{day}</Text>
+    <>
+      <View style={styles.container}>
+        {/* Header Row */}
+        <View style={styles.headerRow}>
+          <View style={styles.firstColumnHeader} />
+          {meals.map((meal) => (
+            <View key={meal} style={styles.headerCell}>
+              <Text style={styles.headerText}>{meal}</Text>
             </View>
+          ))}
+        </View>
 
-            {/* Meal Cells */}
-            {meals.map((meal) => {
-              const cellData = data?.[day]?.[meal];
-              return (
-                <TouchableOpacity
-                  key={meal}
-                  style={[styles.cell, { height: cellHeight }]}
-                  onPress={() =>
-                    onCellPress?.(day, meal, cellData ?? { text: "" })
-                  }
-                >
-                  {cellData?.text || cellData?.link ? (
-                    <View style={styles.card}>
-                      <Text style={[styles.cellText]}>
-                        {cellData?.text || ""}
-                      </Text>
-                      <Text style={[cellData?.link && styles.link]}>
-                        {cellData?.link || ""}
-                      </Text>
-                    </View>
-                  ) : (
-                    ""
-                  )}
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        ))}
+        <View style={styles.rowWrapper}>
+          {/* Body Rows */}
+          {days.map((day) => (
+            <View key={day} style={styles.row}>
+              {/* Day Label */}
+              <View style={styles.dayCell}>
+                <Text style={styles.dayText}>{day}</Text>
+              </View>
+
+              {/* Meal Cells */}
+              {meals.map((meal) => {
+                const cellData = data?.[day]?.[meal];
+                return (
+                  <TouchableOpacity
+                    key={meal}
+                    style={[styles.cell, { height: cellHeight }]}
+                    onPress={() => {
+                      onCellPress?.(day, meal, cellData ?? { text: "" });
+                      setOpenMealDetails(true);
+                      setMealDetails(cellData);
+                    }}
+                  >
+                    {cellData?.text || cellData?.link ? (
+                      <View style={styles.card}>
+                        <Text style={[styles.cellText]}>
+                          {cellData?.text || ""}
+                        </Text>
+                        <Text style={[cellData?.link && styles.link]}>
+                          {cellData?.link || ""}
+                        </Text>
+                      </View>
+                    ) : (
+                      ""
+                    )}
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          ))}
+        </View>
       </View>
-    </View>
+
+      <NotificationModal
+        title="Meal Details"
+        titleStyles={{
+          textAlign: "left",
+        }}
+        // subtitle="Enable Push Notification"
+        visible={openMealDetails}
+        onClose={() => setOpenMealDetails(false)}
+        onEnable={() => {
+          setOpenMealDetails(false);
+          // handle permission logic here
+        }}
+        setClose={setOpenMealDetails}
+        actionStyles={{
+          flexDirection: "column",
+          paddingHorizontal: 18,
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          {mealDetails !== null && <View style={styles.modalContent}>
+            <Text style={styles.headerTitle}>Meal Name</Text>
+            <Text style={styles.title}>{mealDetails?.text}</Text>
+            <Text style={styles.headerLink2}>Link</Text>
+            <TouchableOpacity onPress={() => handleOpenLink(mealDetails?.link)}>
+              <Text style={styles.link2}>{mealDetails?.link}</Text>
+            </TouchableOpacity>
+            
+          </View>}
+
+          {/* <Text>
+            HI
+            {mealDetails.text}
+          </Text> */}
+        </View>
+      </NotificationModal>
+    </>
   );
 };
 
@@ -159,5 +214,52 @@ const styles = StyleSheet.create({
   link: {
     fontSize: 6,
     color: Colors["light"].purpleLight6,
+  },
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContent: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    alignItems: "center",
+    elevation: 5,
+    marginTop: -20
+  },
+  headerTitle: {
+    fontSize: 14,
+    fontWeight: 600,
+    marginBottom: 4,
+    textAlign: "center",
+  },
+  title: {
+    fontSize: 14,
+    fontWeight: 400,
+    marginBottom: 16,
+    textAlign: "center",
+  },
+  headerLink2: {
+    fontSize: 14,
+    fontWeight: 600,
+    marginBottom: 4,
+    textAlign: "center",
+  },
+  link2: {
+    color: "#1E90FF",
+    fontSize: 12,
+    marginBottom: 20,
+    textDecorationLine: "underline",
+  },
+  closeBtn: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    backgroundColor: "#ccc",
+    borderRadius: 6,
+  },
+  closeText: {
+    fontWeight: "600",
+    color: "#333",
   },
 });

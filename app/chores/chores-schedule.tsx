@@ -12,25 +12,26 @@ import {
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
 import ScheduleCard from "@/components/tools/chores/ScheduleCard";
 import EmptyChore from "@/components/tools/chores/EmptyChore";
-import { getChores, getFolders } from "@/constants/toolService";
+import { getChores } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/icons/calendar-chore.png");
 
 const ChoreSchedule: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [chores, setChores] = useState<any[] | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  // const [chores, setChores] = useState<any[] | null>(null);
   const { setFolderId } = useContext(GlobalContext);
   const [refreshing, setRefreshing] = useState(false);
+  const [reload, setReload] = useState<boolean>(false);
+
+  const { chores, setChores } = useToolStore();
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -47,23 +48,38 @@ const ChoreSchedule: React.FC = () => {
   const fetchFolders = async () => {
     try {
       // const res = await getFolders("CHORES");
+      let formattedData: any[] | null = null;
       const res = await getChores();
       if (res) {
-        console.log("GET CHORE FOLDERS SUCCESS::::::", res.data.currentWeekChores[0]);
-        const formattedData = [
-          { title: "This Week", chores: res.data.currentWeekChores },
-          { title: "Upcoming", chores: res.data.upcomingChores },
-        ];
+        // console.log("GET CHORE FOLDERS SUCCESS::::::", res.data.currentWeekChores[0]);
+        if (res.data.currentWeekChores.length) {
+          formattedData = [
+            { title: "This Week", chores: res.data.currentWeekChores },
+            { title: "Upcoming", chores: res.data.upcomingChores },
+          ];
+        }
         setChores(formattedData);
+        setLoading(false);
       }
     } catch (err: any) {
       // console.log("GET CHORE FOLDERS ERROR::::::", err.message);
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchFolders();
   }, []);
+
+  useEffect(() => {
+    setReload(true);
+
+    const timeout = setTimeout(() => {
+      setReload(false);
+    }, 2000);
+
+    return () => clearTimeout(timeout); // cleanup timeout if `chores` changes again
+  }, [chores]);
 
   return (
     <>
@@ -165,7 +181,7 @@ const ChoreSchedule: React.FC = () => {
               <View>
                 <ThemedText style={styles.headerText}>
                   {" "}
-                  Weekly chores schedule
+                  Chores schedule
                 </ThemedText>
                 <ThemedText style={styles.headerSubtext}>
                   You’ll see your weekly chores history here.
@@ -209,7 +225,9 @@ const ChoreSchedule: React.FC = () => {
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }) => <ScheduleCard item={item} />}
+                renderItem={({ item }) => (
+                  <ScheduleCard reload={reload} item={item} />
+                )}
               />
             </View>
           </View>

@@ -3,23 +3,12 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
-  Image,
-  FlatList,
-  ActivityIndicator,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
 import { useContext, useEffect, useRef, useState } from "react";
-import { ThemedText } from "@/components/ThemedText";
-import { chores, shopList } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Button } from "@/components/ui/Button";
-import ScheduleCard from "@/components/tools/chores/ScheduleCard";
-import EmptyChore from "@/components/tools/chores/EmptyChore";
-import ShoppingCard from "@/components/tools/chores/ShoppingCard";
 import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
@@ -30,13 +19,14 @@ import { GlobalContext } from "@/context/context";
 import { getMeals } from "@/constants/toolService";
 import { mapMeals, MappedMeals } from "@/constants/functions";
 
-const image = require("@/assets/icons/shopping-list.png");
 
 const MealPlanning: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [list, setList] = useState<MappedMeals | null>(null);
   const [open, setOpen] = useState<boolean>(false);
+  const [ openMealDetails, setOpenMealDetails] = useState<boolean>(false)
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
+  const { meals, mealDetails, setMealDetails } = useToolStore();
   const { folderId, setFolderId } = useContext(GlobalContext);
 
   const fetchMeal = async () => {
@@ -51,15 +41,25 @@ const MealPlanning: React.FC = () => {
       console.log("SET OF MEAL TABLE ERROR:::::", err);
     };
   }; 
-
+ 
   const handlePress = () => { 
     console.log("BUTTON PRESS WORKING");
     router.push("/chores/new-meal");
   }; 
 
   useEffect(() => {
+    console.log("WE DON DEY LOAD FOR HERE OH")
     fetchMeal();
-  }, []);
+  }, [meals]);
+
+
+
+  //   useEffect(() => {
+  //   if (reload === true) {
+  //     fetchLists(item.id);
+  //   }
+  // }, [reload]);
+
 
   return ( 
     <>
@@ -231,6 +231,77 @@ const MealPlanning: React.FC = () => {
           />
         </View>
       </NotificationModal>
+      <NotificationModal
+        title="Rename Template"
+        titleStyles={{
+          textAlign: "left",
+        }}
+        // subtitle="Enable Push Notification"
+        visible={openMealDetails}
+        onClose={() => setOpenMealDetails(false)}
+        onEnable={() => {
+          setOpenMealDetails(false);
+          // handle permission logic here
+        }}
+        setClose={setOpenMealDetails}
+        actionStyles={{
+          flexDirection: "column",
+          paddingHorizontal: 18,
+        }}
+      >
+        <View>
+          <Input
+            label="Template Name"
+            // onChangeText={(value) => setRole(value)}
+            labelStyle={{
+              fontWeight: 500,
+              fontSize: 12,
+            }}
+            containerStyle={{
+              marginBottom: 26,
+              marginTop: -6,
+            }}
+            placeholder=""
+          />
+        </View>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Button
+            title={loading ? "Saving..." : "Save"}
+            buttonStyle={{
+              width: "48%",
+              alignSelf: "center",
+              backgroundColor: Colors["light"].chorePurple,
+            }}
+            disabled={!formButtonDisabled}
+            onPress={() => {
+              // addNewRole();
+              setOpenMealDetails(false);
+            }}
+          />
+          <Button
+            title="Cancel"
+            variant="outline"
+            buttonStyle={{
+              width: "48%",
+              alignSelf: "center",
+              borderColor: Colors["light"].chorePurple,
+            }}
+            textStyle={{
+              color: Colors["light"].chorePurple,
+            }}
+            onPress={() => {
+              setOpenMealDetails(false);
+              // router.push("/(auth)/signup/interest-topic");
+            }}
+          />
+        </View>
+      </NotificationModal> 
     </>
   );
 };

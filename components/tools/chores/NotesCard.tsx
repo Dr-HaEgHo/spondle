@@ -1,8 +1,18 @@
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import { Colors } from "@/constants/Colors";
 import { array } from "yup";
 import { useEffect, useState } from "react";
 import { getNotes } from "@/constants/toolService";
+import { formatDate, formatTime } from "@/constants/functions";
+import { router } from "expo-router";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -11,19 +21,24 @@ interface CardProps {
   description?: string;
   item: any;
   data: any;
-  onPress: () => void;
+  onPress?: () => void;
   title: string;
+  reload: boolean;
 }
 
 const NotesCard: React.FC<CardProps> = ({
   description,
   data = [],
-  onPress,
+  // onPress,
   item,
   title,
+  reload,
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [list, setList] = useState<any[] | null>(null);
+
+  const { note, setNote } = useToolStore();
+  // const
 
   const fetchNotes = async () => {
     // if (folderId === null) return;
@@ -32,8 +47,12 @@ const NotesCard: React.FC<CardProps> = ({
     try {
       const res = await getNotes(item.id);
       if (res) {
-        console.log("DATA OF NOTES FOLDERS::::::", res);
-        // setList(res);
+        console.log("DATA OF NOTES FOLDERS::::::", res.data.notes[0]);
+        const sortedData = res.data.notes.sort(
+          (a: any, b: any) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+        setList(sortedData);
       }
       setLoading(false);
     } catch (err: any) {
@@ -42,35 +61,59 @@ const NotesCard: React.FC<CardProps> = ({
     }
   };
 
+  const selectNote = (item: any) => {
+    // setFolderId(id);
+    setNote(item);
+    console.log("SET NOTE:::::", note);
+    router.push("chores/write-note");
+  };
+
   useEffect(() => {
     fetchNotes();
   }, []);
 
+  useEffect(() => {
+    if (reload === true) {
+      fetchNotes();
+    }
+  }, [reload]);
+
   return (
     <View style={styles.container}>
       <Text style={styles.date}>April 2025</Text>
+      {loading && <ActivityIndicator />}
 
       {/* DETAILS WRAPPER */}
-      {data?.map((item: any, idx: number) => (
-        <TouchableOpacity
-          onPress={() => onPress()}
-          key={idx}
-          style={styles.detailWrapper}
-        >
-          {/* DETAILS */}
-          <View style={styles.detail}>
-            <Text style={styles.title}>Hello There</Text>
-            <Text style={styles.time}>
-              Finally stumbled on something i thing will really help us.
-            </Text>
-            <View style={styles.timeWrapper}>
-              <Text style={styles.time}>10th April, 2025</Text>
-              <View style={styles.dot}></View>
-              <Text style={styles.time}>10:00 am</Text>
+      {list === null ? (
+        <></>
+      ) : (
+        list?.map((item: any, idx: number) => (
+          <TouchableOpacity
+            onPress={() => {
+              selectNote(item);
+            }}
+            key={idx}
+            style={styles.detailWrapper}
+          >
+            {/* DETAILS */}
+            <View style={styles.detail}>
+              <Text style={styles.title}>{item.title}</Text>
+              <Text style={styles.time}>
+                {item.body === " " ? "No Note" : item.body}
+              </Text>
+              <View style={styles.timeWrapper}>
+                <Text style={styles.time}>
+                  {formatDate(new Date(item.createdAt))}
+                </Text>
+                <View style={styles.dot}></View>
+                <Text style={styles.time}>
+                  {formatTime(new Date(item.createdAt))}
+                </Text>
+              </View>
             </View>
-          </View>
-        </TouchableOpacity>
-      ))}
+          </TouchableOpacity>
+        ))
+      )}
     </View>
   );
 };

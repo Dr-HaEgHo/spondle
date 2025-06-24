@@ -223,7 +223,7 @@ const Signin = () => {
                 </View>
 
                 <View style={s.cta}>
-                  <ThemedText style={s.question}>New to ParentCo?</ThemedText>
+                  <ThemedText style={s.question}>New to Spondle?</ThemedText>
                   <TouchableOpacity
                     onPress={() => {
                       router.replace("/(auth)/signup/signup");

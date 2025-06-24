@@ -22,31 +22,34 @@ import EmptyChore from "@/components/tools/chores/EmptyChore";
 import { getFolders, getMeals } from "@/constants/toolService";
 import { MealPlanTableCard } from "@/components/tools/chores/MealPlanTableCard";
 import { GlobalContext } from "@/context/context";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/icons/meal-planning.png");
 
-const MealBoard: React.FC = () => { 
+const MealBoard: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const [meals, setMeals] = useState<any[] | null>(null);
+  const [reload, setReload] = useState<boolean>(false);
   const { setFolderId } = useContext(GlobalContext);
 
-  const handlePress = (item: any) => { 
+  const { meals, setMeals} = useToolStore();
+
+  const handlePress = (item: any) => {
     console.log("BUTTON PRESS WORKING");
     setFolderId(item.id);
-    router.push('/chores/meal-planning')
+    router.push("/chores/meal-planning");
   };
 
   const nullIdAndRoute = () => {
     setFolderId(null);
     router.push("chores/new-meal");
-  }
+  };
   const fetchFolders = async () => {
     try {
       const res = await getFolders("MEAL_BOARD");
       if (res) {
         console.log("GET MEAL_PLAN FOLDERS SUCCESS::::::", res);
-        setMeals(res.folders)
+        setMeals(res.folders);
       }
     } catch (err: any) {
       console.log("GET MEAL_PLAN FOLDERS ERROR::::::", err.message);
@@ -57,6 +60,16 @@ const MealBoard: React.FC = () => {
     fetchFolders();
     // setMeals(["one", "two", "three", "Foir"]);
   }, []);
+
+  useEffect(() => {
+    setReload(true);
+
+    const timeout = setTimeout(() => {
+      setReload(false);
+    }, 2000);
+
+    return () => clearTimeout(timeout); // cleanup timeout if `chores` changes again
+  }, [chores]);
 
   return (
     <>
@@ -159,7 +172,7 @@ const MealBoard: React.FC = () => {
                 data={meals}
                 numColumns={2}
                 columnWrapperStyle={{
-                  justifyContent: "space-between"
+                  justifyContent: "space-between",
                 }}
                 style={{
                   paddingVertical: 24,
@@ -170,8 +183,8 @@ const MealBoard: React.FC = () => {
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
-                renderItem={({ item }: {item: any}) => (
-                  <MealPlanTableCard onPress={() => handlePress(item)} />
+                renderItem={({ item }: { item: any }) => (
+                  <MealPlanTableCard data={item} onPress={() => handlePress(item)} />
                 )}
               />
             </View>

@@ -6,6 +6,8 @@ import {
   ScrollView,
   Image,
   FlatList,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -20,9 +22,10 @@ import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
 import { Button } from "@/components/ui/Button";
 import { DropdownPush } from "@/components/tools/chores/DropDownPush";
 import ToggleSwitch from "@/components/profile/ToggleSwitch";
-import { addStock } from "@/constants/toolService";
+import { addStock, getFolders, getStock } from "@/constants/toolService";
 import { QuantityInput } from "@/components/tools/chores/QuantityInput";
 import { NotificationModal } from "@/components/ui/NotificationModal";
+import { useToolStore } from "@/store/tools";
 
 const image = require("@/assets/images/chores.png");
 
@@ -37,11 +40,46 @@ const NewStock: React.FC = () => {
   const [metricOpen, setMetricOpen] = useState<boolean>(false);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const { setStock, setCount } = useToolStore();
 
   const handleChange = (text: string) => {
     // Remove any non-digit characters
     const numericText = text.replace(/[^0-9]/g, "");
-    setQuantity(parseInt(numericText));
+    setQuantity(text === "" ? 0 : parseInt(numericText));
+  };
+
+  const fetchStock = async () => {
+    try {
+      const res = await getFolders("STOCKUP_LIST");
+      if (res) {
+        console.log("GET HOME STOCK FOLDERS SUCCESS::::::", res);
+        // setFolderId()
+        setStock(res.folders);
+      }
+    } catch (err: any) {
+      console.log("GET HOMESTOCK FOLDERS ERROR::::::", err);
+    }
+  };
+
+  const fetchStockCount = async () => {
+    try {
+      const res = await getStock();
+      if (res) {
+        console.log("GET HOME STOCK FOLDERS SUCCESS::::::", res);
+        const stockArray = [
+          { label: "Total Stock", point: "/stocks", count: res.total },
+          { label: "Low Stock", point: "/stocks/low", count: res.lowStock },
+          {
+            label: "Out of Stock",
+            point: "/stocks/out",
+            count: res.outOfStock,
+          },
+        ];
+        setCount(stockArray);
+      }
+    } catch (err: any) {
+      console.log("GET HOMESTOCK FOLDERS ERROR::::::", err);
+    }
   };
 
   const handleSubmit = async () => {
@@ -65,6 +103,8 @@ const NewStock: React.FC = () => {
         setQuantity(0);
         setReminder(true);
         setMetric("");
+        fetchStock();
+        fetchStockCount();
         console.log("HOME STOCK PAYLOAD SUCCESS::::::", data);
         router.back();
       }
@@ -121,90 +161,92 @@ const NewStock: React.FC = () => {
       />
 
       {/* Existing return structure here */}
-      <View style={styles.container}>
-        <View style={styles.contain}>
-          <View style={styles.form}>
-            <Input
-              label="Item Name"
-              value={name}
-              onChangeText={setName}
-              placeholder="Toilet Rolls"
-            />
-            <QuantityInput
-              // people={['1', '2', ]}
-              label="Quantity"
-              placeholder="1, 2 ,35, 1000..."
-              value={quantity.toString()}
-              setValue={(value) => handleChange(value)}
-              // onChangeText={handleChange}
-              onAdd={() => {
-                setMetricOpen(true);
-              }}
-              metric={metric}
-            />
-            <MultipleDateInput
-              label="How long will this product last"
-              startlabel="From"
-              endlabel="To"
-              startDate={startDate}
-              setStartDate={setStartDate}
-              endDate={endDate}
-              setEndDate={setEndDate}
-            />
-            <ToggleSwitch
-              label="Reminder on low stock"
-              containerStyle={{
-                padding: 0,
-                // paddingVertical: 0,
-                backgroundColor: Colors["light"].background,
-                borderBottomWidth: 0,
-              }}
-              textStyle={{
-                color: Colors["light"].neutral700,
-                fontSize: 15,
-                fontWeight: 600,
-              }}
-              trackColorOn={Colors["light"].purple}
-              value={reminder}
-              onChange={(value) => {
-                setReminder(value);
-              }}
-            />
-            <DropdownPush
-              label="Set Reminder"
-              options={NotificationFrequencies}
-              value={freq}
-              onSelect={setFreq}
-            />
-          </View>
-          <View style={styles.buttons}>
-            <Button
-              title={loading ? "Saving" : "Save"}
-              fullWidth={false}
-              variant="primary"
-              onPress={() => handleSubmit()}
-              disabled={!formButtonDisabled}
-              buttonStyle={{
-                backgroundColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            />
-            <Button
-              title="Cancel"
-              fullWidth={false}
-              onPress={() => router.back()}
-              variant="outline"
-              textStyle={{
-                color: Colors["light"].chorePurple,
-              }}
-              buttonStyle={{
-                borderColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            />
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+        <View style={styles.container}>
+          <View style={styles.contain}>
+            <View style={styles.form}>
+              <Input
+                label="Item Name"
+                value={name}
+                onChangeText={setName}
+                placeholder="Toilet Rolls"
+              />
+              <QuantityInput
+                // people={['1', '2', ]}
+                label="Quantity"
+                placeholder="1, 2 ,35, 1000..."
+                value={quantity.toString()}
+                setValue={(value) => handleChange(value)}
+                // onChangeText={handleChange}
+                onAdd={() => {
+                  setMetricOpen(true);
+                }}
+                metric={metric}
+              />
+              <MultipleDateInput
+                label="How long will this product last"
+                startlabel="From"
+                endlabel="To"
+                startDate={startDate}
+                setStartDate={setStartDate}
+                endDate={endDate}
+                setEndDate={setEndDate}
+              />
+              <ToggleSwitch
+                label="Reminder on low stock"
+                containerStyle={{
+                  padding: 0,
+                  // paddingVertical: 0,
+                  backgroundColor: Colors["light"].background,
+                  borderBottomWidth: 0,
+                }}
+                textStyle={{
+                  color: Colors["light"].neutral700,
+                  fontSize: 15,
+                  fontWeight: 600,
+                }}
+                trackColorOn={Colors["light"].purple}
+                value={reminder}
+                onChange={(value) => {
+                  setReminder(value);
+                }}
+              />
+              <DropdownPush
+                label="Set Reminder"
+                options={NotificationFrequencies}
+                value={freq}
+                onSelect={setFreq}
+              />
+            </View>
+            <View style={styles.buttons}>
+              <Button
+                title={loading ? "Saving" : "Save"}
+                fullWidth={false}
+                variant="primary"
+                onPress={() => handleSubmit()}
+                disabled={!formButtonDisabled}
+                buttonStyle={{
+                  backgroundColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+              <Button
+                title="Cancel"
+                fullWidth={false}
+                onPress={() => router.back()}
+                variant="outline"
+                textStyle={{
+                  color: Colors["light"].chorePurple,
+                }}
+                buttonStyle={{
+                  borderColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </TouchableWithoutFeedback>
 
       <NotificationModal
         title="Add Metric"
@@ -233,17 +275,18 @@ const NewStock: React.FC = () => {
           {metricUnits &&
             metricUnits.map((item, idx: number) => (
               <TouchableOpacity
-              key={idx}
-              onPress={() => {
-                setMetric(item.value)
-                setMetricOpen(false)
-              }}
+                key={idx}
+                onPress={() => {
+                  setMetric(item.value);
+                  setMetricOpen(false);
+                }}
                 style={{
                   padding: 8,
                   backgroundColor: Colors["light"].softGray,
                   alignItems: "center",
                   borderRadius: 8,
-                }}>
+                }}
+              >
                 <Text>{item.label}</Text>
               </TouchableOpacity>
             ))}

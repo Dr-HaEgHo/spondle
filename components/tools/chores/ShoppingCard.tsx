@@ -14,6 +14,7 @@ import { useToolStore } from "@/store/tools";
 import { router } from "expo-router";
 import { getShoppingList, getShoppingListById } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
+import { reload } from "expo-router/build/global-state/routing";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -22,11 +23,13 @@ interface CheckBoxProps {
   checked: boolean;
   setChecked: Function;
   name: string;
-  id? :string
+  id?: string;
 }
 
 interface ShoppingCardProps {
   item: any;
+  reload: boolean;
+
   // setChecked: Function;
 }
 
@@ -75,7 +78,7 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
   );
 };
 
-const ShoppingCard: React.FC<ShoppingCardProps> = ({ item }) => {
+const ShoppingCard: React.FC<ShoppingCardProps> = ({ item, reload }) => {
   const [checked, setChecked] = useState<boolean>(false);
   const { setShopList } = useToolStore();
   const [listItems, setListItems] = useState<any[] | null>(null);
@@ -111,6 +114,12 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({ item }) => {
   useEffect(() => {
     fetchLists(item.id);
   }, []);
+
+  useEffect(() => {
+    if (reload === true) {
+      fetchLists(item.id);
+    }
+  }, [reload]);
 
   return (
     <TouchableOpacity onPress={() => handleOpenList()} style={styles.container}>

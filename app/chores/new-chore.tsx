@@ -3,9 +3,9 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
-  Image,
-  FlatList,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -21,15 +21,12 @@ import { Button } from "@/components/ui/Button";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import { useMessagesStore } from "@/store/messages";
 import { SelectableUserItem } from "@/components/tools/chores/SelectableUserItem";
-import { addChores } from "@/constants/toolService";
+import { addChores, getChores } from "@/constants/toolService";
 import {
   consolidateTimestamp,
-  formatDate,
   formatDateCons,
-  formatTime,
   formatTimeCons,
 } from "@/constants/functions";
-import { Global, People } from "iconsax-react-native";
 import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
@@ -37,7 +34,6 @@ import { useToolStore } from "@/store/tools";
 const image = require("@/assets/images/chores.png");
 
 const NewChore: React.FC = () => {
-
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [startTime, setStartTime] = useState(new Date());
@@ -54,6 +50,30 @@ const NewChore: React.FC = () => {
 
   const { familyMembers } = useMessagesStore();
   const { folderId } = useContext(GlobalContext);
+  const { setChores } = useToolStore();
+
+  const fetchChores = async () => {
+    try {
+      // const res = await getFolders("CHORES");
+      let formattedData: any[] | null = null;
+      const res = await getChores();
+      if (res) {
+        console.log(
+          "GET CHORE FOLDERS SUCCESS::::::",
+          res.data.currentWeekChores[0]
+        );
+        if (res.data.currentWeekChores.length) {
+          formattedData = [
+            { title: "This Week", chores: res.data.currentWeekChores },
+            { title: "Upcoming", chores: res.data.upcomingChores },
+          ];
+        }
+        setChores(formattedData);
+      }
+    } catch (err: any) {
+      // console.log("GET CHORE FOLDERS ERROR::::::", err.message);
+    }
+  };
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -76,6 +96,7 @@ const NewChore: React.FC = () => {
         setChoreName("");
         setAssignees([]);
         setFreq("");
+        fetchChores();
         router.back();
         Toast.show({
           type: "success",
@@ -94,7 +115,7 @@ const NewChore: React.FC = () => {
     }
   };
 
-  const doSth = () => {};
+  // const doSth = () => {};
 
   useEffect(() => {
     if (choreName !== "" && assignees.length && loading === false) {
@@ -159,71 +180,73 @@ const NewChore: React.FC = () => {
         <Text>I will press here: {folderId}</Text>
       </TouchableOpacity> */}
       {/* Existing return structure here */}
-      <View style={styles.container}>
-        <View style={styles.contain}>
-          <View style={styles.form}>
-            <Input
-              label="Chore Name"
-              value={choreName}
-              onChangeText={setChoreName}
-            />
-            <MultipleDateInput
-              label="Add Date"
-              startDate={startDate}
-              setStartDate={setStartDate}
-              endDate={endDate}
-              setEndDate={setEndDate}
-            />
-            <MultipleTimeInput
-              label="Add Time"
-              startTime={startTime}
-              setStartTime={setStartTime}
-              endTime={endTime}
-              setEndTime={setEndTime}
-            />
-            <AssignTask
-              people={assignees}
-              label="Assign Task"
-              onAdd={() => {
-                setOpenAdd(true);
-                setPeople(assignees);
-              }}
-            />
-            <Dropdown
-              label="Chore Frequency"
-              options={NotificationFrequencies}
-              value={freq}
-              onSelect={setFreq}
-            />
-          </View>
-          <View style={styles.buttons}>
-            <Button
-              title={loading ? "Saving" : "Save Changes"}
-              fullWidth={false}
-              variant="primary"
-              onPress={() => handleSubmit()}
-              disabled={!formButtonDisabled}
-              buttonStyle={{
-                backgroundColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            />
-            <Button
-              title="Cancel"
-              fullWidth={false}
-              onPress={() => router.back()}
-              variant="outline"
-              textStyle={{
-                color: Colors["light"].chorePurple,
-              }}
-              buttonStyle={{
-                borderColor: Colors["light"].chorePurple,
-                width: "48%",
-              }}
-            />
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} >
+        <View style={styles.container}>
+          <View style={styles.contain}>
+            <View style={styles.form}>
+              <Input
+                label="Chore Name"
+                value={choreName}
+                onChangeText={setChoreName}
+              />
+              <MultipleDateInput
+                label="Add Date"
+                startDate={startDate}
+                setStartDate={setStartDate}
+                endDate={endDate}
+                setEndDate={setEndDate}
+              />
+              <MultipleTimeInput
+                label="Add Time"
+                startTime={startTime}
+                setStartTime={setStartTime}
+                endTime={endTime}
+                setEndTime={setEndTime}
+              />
+              <AssignTask
+                people={assignees}
+                label="Assign Task"
+                onAdd={() => {
+                  setOpenAdd(true);
+                  setPeople(assignees);
+                }}
+              />
+              <Dropdown
+                label="Chore Frequency"
+                options={NotificationFrequencies}
+                value={freq}
+                onSelect={setFreq}
+              />
+            </View>
+            <View style={styles.buttons}>
+              <Button
+                title={loading ? "Saving" : "Save Changes"}
+                fullWidth={false}
+                variant="primary"
+                onPress={() => handleSubmit()}
+                disabled={!formButtonDisabled}
+                buttonStyle={{
+                  backgroundColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+              <Button
+                title="Cancel"
+                fullWidth={false}
+                onPress={() => router.back()}
+                variant="outline"
+                textStyle={{
+                  color: Colors["light"].chorePurple,
+                }}
+                buttonStyle={{
+                  borderColor: Colors["light"].chorePurple,
+                  width: "48%",
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </TouchableWithoutFeedback>
 
       <NotificationModal
         title="Assign Task"
