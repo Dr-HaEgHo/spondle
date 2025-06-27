@@ -1,7 +1,6 @@
 import React from "react";
 import {
   View,
-  Text,
   Modal,
   StyleSheet,
   TouchableOpacity,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { Image } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type NotificationModalProps = {
   visible: boolean;
@@ -44,8 +44,8 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
         <View style={styles.modal}>
           {image && image}
 
-          <Text style={[styles.title, titleStyles]}>{title}</Text>
-          <Text style={styles.subtitle}>{subtitle}</Text>
+          <ThemedText style={[styles.title, titleStyles]}>{title}</ThemedText>
+          {subtitle && <ThemedText style={styles.subtitle}>{subtitle}</ThemedText>}
 
           <View style={[styles.actions, actionStyles]}>{children}</View>
         </View>
@@ -98,14 +98,14 @@ const styles = StyleSheet.create({
     gap: 10
   },
   title: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "700",
     color: "black",
     textAlign: "center",
     marginBottom: 6,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 12,
     color: "#1D1D1D",
     textAlign: "center",
     marginBottom: 20,

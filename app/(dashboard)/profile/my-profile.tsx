@@ -40,7 +40,7 @@ const MyProfile = () => {
           action: "/profile/about-you", 
         },
         {
-          title: "About your family",
+          title: "About your household",
           icon: family,
           action: "/profile/about-family",
         },
@@ -50,15 +50,15 @@ const MyProfile = () => {
       section: "Subscription",
       items: [
         {
-          title: "SpondleBasic",
+          title: "Spondle Premium",
           icon: basic,
-          action: "/profile/basic",
-        },
-        {
-          title: "SpondlePremium",
-          icon: premium,
           action: "/profile/premium",
         },
+        // {
+        //   title: "SpondlePremium",
+        //   icon: premium,
+        //   action: "/profile/premium",
+        // },
       ],
     },
     {

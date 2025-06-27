@@ -262,13 +262,17 @@ const AboutYou = () => {
 
       <View style={styles.buttons}>
         <Button
-          title={loading ? "Saving" : "Save Changes"}
+          title={loading ? "Saving" : "Save changes"}
           disabled={!formButtonDisabled}
           onPress={() => handleSubmit()}
           fullWidth={false}
           variant="primary"
           buttonStyle={{
             width: "48%",
+            paddingHorizontal: 0,
+          }}
+          textStyle={{
+            fontSize: 14
           }}
         />
         <Button

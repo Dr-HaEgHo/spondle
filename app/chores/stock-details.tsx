@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -142,9 +141,9 @@ const StockDetails: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600 }}>
                   Home stock up list
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -276,7 +275,7 @@ const StockDetails: React.FC = () => {
                   alignItems: "center",
                   borderRadius: 8,
                 }}>
-                <Text>{item.label}</Text>
+                <ThemedText>{item.label}</ThemedText>
               </TouchableOpacity>
             ))}
         </ScrollView>

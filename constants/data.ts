@@ -120,14 +120,6 @@ export const tasks = [
 
 export const tools = [
   {
-    title: "Finance",
-    subtitle: "Schedule bills and track your expenses",
-    backgroundColor: "#FFECF4",       // light pink
-    accentColor: "#FB81B7",           // vibrant pink
-    icon: require("@/assets/images/finance.png"),
-    route: "finance/finance-home", 
-  },
-  {
     title: "Chore Board",
     subtitle: "Plan, assign and track chores",
     backgroundColor: "#EFE2FF",       // light purple
@@ -136,12 +128,12 @@ export const tools = [
     route: "chores/chores-errands", 
   },
   {
-    title: "Family Health",
-    subtitle: "Manage meds, appointments and emergency info",
-    backgroundColor: "#F1FEEE",       // mint green
-    accentColor: "#6FB062",           // green
-    icon: require("@/assets/images/health.png"),
-    route: "", 
+    title: "Finance",
+    subtitle: "Schedule bills and track your expenses",
+    backgroundColor: "#FFECF4",       // light pink
+    accentColor: "#FB81B7",           // vibrant pink
+    icon: require("@/assets/images/finance.png"),
+    route: "", // finance/finance-home
   },
   {
     title: "Baby Prep",
@@ -149,6 +141,14 @@ export const tools = [
     backgroundColor: "#FFE2F4",       // blush pink
     accentColor: "#C659B0",           // deep pink
     icon: require("@/assets/images/baby-prep.png"),
+    route: "", 
+  },
+  {
+    title: "Family Health",
+    subtitle: "Manage meds, appointments and emergency info",
+    backgroundColor: "#F1FEEE",       // mint green
+    accentColor: "#6FB062",           // green
+    icon: require("@/assets/images/health.png"),
     route: "", 
   },
   {
@@ -583,17 +583,17 @@ export const basicFeatures = [
 ];
 
 export const premiumFeatures = [
-  { id: 1, title: "Access to all prompt packs" },
-  { id: 2, title: "Access to journey's" },
-  { id: 3, title: "Access to all folders and can create new folders" },
-  { id: 4, title: "Access to tak manager" },
-  { id: 5, title: "Can create tasks from task manager into folders" },
-  { id: 6, title: "Can invite 5 other members of the household" },
-  { id: 7, title: "Access to in-folder personalization" },
-  { id: 8, title: "Calendar sync (up to 2)" },
-  { id: 9, title: "Access to basic AI Integration and AI-infused in prompts" },
-  { id: 10, title: "Access to basic social network (Circles without prompts)" },
-  { id: 11, title: "Access to form personalized circles with prompt." }
+  { id: 1, title: "Unlimited access to prompt library" },
+  { id: 2, title: "Unlimited tools folder + management" },
+  { id: 3, title: "Full sync + event creation/editing" },
+  { id: 4, title: "Enables calendar sync with google calendar" },
+  { id: 5, title: "In app messaging with all household members" },
+  { id: 6, title: "Invite up to 6 members per household" },
+  { id: 7, title: "Priority support & early feature access" },
+  { id: 8, title: "AI assistant enabled (Coming soon)" },
+  // { id: 9, title: "Access to basic AI Integration and AI-infused in prompts" },
+  // { id: 10, title: "Access to basic social network (Circles without prompts)" },
+  // { id: 11, title: "Access to form personalized circles with prompt." }
 ];
 
 export const userProfiles = [

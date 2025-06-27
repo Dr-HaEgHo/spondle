@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -150,9 +149,9 @@ const NewStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Home stock up list
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -170,6 +169,12 @@ const NewStock: React.FC = () => {
                 value={name}
                 onChangeText={setName}
                 placeholder="Toilet Rolls"
+                inputStyle={{
+                  fontSize: 12
+                }}
+                labelStyle={{
+                  fontSize: 12
+                }}
               />
               <QuantityInput
                 // people={['1', '2', ]}
@@ -182,6 +187,7 @@ const NewStock: React.FC = () => {
                   setMetricOpen(true);
                 }}
                 metric={metric}
+                
               />
               <MultipleDateInput
                 label="How long will this product last"
@@ -202,7 +208,7 @@ const NewStock: React.FC = () => {
                 }}
                 textStyle={{
                   color: Colors["light"].neutral700,
-                  fontSize: 15,
+                  fontSize: 12,
                   fontWeight: 600,
                 }}
                 trackColorOn={Colors["light"].purple}
@@ -287,7 +293,7 @@ const NewStock: React.FC = () => {
                   borderRadius: 8,
                 }}
               >
-                <Text>{item.label}</Text>
+                <ThemedText>{item.label}</ThemedText>
               </TouchableOpacity>
             ))}
         </ScrollView>

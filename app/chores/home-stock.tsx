@@ -1,12 +1,11 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   Image,
   FlatList,
   ActivityIndicator,
-  RefreshControl,
+  RefreshControl, 
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -120,9 +119,9 @@ const HomeStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Home stock up list
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -189,8 +188,8 @@ const HomeStock: React.FC = () => {
               {count === null
                 ? stockCount.map((item, idx: number) => (
                     <View key={idx} style={styles.dashCountView}>
-                      <Text style={styles.dashCountNum}>{item.count}</Text>
-                      <Text style={styles.dashCountLabel}>{item.label}</Text>
+                      <ThemedText style={styles.dashCountNum}>{item.count}</ThemedText>
+                      <ThemedText style={styles.dashCountLabel}>{item.label}</ThemedText>
                     </View>
                   ))
                 : count.map((item, idx: number) => (
@@ -200,8 +199,8 @@ const HomeStock: React.FC = () => {
                         params: { route: item.point},
                       });
                     }} key={idx} style={styles.dashCountView}>
-                      <Text style={styles.dashCountNum}>{item.count}</Text>
-                      <Text style={styles.dashCountLabel}>{item.label}</Text>
+                      <ThemedText style={styles.dashCountNum}>{item.count}</ThemedText>
+                      <ThemedText style={styles.dashCountLabel}>{item.label}</ThemedText>
                     </TouchableOpacity>
                   ))}
             </View>
@@ -303,6 +302,7 @@ const styles = StyleSheet.create({
     lineHeight: 12,
     marginBottom: 5,
     marginTop: 4,
+    // backgroundColor:"yellow"
   },
   headerSubtext: {
     color: Colors["light"].neutral700,
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
     gap: 4,
     alignItems: "center",
     justifyContent: "space-between",
@@ -353,13 +353,16 @@ const styles = StyleSheet.create({
   },
   dashCountNum: {
     fontSize: 28,
+    lineHeight: 30,
     fontWeight: 400,
     color: Colors["light"].purple,
   },
   dashCountLabel: {
     fontSize: 12,
+    lineHeight: 12,
     fontWeight: 400,
     color: Colors["light"].purple,
+    
   },
 });
 

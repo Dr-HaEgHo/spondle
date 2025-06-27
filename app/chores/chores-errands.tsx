@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -16,27 +15,32 @@ import { ThemedText } from "@/components/ThemedText";
 import { chores } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { getFolders } from "@/constants/toolService";
+import { useAuthStore } from "@/store/auth";
 
 const image = require("@/assets/images/chores.png");
 
 const ChoresErrands: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const [ loading, setLoading ] = useState<boolean>(false)
-  const [fontsLoaded] = useFonts({ 
-    Roboto: require("@/assets/fonts/Roboto-Regular.ttf"), // 👈 path to your font file
-    "Roboto-Bold": require("@/assets/fonts/Roboto-Bold.ttf"), // (optional) if you have bold version
-  });
+  const { userProfile } = useAuthStore()
 
-  
+
+  const checkStatusAndRoute = (item: string) => {
+    // if(userProfile === null) return
+
+    // if(userProfile.plan === "FREE"){
+    //   router.push('/profile/premium');
+    //   return
+    // }
+                    
+    router.push(item);
+  };
   
 
   useEffect(() => {
     // fetchFolders();
   }, []);
- 
-  if (!fontsLoaded) {
-    return null; // or a loading spinner
-  }
+
 
   return (
     <>
@@ -66,9 +70,9 @@ const ChoresErrands: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
-                  Chores & Errands
-                </Text>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                  Chore board
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -145,7 +149,7 @@ const ChoresErrands: React.FC = () => {
                 contentContainerStyle={styles.flatContainer}
                 renderItem={({ item }) => (
                   <ChoresCard {...item} onPress={() => {
-                    router.push(item.route);
+                    checkStatusAndRoute(item.route)
                     // fetchFolders(item.type)
                   }} />
                 )}

@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import React from 'react'
+import { ThemedText } from '@/components/ThemedText'
 
 const IncomeCard = () => {
   return (
     <View>
-      <Text>IncomeCard</Text>
+      <ThemedText>IncomeCard</ThemedText>
     </View>
   )
 }

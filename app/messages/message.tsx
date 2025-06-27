@@ -1,7 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   Image,
@@ -25,6 +24,7 @@ import ChatScreenLoader from "@/components/chats/ChatLoader";
 import { useAblyChat } from "@/hooks/useAblyChat";
 import { useAuthStore } from "@/store/auth";
 import { sendMessage } from "@/constants/promptService";
+import { ThemedText } from "@/components/ThemedText";
 
 const uri =
   "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745798400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=GdVdtes1zT8cUV6hzU~cMXgqb2mtSmLGsk7KbNPK4haY0WFXjymIjKMKJnPd5XZTq88RB2tm20NyUunnB6tKk9OqemUFRXhh7gCPBPw~Qq0RVZtY6bswJjN9u6JItOGMLbaqf-nVtjXt~jFI3aXTnl2hHeblyh9Bcg2bGrIuNiJrX~HowulHtO3PXaNP~txWmF~mDYX0ZgTzWHKUIyZlVUAQqx7LivYMf8TD9V73QASHjkNIOkv10RvLlrgDpS8IHHTzAdJDe9MqxEqas-ZLOb3OlMzRdShjzVvbR3xgkdt0ZTF~Lv7-nQrPdceWQs5rQNBKLQm4L9ZsziHaw3XiAQ__";
@@ -164,7 +164,7 @@ const Chat: React.FC = () => {
                   style={msgStyles.icon}
                 />
                 <View style={msgStyles.indicator}>
-                  <Text></Text>
+                  <ThemedText></ThemedText>
                 </View>
               </View>
               {userMsg === null ? (
@@ -177,13 +177,13 @@ const Chat: React.FC = () => {
                   }}
                 ></View>
               ) : (
-                <Text
+                <ThemedText
                   style={msgStyles.title}
                   numberOfLines={2}
                   ellipsizeMode="tail"
                 >
                   {userMsg?.firstName}
-                </Text>
+                </ThemedText>
               )}
             </View>
           ),
@@ -207,16 +207,16 @@ const Chat: React.FC = () => {
               style={styles.scrollView}
             >
               {/* Conversation Prompt */}
-              <Text style={styles.prompt}>Today</Text>
+              <ThemedText style={styles.prompt}>Today</ThemedText>
 
               {loadingMsg ? (
                 <ChatScreenLoader />
               ) : userMsg === null || !messages.length ? (
                 <View>
-                  <Text style={[styles.prompt, { textAlign: "center" }]}>
+                  <ThemedText style={[styles.prompt, { textAlign: "center" }]}>
                     {" "}
                     Send a message to start a conversation
-                  </Text>
+                  </ThemedText>
                 </View>
               ) : (
                 messages.map((item, idx: number) => (
@@ -275,9 +275,9 @@ const Chat: React.FC = () => {
               { backgroundColor: chatThemes[chatTheme].sendButton },
             ]}
           >
-            <Text style={[styles.nudgeButtonText, {}]}>
+            <ThemedText style={[styles.nudgeButtonText, {}]}>
               Nudge your partner to give a response
-            </Text>
+            </ThemedText>
           </TouchableOpacity>
         )} */}
       </View>

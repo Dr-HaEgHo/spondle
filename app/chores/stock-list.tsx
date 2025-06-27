@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -11,24 +10,11 @@ import {
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
 import { useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import { chores, metricUnits, NotificationFrequencies } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
-import { Input } from "@/components/ui/Input";
-import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
-import { Button } from "@/components/ui/Button";
-import { DropdownPush } from "@/components/tools/chores/DropDownPush";
-import ToggleSwitch from "@/components/profile/ToggleSwitch";
 import {
-  addStock,
   getDynamicStock,
-  getStock,
-  updateStock,
 } from "@/constants/toolService";
-import { QuantityInput } from "@/components/tools/chores/QuantityInput";
-import { NotificationModal } from "@/components/ui/NotificationModal";
 import { useToolStore } from "@/store/tools";
 import { formatDate, formatMonth } from "@/constants/functions";
 import StockCard from "@/components/tools/chores/StockCard";
@@ -104,9 +90,9 @@ const StockList: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600 }}>
                   {headerTitle}
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -129,7 +115,7 @@ const StockList: React.FC = () => {
           ) : (
             folders.map((item: any, idx: number) => (
               <View key={idx}>
-                <Text style={{fontSize: 16, fontWeight: 600, lineHeight: 40, marginBottom: 4}}>{formatMonth(new Date(item.createdAt))}</Text>
+                <ThemedText style={{fontSize: 16, fontWeight: 600, lineHeight: 40, marginBottom: 4}}>{formatMonth(new Date(item.createdAt))}</ThemedText>
                 <StockCard
                   item={item}
                   onPress={() => {
@@ -139,7 +125,7 @@ const StockList: React.FC = () => {
               </View>
             ))
           )}
-          {/* <Text>{formatDate(new Date(folder.createdAt))}</Text> */}
+          {/* <ThemedText>{formatDate(new Date(folder.createdAt))}</ThemedText> */}
         </View>
       </View>
     </>

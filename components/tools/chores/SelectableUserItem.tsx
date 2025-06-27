@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "@/components/ThemedText";
 
 type Props = {
   name: string;
@@ -33,8 +34,8 @@ export const SelectableUserItem: React.FC<Props> = ({
 
       {/* Name Section */}
       <View style={styles.textContainer}>
-        <Text style={styles.label}>{label}</Text>
-        <Text style={styles.name}>{name}</Text>
+        <ThemedText style={styles.label}>{label}</ThemedText>
+        <ThemedText style={styles.name}>{name}</ThemedText>
       </View>
 
       {/* Checkbox */}
@@ -74,7 +75,8 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: "600",
     color: "#000",
-    fontSize: 12
+    fontSize: 12,
+    lineHeight: 12
   },
   name: {
     fontSize: 10,

@@ -31,7 +31,7 @@ const Signin = () => {
   const [token, setToken] = useState<string>("");
   // const [userEmail, setUserEmail] = useState<string | null>(null);
 
-  const { login, setUserEmail } = useAuthStore();
+  const { login, setUserEmail,  } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
@@ -44,11 +44,11 @@ const Signin = () => {
       }; 
 
       const response = await loginUser(newUser);
-      console.log("Login Successful:", response.user);
+      console.log("Login Successful::::::", response.user);
       if (response) {
-        const username = response.user;
+        const user = response.user;
 
-        login(username.email, response.user);
+        login(user.email, response.user);
         router.replace("/(dashboard)/home/home");
         Toast.show({
           type: "success", // 'success' | 'error' | 'info'
@@ -150,7 +150,7 @@ const Signin = () => {
                     error={errors.password}
                     onBlur={handleBlur}
                     label="Password"
-                    placeholder="......"
+                    placeholder="********"
                   />
                   <TouchableOpacity
                     onPress={() =>
@@ -172,6 +172,9 @@ const Signin = () => {
                     width: "100%",
                     alignSelf: "center",
                   }}
+                  textStyle={{
+                    fontSize: 14
+                  }}
                   // 
                 />  
 
@@ -191,6 +194,7 @@ const Signin = () => {
                     }}
                     textStyle={{
                       fontWeight: 500,
+                      fontSize: 14
                     }}
                     iconFront={
                       <Image
@@ -210,6 +214,7 @@ const Signin = () => {
                     }}
                     textStyle={{
                       fontWeight: 500,
+                      fontSize: 14
                     }}
                     iconFront={
                       <Image
@@ -232,6 +237,9 @@ const Signin = () => {
                     <ThemedText style={s.ctaText}>Sign up</ThemedText>
                   </TouchableOpacity>
                 </View>
+                <View style={{
+                  height: 100
+                }}></View>
               </ScrollView>
             </View>
           </TouchableWithoutFeedback>

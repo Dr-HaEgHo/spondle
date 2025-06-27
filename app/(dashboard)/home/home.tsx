@@ -1,30 +1,18 @@
 import { s } from "@/assets/styles/home/home.styles";
 import { ThemedText } from "@/components/ThemedText";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import { useCallback, useContext, useEffect, useState } from "react";
 import {
   FlatList,
-  Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   StyleSheet,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   useColorScheme,
   View,
   ScrollView,
   RefreshControl,
 } from "react-native";
-// import { View } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
 import { TaskCard } from "@/components/home/TaskCard";
-import { PromptCard } from "@/components/home/PromptCard";
-import { chats, tasks } from "@/constants/data";
+import { tasks } from "@/constants/data";
 import { GlobalContext } from "@/context/context";
 import { useAuthStore } from "@/store/auth";
 import { PromptCardLoader } from "@/components/home/PromptCardLoader";
@@ -35,7 +23,6 @@ import { usePromptStore } from "@/store/prompts";
 import { getDailyPrompt } from "@/constants/promptService";
 import EmptyState from "@/components/ui/EmptyState";
 import { useTaskStore } from "@/store/tasks";
-import { getUserTasks } from "@/constants/taskService";
 import { DailyPromptCard } from "@/components/home/DailyPromptCard";
 import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
 import Entypo from "@expo/vector-icons/Entypo";
@@ -44,13 +31,7 @@ import { getTasks } from "@/constants/homeService";
 const Home = () => {
   const colorScheme = useColorScheme();
   const {
-    setChat,
-    setChatTheme,
-    setTopics,
-    setSeeHeader,
     loadingProfile,
-    setLoadingProfile,
-    setPromptChat,
   } = useContext(GlobalContext);
 
   const { userProfile } = useAuthStore();
@@ -63,6 +44,7 @@ const Home = () => {
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
   const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState(false);
+
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -189,7 +171,9 @@ const Home = () => {
 
             <View style={styles.container}>
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Prompt of the day</ThemedText>
+                {/* <Text style={s.headerText}>Prompt of the day</Text> */}
+                <ThemedText allowFontScaling={false} style={[s.headerText, {marginBottom: 20}]}>Prompt of the day</ThemedText>
+                {/* <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText> */}
                 {loadingPrompt ? (
                   <PromptCardLoader />
                 ) : dailyPrompt === null ? (

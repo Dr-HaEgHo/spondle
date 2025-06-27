@@ -1,6 +1,7 @@
 import { countryList } from '@/constants/data';
 import { useState } from 'react';
-import { View, TextInput, FlatList, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TextInput, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { ThemedText } from '../ThemedText';
 
 type Country = typeof countryList[number];
 
@@ -43,7 +44,7 @@ export default function CountryAutoComplete() {
           keyExtractor={(item) => item}
           renderItem={({ item }) => (
             <TouchableOpacity onPress={() => handleSelect(item)} style={styles.suggestionItem}>
-              <Text>{item}</Text>
+              <ThemedText>{item}</ThemedText>
             </TouchableOpacity>
           )}
           style={styles.suggestionsContainer}
@@ -52,9 +53,9 @@ export default function CountryAutoComplete() {
       )}
 
       {selectedCountry && (
-        <Text style={styles.selectedText}>
+        <ThemedText style={styles.selectedText}>
           You selected: {selectedCountry}
-        </Text>
+        </ThemedText>
       )}
     </View>
   );

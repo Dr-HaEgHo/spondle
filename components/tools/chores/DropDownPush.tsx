@@ -13,6 +13,7 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { Button } from "@/components/ui/Button";
+import { ThemedText } from "@/components/ThemedText";
 
 export type Option = {
   label: string;
@@ -70,7 +71,7 @@ export const DropdownPush: React.FC<DropdownProps> = ({
 
   return (
     <View style={[styles.container, containerStyle]}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <ThemedText style={styles.label}>{label}</ThemedText>}
 
       <TouchableOpacity
         style={[styles.inputWrapper, error && styles.inputError]}
@@ -79,9 +80,9 @@ export const DropdownPush: React.FC<DropdownProps> = ({
       >
         {leftIcon && <View style={styles.icon}>{leftIcon}</View>}
 
-        <Text style={[styles.input, !value && { color: "#999" }, inputStyle]}>
+        <ThemedText style={[styles.input, !value && { color: "#999" }, inputStyle]}>
           {getSelectedLabel()}
-        </Text>
+        </ThemedText>
 
         {rightIcon ? (
           <View style={styles.icon}>{rightIcon}</View>
@@ -110,7 +111,7 @@ export const DropdownPush: React.FC<DropdownProps> = ({
               if (setId) setId(item.id);
             }}
           >
-            <Text style={styles.optionText}>{item.label}</Text>
+            <ThemedText style={styles.optionText}>{item.label}</ThemedText>
           </TouchableOpacity>
         ))}
         {setAddOpen && ctaTitle && (
@@ -129,7 +130,7 @@ export const DropdownPush: React.FC<DropdownProps> = ({
             textStyle={{
               color: Colors["light"].borderGray,
               fontSize: 12,
-              fontWeight: 600,
+              fontWeight: 500,
             }}
             iconFront={
               <AntDesign
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: 6,
     color: "#333",
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
   },
   inputWrapper: {
@@ -178,7 +179,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 12,
     color: "#000",
   },
   icon: {
@@ -214,7 +215,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors["light"].purpleLight,
   },
   optionText: {
-    fontSize: 14,
+    fontSize: 12,
+    lineHeight: 14,
     fontWeight: 500,
     color: Colors["light"].neutral400,
   },

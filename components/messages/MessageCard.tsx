@@ -1,6 +1,7 @@
 import { Colors } from "@/constants/Colors";
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Image, StyleSheet } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type ListItem = {
   id?: number;
@@ -19,7 +20,7 @@ interface Props {
 
 const MessageCard: React.FC<Props> = ({ item }) => {
 
-  console.log("THIS IS THE MESSAGE OBJECT:::::", item)
+  // console.log("THIS IS THE MESSAGE OBJECT:::::", item)
 
   return (
     <View style={msgStyles.container}>
@@ -32,28 +33,28 @@ const MessageCard: React.FC<Props> = ({ item }) => {
       <View style={msgStyles.content}>
         {/* Tag and Timestamp Row */}
 
-        <View style={{ flexDirection: "row", flex:1, justifyContent: "space-between" }}>
-          <View style={{ width: "90%" }}>
+        <View style={{ flexDirection: "row", flex: 1, justifyContent: "space-between" }}>
+          <View style={{flex:1,  }}>
             {/* Title */}
-            <Text style={msgStyles.title} numberOfLines={2} ellipsizeMode="tail">
+            <ThemedText style={msgStyles.title} numberOfLines={2} ellipsizeMode="tail">
               {item?.room?.name}
-            </Text>
+            </ThemedText>
 
             {/* Subtitle */}
-            <Text
+            <ThemedText
               style={msgStyles.subtitle}
               numberOfLines={1}
               ellipsizeMode="tail"
             >
-              {item?.latestMessage?.content}
-            </Text>
+              {item?.latestMessage?.content} 
+            </ThemedText>
           </View>
           <View style={msgStyles.headerRow}>
-            <Text style={msgStyles.timestamp}>{item.timestamp}</Text>
+            <ThemedText style={msgStyles.timestamp}>{item.timestamp}</ThemedText>
             {/* Unread badge */}
             {item.unreadCount === undefined || item.unreadCount === null || item.unreadCount === 0 || item.unreadCount === "0" ? (<></>) : (
               <View style={msgStyles.badge}>
-                <Text style={msgStyles.badgeText}>{item.unreadCount}</Text>
+                <ThemedText style={msgStyles.badgeText}>{item.unreadCount}</ThemedText>
               </View>
             )}
           </View>
@@ -73,7 +74,6 @@ export const msgStyles = StyleSheet.create({
     alignItems: "center",
     borderBottomWidth: 0.5,
     borderBottomColor: "#eee",
-    flex:1
   },
   imageView: {
     width: 32,
@@ -81,7 +81,6 @@ export const msgStyles = StyleSheet.create({
     overflow: "hidden",
     marginRight: 19,
     position: "relative",
-    // backgroundColor: Colors["light"].neutral50,
   },
   indicator:{
     width: 9,
@@ -104,7 +103,6 @@ export const msgStyles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    minWidth: 0,
   },
   headerRow: {
     // flexDirection: "row",
@@ -127,21 +125,21 @@ export const msgStyles = StyleSheet.create({
     color: "#FF5C00",
   },
   timestamp: {
-    fontSize: 12,
+    fontSize: 10,
     color: "#999",
-    alignSelf: "flex-end",
     textAlign: "right",
-    flex: 1,
+    lineHeight: 14,
   },
   title: {
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: 14,
+    fontWeight: "600",
     color: "#1C1C1E",
-    lineHeight: 24,
+    lineHeight: 16,
     
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 10,
+    lineHeight: 12,
     color: "#6E6E73",
     marginTop: 2,
   },
@@ -157,6 +155,7 @@ export const msgStyles = StyleSheet.create({
   badgeText: {
     color: "white",
     fontWeight: "700",
-    fontSize: 12,
+    fontSize: 10,
+    lineHeight: 14,
   },
 });

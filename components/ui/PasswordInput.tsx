@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "../ThemedText";
 
 type PasswordInputProps = TextInputProps & {
   label?: string;
@@ -28,7 +29,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <ThemedText style={styles.label}>{label}</ThemedText>}
 
       <View style={[styles.inputWrapper, error && styles.inputError]}>
         <TextInput
@@ -36,16 +37,17 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
           style={styles.input}
           secureTextEntry={hidden}
           placeholderTextColor="#999"
+          allowFontScaling={false}
           autoCapitalize="none"
           {...props}
         />
 
         <TouchableOpacity onPress={() => setHidden(!hidden)} style={styles.icon}>
-          <Feather name={hidden ? "eye-off" : "eye"} size={18} color="#666" />
+          <Feather name={hidden ? "eye-off" : "eye"} size={20} color="#666" />
         </TouchableOpacity>
       </View>
 
-      {error ? <Text style={styles.errorText}>{error}</Text> : ""}
+      {error ? <ThemedText style={styles.errorText}>{error}</ThemedText> : ""}
     </View>
   );
 };
@@ -72,8 +74,9 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     color: "#000",
-    fontSize: 16,
-    paddingVertical: 10,
+    fontSize: 14,
+    lineHeight: 14,
+    paddingVertical: 15,
   },
   icon: {
     marginLeft: 8,

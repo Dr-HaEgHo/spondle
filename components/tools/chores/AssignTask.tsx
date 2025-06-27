@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -11,6 +10,7 @@ import {
   Image,
 } from "react-native";
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "@/components/ThemedText";
 
 const emily = require("@/assets/images/emily.png");
 
@@ -32,7 +32,7 @@ export const AssignTask: React.FC<InputProps> = ({
 }) => {
   return (
     <View style={[n.container]}>
-      {label && <Text style={[n.label]}>{label}</Text>}
+      {label && <ThemedText style={[n.label]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
@@ -44,12 +44,12 @@ export const AssignTask: React.FC<InputProps> = ({
             )) : ""}
           </View>
           <TouchableOpacity onPress={() => onAdd()} style={n.button}>
-            <Text style={n.start}>Add</Text>
+            <ThemedText style={n.start}>Add</ThemedText>
           </TouchableOpacity>
         </View>
       </View>
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      {error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };
@@ -62,7 +62,7 @@ const n = StyleSheet.create({
   label: {
     marginBottom: 6,
     color: "#333",
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
   },
   inputWrapper: {
@@ -77,7 +77,7 @@ const n = StyleSheet.create({
   input: {
     flex: 1,
     color: "#000",
-    fontSize: 16,
+    fontSize: 12,
     paddingVertical: 10,
   },
   imgWrapper: {

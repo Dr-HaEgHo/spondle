@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -13,6 +12,7 @@ import {
 import { Colors } from "@/constants/Colors";
 import { Input } from "@/components/ui/Input";
 import { Entypo, Ionicons } from "@expo/vector-icons";
+import { ThemedText } from "@/components/ThemedText";
 
 const emily = require("@/assets/images/emily.png");
 
@@ -42,18 +42,20 @@ export const AddShopItem: React.FC<InputProps> = ({
 
   return (
     <View style={[n.container]}>
-      {label && <Text style={[n.label]}>{label}</Text>}
+      {label && <ThemedText style={[n.label]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          {/* <Text>{value}</Text> */}
+          {/* <ThemedText>{value}</ThemedText> */}
           <TextInput
             style={{
               // backgroundColor: "orange",
               flex: 1,
-              height: 30
+              height: 30,
+              fontSize: 12
             }}
             placeholder="Add Item"
+            allowFontScaling={false}
             value={input}
             onChangeText={setInput}
           />
@@ -67,14 +69,14 @@ export const AddShopItem: React.FC<InputProps> = ({
             >
               <>
                 <Ionicons name="add" size={18} color="black" />
-                <Text style={n.start}>Add</Text>
+                <ThemedText style={n.start}>Add</ThemedText>
               </>
             </TouchableOpacity>
           )}
         </View>
       </View>
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      {error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };

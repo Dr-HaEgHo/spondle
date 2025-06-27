@@ -1,7 +1,6 @@
 import { FC } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Image,
@@ -10,6 +9,7 @@ import {
 import { Entypo } from "@expo/vector-icons"; // Assuming you're using Codicons via expo
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
+import { ThemedText } from "../ThemedText";
 
 interface propTypes {
   title?: string;
@@ -35,7 +35,7 @@ const LinkComponent: FC<propTypes> = ({
           justifyContent: "space-between",
         }}
       >
-        <Text style={styles.sectionTitle}>{title}</Text>
+        <ThemedText style={styles.sectionTitle}>{title}</ThemedText>
 
         {icon && (
           <Image
@@ -73,11 +73,11 @@ const LinkComponent: FC<propTypes> = ({
                       }}
                     />
                   )}
-                  <Text style={styles.itemText}>{link.title}</Text>
+                  <ThemedText style={styles.itemText}>{link.title}</ThemedText>
                 </View>
-                <Text>
+                <ThemedText>
                   <Entypo name="chevron-right" size={18} color="#000" />{" "}
-                </Text>
+                </ThemedText>
               </TouchableOpacity>
             );
           })}
@@ -95,7 +95,8 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 14,
+    lineHeight: 14, 
     fontWeight: 500,
     color: Colors["light"].profileTitle,
     marginBottom: 8,
@@ -111,8 +112,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingVertical: 13,
+    paddingHorizontal: 8,
     borderBottomWidth: 1,
     borderBottomColor: Colors["light"].profileBorder,
     // backgroundColor:"orange"
@@ -126,7 +127,8 @@ const styles = StyleSheet.create({
   },
   itemText: {
     marginLeft: 12,
-    fontSize: 14,
+    fontSize: 12,
+    lineHeight: 14,
     color: "#374151",
   },
   separator: {

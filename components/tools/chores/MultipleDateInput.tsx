@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -13,6 +12,7 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
+import { ThemedText } from "@/components/ThemedText";
 
 type InputProps = TextInputProps & {
   label?:string;
@@ -88,19 +88,19 @@ export const MultipleDateInput: React.FC<InputProps> = ({
 
   return (
     <View style={[n.container]}>
-      {label && <Text style={[n.label]}>{label}</Text>}
+      {label && <ThemedText style={[n.label]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          <Text style={n.start}>{startlabel}</Text>
+          <ThemedText style={n.start}>{startlabel}</ThemedText>
           <TouchableOpacity onPress={() => showDatePicker()} style={n.button}>
-            <Text style={n.start}>{formatDate(startDate) ?? formatDate(date)}</Text>
+            <ThemedText style={n.start}>{formatDate(startDate) ?? formatDate(date)}</ThemedText>
           </TouchableOpacity>
         </View>
         <View style={n.startDate}>
-          <Text style={n.start}>{endlabel}</Text>
+          <ThemedText style={n.start}>{endlabel}</ThemedText>
           <TouchableOpacity onPress={() => showEndDatePicker()} style={n.button}>
-            <Text style={n.start}>{formatDate(endDate) ?? formatDate(date)}</Text>
+            <ThemedText style={n.start}>{formatDate(endDate) ?? formatDate(date)}</ThemedText>
           </TouchableOpacity>
         </View>
       </View>
@@ -130,7 +130,7 @@ export const MultipleDateInput: React.FC<InputProps> = ({
         // isDarkModeEnabled={true}
       />
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      {error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };
@@ -143,7 +143,7 @@ const n = StyleSheet.create({
   label: {
     marginBottom: 6,
     color: "#333",
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
   },
   inputWrapper: {
@@ -158,7 +158,7 @@ const n = StyleSheet.create({
   input: {
     flex: 1,
     color: "#000",
-    fontSize: 16,
+    fontSize: 12,
     paddingVertical: 10,
   },
   button: {

@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -27,6 +26,7 @@ import { AddShopItem } from "@/components/tools/chores/AddShopItem";
 import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/images/chores.png");
 
@@ -231,9 +231,9 @@ const NewChore = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Create a shopping list
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -242,7 +242,7 @@ const NewChore = () => {
       />
 
       {/* <TouchableOpacity onPress={logValues}>
-  <Text>This is where we press</Text>
+  <ThemedText>This is where we press</ThemedText>
 </TouchableOpacity> */}
       {/* Existing return structure here */}
       <ScrollView style={styles.container}>
@@ -338,6 +338,7 @@ const NewChore = () => {
               buttonStyle={{
                 backgroundColor: Colors["light"].chorePurple,
                 width: "48%",
+                paddingHorizontal: 0
               }}
             />
             <Button

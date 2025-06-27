@@ -92,7 +92,7 @@ const w = StyleSheet.create({
   headContent: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: 6,
     marginTop: 34,
     marginBottom: 24,
     alignItems: "center",
@@ -105,7 +105,7 @@ const w = StyleSheet.create({
   },
   subText: {
     color: Colors["light"].text,
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: 500,
     lineHeight: 16,
   },

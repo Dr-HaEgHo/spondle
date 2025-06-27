@@ -1,7 +1,6 @@
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   ImageSourcePropType,
@@ -11,6 +10,7 @@ import {
   TouchableOpacity,
   GestureResponderEvent,
 } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type PromptCardProps = {
   tag?: string;
@@ -44,10 +44,10 @@ export const DailyPromptCard: React.FC<PromptCardProps> = ({
       onPress={onPress}
     >
       <View style={[styles.tag, tagStyle]}>
-        <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
+        <ThemedText style={[styles.tagText, tagTextStyle]}>{tag}</ThemedText>
       </View>
 
-      <Text numberOfLines={3} style={[styles.question, questionStyle]}>{question}</Text>
+      <ThemedText numberOfLines={3} style={[styles.question, questionStyle]}>{question}</ThemedText>
 
       {backgroundImage && (
         <Image
@@ -74,14 +74,14 @@ const styles = StyleSheet.create({
   tag: {
     backgroundColor: "#BB91F3",
     alignSelf: "flex-start",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    marginBottom: 14,
+    paddingHorizontal: 8,
+    paddingVertical: 2.5,
+    borderRadius: 40,
+    marginBottom: 19,
   },
   tagText: {
     color: "#fff",
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "500",
   },
   question: {

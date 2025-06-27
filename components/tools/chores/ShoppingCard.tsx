@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -15,6 +14,7 @@ import { router } from "expo-router";
 import { getShoppingList, getShoppingListById } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { reload } from "expo-router/build/global-state/routing";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -64,16 +64,17 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
           <AntDesign name="check" size={10} color={Colors["light"].purple} />
         )}
       </View>
-      <Text
+      <ThemedText
         style={{
           color: Colors["light"].neutral600,
           fontWeight: 400,
           fontSize: 12,
+          lineHeight: 12,
           // flex: 1
         }}
       >
         {name ?? "Celery"}
-      </Text>
+      </ThemedText>
     </TouchableOpacity>
   );
 };
@@ -123,13 +124,13 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({ item, reload }) => {
 
   return (
     <TouchableOpacity onPress={() => handleOpenList()} style={styles.container}>
-      <Text style={styles.date}>{item.Category}</Text>
+      <ThemedText style={styles.date}>{item.Category}</ThemedText>
 
       {/* DETAILS WRAPPER */}
       <View style={styles.detailWrapper}>
         {/* DETAILS */}
         <View style={styles.detail}>
-          <Text style={styles.title}>{item.subCategory}</Text>
+          <ThemedText style={styles.title}>{item.subCategory}</ThemedText>
           <View style={styles.timeWrapper}>
             {/* CHECK ITEM ON THE LIST */}
             <View style={{ gap: 10, pointerEvents: "none" }}>
@@ -137,7 +138,7 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({ item, reload }) => {
                 <ActivityIndicator />
               ) : listItems === null ? (
                 <>
-                  <Text>No data</Text>
+                  <ThemedText>No data</ThemedText>
                 </>
               ) : (
                 listItems.map((item: any, idx: number) => (

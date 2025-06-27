@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { Button } from "@/components/ui/Button";
+import { ThemedText } from "@/components/ThemedText";
 
 const empty = require("@/assets/icons/empty-chore.png");
 
@@ -33,7 +34,7 @@ const EmptyChore: React.FC<EmptyChoreProps> = ({
         }}
       >
         <Image source={empty} style={styles.image} resizeMode="contain" />
-        <Text style={styles.title}>{title}</Text>
+        <ThemedText style={styles.title}>{title}</ThemedText>
         {/* <Text style={styles.subtitle}>{subtitle}</Text> */}
 
         {actionLabel && onActionPress && (
@@ -43,8 +44,13 @@ const EmptyChore: React.FC<EmptyChoreProps> = ({
               alignSelf: "center",
               margin: 0,
               borderRadius: 99,
-              paddingVertical: 10,
+              paddingVertical: 0,
               backgroundColor: Colors['light'].chorePurple
+
+            }}
+            textStyle={{
+              lineHeight: 40,
+              fontSize: 14
             }}
             onPress={() => {
               onActionPress();

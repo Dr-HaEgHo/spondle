@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   KeyboardAvoidingView,
@@ -30,6 +29,7 @@ import {
 import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/images/chores.png");
 
@@ -167,9 +167,9 @@ const NewChore: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Add new chore
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -177,7 +177,7 @@ const NewChore: React.FC = () => {
         }}
       />
       {/* <TouchableOpacity onPress={doSth}>
-        <Text>I will press here: {folderId}</Text>
+        <ThemedText>I will press here: {folderId}</ThemedText>
       </TouchableOpacity> */}
       {/* Existing return structure here */}
       <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} >
@@ -188,6 +188,12 @@ const NewChore: React.FC = () => {
                 label="Chore Name"
                 value={choreName}
                 onChangeText={setChoreName}
+                inputStyle={{
+                  fontSize: 12
+                }}
+                labelStyle={{
+                  fontSize: 12
+                }}
               />
               <MultipleDateInput
                 label="Add Date"
@@ -216,6 +222,9 @@ const NewChore: React.FC = () => {
                 options={NotificationFrequencies}
                 value={freq}
                 onSelect={setFreq}
+                inputStyle={{
+                  fontSize: 12
+                }}
               />
             </View>
             <View style={styles.buttons}>

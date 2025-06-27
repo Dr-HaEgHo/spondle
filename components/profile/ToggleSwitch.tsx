@@ -1,6 +1,7 @@
 import { Colors } from '@/constants/Colors';
 import { useState, useEffect } from 'react';
 import { View, Text, Switch, StyleSheet, TextStyle, ViewStyle } from 'react-native';
+import { ThemedText } from '../ThemedText';
 
 interface ToggleSwitchProps {
   label?: string;
@@ -35,7 +36,7 @@ const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
 
   return (
     <View style={[styles.container, containerStyle]}>
-      <Text style={[styles.label, textStyle]}>{label}</Text>
+      <ThemedText style={[styles.label, textStyle]}>{label}</ThemedText>
       <Switch
         trackColor={{ false: trackColorOff, true: trackColorOn }}
         thumbColor="#fff"
@@ -63,7 +64,7 @@ const styles = StyleSheet.create({
   label: {
     flex: 1,
     fontSize: 12,
-    fontWeight :500,
+    fontWeight: 400,
     color: Colors["light"].profileTitle,
   },
 });

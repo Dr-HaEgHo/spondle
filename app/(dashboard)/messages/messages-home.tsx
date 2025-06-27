@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   SafeAreaView,
   StyleSheet,
   FlatList,
@@ -19,13 +18,18 @@ import MessageCard from "@/components/messages/MessageCard";
 import { GlobalContext } from "@/context/context";
 import { router } from "expo-router";
 import { useMessagesStore } from "@/store/messages";
-import { creatOrGetRoom, getChatrooms, getChatroomsById } from "@/constants/messageService";
+import {
+  creatOrGetRoom,
+  getChatrooms,
+  getChatroomsById,
+} from "@/constants/messageService";
 import { RefreshControl } from "react-native";
 import ably from "@/lib/ably";
 import { useAuthStore } from "@/store/auth";
 import { useAblyMessage } from "@/hooks/useAblyMessage";
 import { Entypo } from "@expo/vector-icons";
 import AntDesign from "@expo/vector-icons/AntDesign";
+import { ThemedText } from "@/components/ThemedText";
 
 const dummy = require("@/assets/icons/Profile-lo.png");
 
@@ -69,24 +73,26 @@ const NameCard: FC<NameCardProps> = ({
         />
       </View>
       <View>
-        <Text
+        <ThemedText
           style={{
-            fontSize: 12,
+            fontSize: 10,
+            lineHeight: 12,
             fontWeight: 600,
             color: Colors["light"].neutral700,
           }}
         >
           {role}
-        </Text>
-        <Text
+        </ThemedText>
+        <ThemedText
           style={{
-            fontSize: 10,
+            fontSize: 8,
+            lineHeight: 10,
             fontWeight: 400,
             color: Colors["light"].neutral500,
           }}
         >
           {name}
-        </Text>
+        </ThemedText>
       </View>
     </TouchableOpacity>
   );
@@ -122,21 +128,28 @@ const MessagesHome = () => {
     setChatTheme(4);
   };
 
-  const fetchChatRoomsById = async (name: string, id: string, photoUrl: string) => {
+  const fetchChatRoomsById = async (
+    name: string,
+    id: string,
+    photoUrl: string
+  ) => {
     setOpenPopup(false);
     let data: any = {};
     if (!id) return;
     try {
       const res = await creatOrGetRoom(id);
-      console.log("FIND ROOM BY ID SUCCESS::::::", res.room.RoomUsers[0].roomId);
-      if(res){
+      console.log(
+        "FIND ROOM BY ID SUCCESS::::::",
+        res.room.RoomUsers[0].roomId
+      );
+      if (res) {
         const room = res.room;
         data = {
           id: room.id,
           firstName: name,
           photoUrl: photoUrl,
-          roomId: res.room.RoomUsers[0].roomId
-        }
+          roomId: res.room.RoomUsers[0].roomId,
+        };
         handleChats(data);
       }
     } catch (err: any) {
@@ -149,16 +162,18 @@ const MessagesHome = () => {
     let newArr: any = [];
     try {
       const response = await getChatrooms();
-      console.log("ROOMS SUCCESS::::::", response.rooms[0]);
+      console.log("ROOMS SUCCESS::::::", response.rooms.map((room: any) => room.latestMessage !== null ? room.latestMessage.createdAt : room ));
 
       if (response && response.rooms) {
         newArr = response.rooms
           .map((item: any) => ({ ...item, tag: "Messages" }))
-          .sort(
-            (a: any, b: any) =>
-              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          ); // 👈 Sort descending
+          .sort((a: any, b: any) => {
+            new Date(b.lastViewedAt).getTime() -
+              new Date(a.lastViewedAt).getTime();
+            // console.log("THIS IS THE LAST VIEWED AT:::::");
+          }); // 👈 Sort descending
       }
+      // console.log("ROOMS INFORMATION:::::", response)
       setRooms(newArr);
     } catch (err) {
       console.log("ROOMS ERROR::::::", err);
@@ -202,7 +217,7 @@ const MessagesHome = () => {
         {/* MEMBERS DISPLAY CARD */}
         <View
           style={{
-            width: 167,
+            // width: 167,
             paddingHorizontal: 8,
             backgroundColor: Colors["light"].neutral50,
             borderRadius: 20,
@@ -214,28 +229,32 @@ const MessagesHome = () => {
             height: openPopup === true ? "auto" : 0,
           }}
         >
-          <Text
+          <ThemedText
             style={{
               textAlign: "center",
-              paddingVertical: 8,
-              fontSize: 11,
+              paddingVertical: 5,
+              paddingHorizontal: 45,
+              fontSize: 9,
               fontWeight: 400,
+              lineHeight: 10,
               borderBottomWidth: 1,
               borderBottomColor: Colors["light"].borderGrayLighter,
               color: Colors["light"].neutral500,
-            }} 
+            }}
           >
             Send a message
-          </Text>
+          </ThemedText>
 
           {familyMembers === null ? (
             <View>
-              <Text>Invite a family member</Text>
+              <ThemedText>Invite a family member</ThemedText>
             </View>
           ) : (
             familyMembers.map((item: any, idx: number) => (
               <NameCard
-                handlePress={() => fetchChatRoomsById(item.firstName, item.id, item.photoUrl)}
+                handlePress={() =>
+                  fetchChatRoomsById(item.firstName, item.id, item.photoUrl)
+                }
                 id={item.id}
                 key={idx}
                 image={item.photoUrl}
@@ -251,6 +270,7 @@ const MessagesHome = () => {
           setCat(cate);
         }}
       />
+
 
       {cat === "All" && rooms !== null && (
         <FlatList
@@ -272,7 +292,7 @@ const MessagesHome = () => {
                   <PromptCard item={item} />
                 </TouchableOpacity>
               )}
-              {item.room.type === "Messages" && (
+              {item.room.type === "CHAT" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>
@@ -289,9 +309,9 @@ const MessagesHome = () => {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
-          renderItem={({ item }:{item: any}) => (
+          renderItem={({ item }: { item: any }) => (
             <View>
-              {( item.room.type === "CHAT") && (
+              {item.room.type === "CHAT" && (
                 <TouchableOpacity onPress={() => handleChats(item)}>
                   <MessageCard item={item} />
                 </TouchableOpacity>

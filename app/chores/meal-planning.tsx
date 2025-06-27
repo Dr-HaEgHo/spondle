@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
 } from "react-native";
@@ -18,6 +17,7 @@ import { Input } from "@/components/ui/Input";
 import { GlobalContext } from "@/context/context";
 import { getMeals } from "@/constants/toolService";
 import { mapMeals, MappedMeals } from "@/constants/functions";
+import { ThemedText } from "@/components/ThemedText";
 
 
 const MealPlanning: React.FC = () => {
@@ -89,9 +89,9 @@ const MealPlanning: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Meal Planning Board
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),

@@ -1,13 +1,11 @@
+import { ThemedText } from "@/components/ThemedText";
 import { router } from "expo-router";
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   ImageSourcePropType,
-  ViewStyle,
-  TextStyle,
   TouchableOpacity,
 } from "react-native";
 
@@ -35,8 +33,8 @@ const ToolsCard: React.FC<ToolsCardProps> = ({
       <View style={[styles.iconWrapper, { backgroundColor: accentColor }]}>
         <Image source={icon} style={styles.icon} resizeMode="contain" />
       </View>
-      <Text style={[styles.title, { color: accentColor }]}>{title}</Text>
-      <Text style={[styles.subtitle, { color: accentColor }]}>{subtitle}</Text>
+      <ThemedText style={[styles.title, { color: accentColor }]}>{title}</ThemedText>
+      <ThemedText style={[styles.subtitle, { color: accentColor }]}>{subtitle}</ThemedText>
     </TouchableOpacity>
   );
 };
@@ -46,7 +44,8 @@ export default ToolsCard;
 const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
-    padding: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 6,
     paddingTop: 0,
     alignItems: "center",
     width: "48%",
@@ -56,7 +55,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 999,
     marginTop: -15,
-    marginBottom: 12,
+    marginBottom: 20,
     width: 55,
     height: 55,
     alignItems: "center",
@@ -67,12 +66,14 @@ const styles = StyleSheet.create({
     height: 40,
   },
   title: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: "600",
+    lineHeight: 12,
     marginBottom: 4,
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 10,
     textAlign: "center",
+    lineHeight: 12,
   },
 });

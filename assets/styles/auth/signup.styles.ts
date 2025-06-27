@@ -25,7 +25,7 @@ export const s = StyleSheet.create({
   },
   subText:{
     color: Colors["light"].text,
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: 500,
     lineHeight: 16
   },

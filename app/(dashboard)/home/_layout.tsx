@@ -19,9 +19,10 @@ export default function HomeLayout() {
           <Image
             source={require("@/assets/images/logo-hifi.png")}
             style={{
-              width: 96,
+              width: 90,
               height: 16,
               marginLeft: 16,
+              // backgroundColor: "orange" ,
               resizeMode: "contain",
             }}
           />

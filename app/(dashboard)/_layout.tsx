@@ -128,9 +128,10 @@ export default function DashboardLayout() {
           <Image
             source={require("@/assets/images/logo-hifi.png")}
             style={{
-              width: 106,
+              width: 90,
               height: 22,
-              marginLeft: 16,
+              marginLeft: 14,
+              // backgroundColor: "red",
               resizeMode: "contain",
             }}
           />

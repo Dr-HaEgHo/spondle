@@ -130,7 +130,6 @@ export function consolidateTimestamp(dateStr: string, timeStr: string) {
   return combined;
 }
 
-
 type MealEntry = {
   category: string; // "BREAKFAST", "LUNCH", or "DINNER"
   createdAt: string;
@@ -179,4 +178,29 @@ export const mapMeals = (data: MealEntry[]): MappedMeals => {
   });
 
   return result;
+};
+
+export function formatRelativeDate(timestamp: string): string {
+  const now = new Date();
+  const target = new Date(timestamp);
+
+  // Zero out time components for comparison
+  const nowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const targetDate = new Date(
+    target.getFullYear(),
+    target.getMonth(),
+    target.getDate()
+  );
+
+  const diffInMs = targetDate.getTime() - nowDate.getTime();
+  const diffInDays = Math.round(diffInMs / (1000 * 60 * 60 * 24));
+
+  if (diffInDays === 0) return "Today";
+  if (diffInDays === 1) return "Tomorrow";
+  if (diffInDays > 1) return `in ${diffInDays} days`;
+
+  // Past dates can return "X days ago" if needed
+  return `${Math.abs(diffInDays)} day${
+    Math.abs(diffInDays) === 1 ? "" : "s"
+  } ago`;
 };

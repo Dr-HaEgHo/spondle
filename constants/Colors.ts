@@ -58,6 +58,7 @@ export const Colors = {
     neutral50: "#F9FAFB",
     neutral100: "#F3F4F6",
     neutral200: "#F9FAFB",
+    neutral300: "#D1D5DB",
     neutral400: "#9CA3AF",
     neutral500: "#6B7280",
     neutral600: "#4B5563",

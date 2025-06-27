@@ -1,10 +1,11 @@
 import { router, Tabs } from "expo-router";
 import React from "react";
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Image, TouchableOpacity, View } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { IconSymbol } from "@/components/ui/IconSymbol";
+import { ThemedText } from "@/components/ThemedText";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
@@ -95,7 +96,7 @@ export default function DashboardLayout() {
           ),
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>About You</Text>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>About You</ThemedText>
             </View>
           ),
         }}
@@ -118,9 +119,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
-                About Your Family
-              </Text>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
+                About Your Household
+              </ThemedText>
             </View>
           ),
         }}
@@ -143,9 +144,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 SpondleBasic
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}
@@ -169,9 +170,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 SpondlePremium
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}
@@ -195,9 +196,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 Member Details
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}
@@ -220,9 +221,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 Notification Preference
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}
@@ -245,9 +246,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 Change Password
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}
@@ -270,9 +271,9 @@ export default function DashboardLayout() {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, color: "black", fontWeight: 600 }}>
                 Invite Family Member
-              </Text>
+              </ThemedText>
             </View>
           ),
         }}

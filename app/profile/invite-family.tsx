@@ -8,7 +8,6 @@ import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   useColorScheme,
   View,
@@ -25,6 +24,7 @@ import { useFormik } from "formik";
 import { addFamilyRole, getFamilyRoles, inviteFamilyMember } from "@/constants/profileService";
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "@/store/auth";
+import { ThemedText } from "@/components/ThemedText";
 
 const InviteFamily = () => {
   const colorScheme = useColorScheme();
@@ -206,9 +206,9 @@ const InviteFamily = () => {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                 Invite Family Member
-              </Text>
+              </ThemedText>
             </View>
           ),
           headerTitleAlign: "left",
@@ -274,6 +274,7 @@ const InviteFamily = () => {
             disabled={!formButtonDisabled}
             buttonStyle={{
               width: "48%",
+              paddingHorizontal: 0
             }}
           />
           <Button
@@ -330,6 +331,7 @@ const InviteFamily = () => {
             buttonStyle={{
               width: "48%",
               alignSelf: "center",
+              paddingHorizontal: 0
             }}
             disabled={!roleButtonDisabled}
             onPress={() => {

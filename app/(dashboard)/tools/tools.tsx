@@ -1,63 +1,17 @@
 import { router, Stack } from "expo-router";
-import { useCallback, useContext, useEffect, useState } from "react";
 import {
   FlatList,
-  Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   StyleSheet,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
   useColorScheme,
   View,
-  ScrollView,
-  RefreshControl,
-  ActivityIndicator,
 } from "react-native";
 // import { View } from "react-native-safe-area-context";
 import { tools } from "@/constants/data";
-import { GlobalContext } from "@/context/context";
-import { useAuthStore } from "@/store/auth";
-import { PromptCardLoader } from "@/components/home/PromptCardLoader";
 import { Colors } from "@/constants/Colors";
-import { TaskCardLoader } from "@/components/home/TaskCardLoader";
-import Toast from "react-native-toast-message";
-import { usePromptStore } from "@/store/prompts";
-import { getDailyPrompt } from "@/constants/promptService";
-import EmptyState from "@/components/ui/EmptyState";
-import { useTaskStore } from "@/store/tasks";
-import { getUserTasks } from "@/constants/taskService";
-import { DailyPromptCard } from "@/components/home/DailyPromptCard";
-import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
-import Entypo from "@expo/vector-icons/Entypo";
 import ToolsCard from "@/components/tools/chores/ToolsCard";
-import { getFolders } from "@/constants/toolService";
-const piggy = require("@/assets/images/finance.png");
 
 const Tools = () => {
   const colorScheme = useColorScheme();
-  const {
-    setChat,
-    setChatTheme,
-    setTopics,
-    setSeeHeader,
-    loadingProfile,
-    setLoadingProfile,
-    setPromptChat,
-  } = useContext(GlobalContext);
-
-  const { userProfile } = useAuthStore();
-  const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
-    usePromptStore();
-
-  const { upcomingTasks, setUpcomingTasks } = useTaskStore();
-
-  // STATES======================================
-  const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
-  const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
-  const [refreshing, setRefreshing] = useState(false);
-
 
   return (
     <>

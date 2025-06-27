@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -14,6 +13,7 @@ import { Colors } from "@/constants/Colors";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { formatTime } from "@/constants/functions";
+import { ThemedText } from "@/components/ThemedText";
 
 type InputProps = TextInputProps & {
   label?: string;
@@ -61,20 +61,20 @@ export const MultipleTimeInput: React.FC<InputProps> = ({
 
   return (
     <View style={[n.container]}>
-      {label && <Text style={[n.label]}>{label}</Text>}
+      {label && <ThemedText style={[n.label]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          <Text style={n.start}>Start</Text>
+          <ThemedText style={n.start}>Start</ThemedText>
           <TouchableOpacity onPress={() => showTimePicker()} style={n.button}>
-            <Text style={n.start}>{formatTime(startTime)}</Text>
+            <ThemedText style={n.start}>{formatTime(startTime)}</ThemedText>
           </TouchableOpacity>
         </View>
         
         <View style={n.startDate}>
-          <Text style={n.start}>End</Text>
+          <ThemedText style={n.start}>End</ThemedText>
           <TouchableOpacity onPress={() => showEndTimePicker()} style={n.button}>
-            <Text style={n.start}>{formatTime(endTime)}</Text>
+            <ThemedText style={n.start}>{formatTime(endTime)}</ThemedText>
           </TouchableOpacity>
         </View>
        
@@ -99,7 +99,7 @@ export const MultipleTimeInput: React.FC<InputProps> = ({
 
   
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      {error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };
@@ -112,7 +112,7 @@ const n = StyleSheet.create({
   label: {
     marginBottom: 6,
     color: "#333",
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
   },
   inputWrapper: {

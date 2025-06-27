@@ -1,7 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   Image,
@@ -326,7 +325,7 @@ const Chat: React.FC = () => {
                     },
                   ]}
                 >
-                  <Text
+                  <ThemedText
                     style={[
                       styles.headerText,
                       {
@@ -335,7 +334,7 @@ const Chat: React.FC = () => {
                     ]}
                   >
                     {promptDetails.question ?? promptChat?.question}
-                  </Text>
+                  </ThemedText>
                   <View style={styles.imageView}>
                     <Image
                       source={{
@@ -358,9 +357,9 @@ const Chat: React.FC = () => {
                   {loadingMsg ? (
                     <></>
                   ) : messages === null ? (
-                    <Text style={styles.prompt}>
+                    <ThemedText style={styles.prompt}>
                       Start a conversation with your partner
-                    </Text>
+                    </ThemedText>
                   ) : (
                     <></>
                   )}
@@ -412,9 +411,9 @@ const Chat: React.FC = () => {
                     ]}
                     onPress={handleNudgePartner}
                   >
-                    <Text style={[styles.nudgeButtonText, {}]}>
+                    <ThemedText style={[styles.nudgeButtonText, {}]}>
                       {loadNudge ? "Nudging..." : "Nudge your partner"}
-                    </Text>
+                    </ThemedText>
                   </TouchableOpacity>
                 )}
 
@@ -478,6 +477,7 @@ const Chat: React.FC = () => {
                 style={styles.input}
                 placeholder="Type Response"
                 value={message}
+                allowFontScaling={false}
                 onChangeText={setMessage}
               />
 
@@ -521,8 +521,8 @@ const styles = StyleSheet.create({
   headerText: {
     color: "#fff",
     fontSize: 22,
-    fontWeight: 500,
-    width: "60%",
+    fontWeight: 600,
+    width: "64%",
   },
   imageView: {
     position: "absolute",
@@ -584,6 +584,7 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "bold",
     fontSize: 16,
+    lineHeight: 16
   },
   inputContainer: {
     flexDirection: "row",

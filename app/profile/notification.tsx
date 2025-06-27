@@ -10,7 +10,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   useColorScheme,
   View,
@@ -29,6 +28,7 @@ import {
   setNotificationSettings,
 } from "@/constants/notificationService";
 import { Key } from "iconsax-react-native";
+import { ThemedText } from "@/components/ThemedText";
 
 const MemberDetails = () => {
   const colorScheme = useColorScheme();
@@ -113,9 +113,9 @@ const MemberDetails = () => {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
+              <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                 Notification Preference
-              </Text>
+              </ThemedText>
             </View>
           ),
           headerTitleAlign: "left",

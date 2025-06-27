@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Modal,
@@ -13,6 +12,7 @@ import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import { Button } from "./Button";
 import AntDesign from "@expo/vector-icons/AntDesign";
+import { ThemedText } from "../ThemedText";
 
 export type Option = {
   label: string;
@@ -31,6 +31,7 @@ type DropdownProps = {
   rightIcon?: React.ReactNode;
   containerStyle?: ViewStyle;
   inputStyle?: TextStyle;
+  labelStyle?: TextStyle;
   setAddOpen?: Function;
   ctaTitle?: string;
 };
@@ -47,6 +48,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   rightIcon,
   containerStyle,
   inputStyle,
+  labelStyle,
   setAddOpen,
   ctaTitle,
 }) => {
@@ -70,7 +72,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
   return (
     <View style={[styles.container, containerStyle]}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <ThemedText style={[styles.label, labelStyle]}>{label}</ThemedText>}
 
       <TouchableOpacity
         style={[styles.inputWrapper, error && styles.inputError]}
@@ -79,9 +81,9 @@ export const Dropdown: React.FC<DropdownProps> = ({
       >
         {leftIcon && <View style={styles.icon}>{leftIcon}</View>}
 
-        <Text style={[styles.input, !value && { color: "#999" }, inputStyle]}>
+        <ThemedText style={[styles.input, !value && { color: "#999" }, inputStyle]}>
           {getSelectedLabel()}
-        </Text>
+        </ThemedText>
 
         {rightIcon ? (
           <View style={styles.icon}>{rightIcon}</View>
@@ -95,7 +97,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         )}
       </TouchableOpacity>
 
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error && <ThemedText style={styles.errorText}>{error}</ThemedText>}
 
       <Modal visible={open} transparent animationType="fade">
         <TouchableOpacity
@@ -116,7 +118,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                     if(setId) setId(item.id)
                   }}
                 >
-                  <Text style={styles.optionText}>{item.label}</Text>
+                  <ThemedText style={styles.optionText}>{item.label}</ThemedText>
                 </TouchableOpacity>
               )}
             />
@@ -168,13 +170,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 16,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 14,
     borderWidth: 1,
     borderColor: Colors["light"].borderGray,
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 14,
+    lineHeight: 14,
     color: "#000",
   },
   icon: {
@@ -206,7 +209,8 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: 12,
+    lineHeight: 14,
     fontWeight: 600,
-    color: Colors["light"].borderGray,
+    color: Colors["light"].neutral600,
   },
 });

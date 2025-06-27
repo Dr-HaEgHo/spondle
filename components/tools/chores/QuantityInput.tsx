@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -13,6 +12,7 @@ import {
 import { Colors } from "@/constants/Colors";
 import { Input } from "@/components/ui/Input";
 import { Entypo } from "@expo/vector-icons";
+import { ThemedText } from "@/components/ThemedText";
 
 const emily = require("@/assets/images/emily.png");
 
@@ -40,27 +40,28 @@ export const QuantityInput: React.FC<InputProps> = ({
 }) => {
   return (
     <View style={[n.container]}>
-      {label && <Text style={[n.label]}>{label}</Text>}
+      {label && <ThemedText style={[n.label]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError]}>
         <View style={n.startDate}>
-          {/* <Text>{value}</Text> */}
+          {/* <ThemedText>{value}</ThemedText> */}
           <TextInput
             style={{
               // backgroundColor: "orange",
               flex: 1,
             }}
             value={value}
+            allowFontScaling={false}
             onChangeText={setValue}
           />
           <TouchableOpacity onPress={() => onAdd()} style={n.button}>
-            <Text style={n.start}>{metric}</Text>
+            <ThemedText style={n.start}>{metric}</ThemedText>
             <Entypo name="chevron-down" size={18} color="black" />
           </TouchableOpacity>
         </View>
       </View>
 
-      {error && <Text style={n.errorText}>{error}</Text>}
+      {error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };
@@ -73,7 +74,7 @@ const n = StyleSheet.create({
   label: {
     marginBottom: 6,
     color: "#333",
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
   },
   inputWrapper: {

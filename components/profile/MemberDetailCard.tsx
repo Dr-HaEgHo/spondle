@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { ThemedText } from "../ThemedText";
 
 type Props = {
   name: string;
@@ -29,8 +30,8 @@ const MemberDetailCard: React.FC<Props> = ({
         }}>
           <View style={styles.userInfo}>
             <View>
-              <Text style={styles.name}>{name}</Text>
-              <Text style={styles.email}>{email}</Text>
+              <ThemedText style={styles.name}>{name}</ThemedText>
+              <ThemedText style={styles.email}>{email}</ThemedText>
             </View>
             <TouchableOpacity onPress={onOptionsPress}>
               <Ionicons name="ellipsis-horizontal" size={20} color="#FF4D00" />
@@ -38,7 +39,7 @@ const MemberDetailCard: React.FC<Props> = ({
           </View>
 
           <TouchableOpacity style={styles.roleButton} onPress={onRolePress}>
-            <Text style={styles.roleText}>{role}</Text>
+            <ThemedText style={styles.roleText}>{role}Mum</ThemedText>
             <Ionicons name="chevron-down" size={16} color="#fff" />
           </TouchableOpacity>
         </View>
@@ -72,21 +73,23 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   name: {
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 14,
+    lineHeight: 14,
+    fontWeight: "400",
     color: "#FF4D00",
   },
   email: {
     fontSize: 14,
+    fontWeight: "400",
     color: "#FF4D00",
     marginTop: 2,
   },
   roleButton: {
     marginTop: 12,
     backgroundColor: "#FF4D00",
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 24,
+    paddingVertical: 7,
+    paddingHorizontal: 11,
+    borderRadius: 10,
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",

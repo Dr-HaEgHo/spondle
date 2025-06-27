@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -40,7 +39,6 @@ const FullShoppingList: React.FC = () => {
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [body, setBody] = useState<string>(note.body);
   const [title, setTitle] = useState<string>(note.title);
-
 
   const fetchNotes = async () => {
     try {
@@ -97,7 +95,7 @@ const FullShoppingList: React.FC = () => {
 
   useEffect(() => {
     debouncedUpdate(title, body);
-    console.log("THE TWO VALUES", title, body)
+    console.log("THE TWO VALUES", title, body);
   }, [title, body]);
 
   // useEffect(() => {
@@ -149,6 +147,7 @@ const FullShoppingList: React.FC = () => {
                 }}
               >
                 <TextInput
+                  allowFontScaling={false}
                   style={{
                     fontSize: 14,
                     fontWeight: 600,
@@ -165,10 +164,10 @@ const FullShoppingList: React.FC = () => {
                     setTitle(val);
                   }}
                 />
-                {/* <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                {/* <ThemedText style={{ fontSize: 14, fontWeight: 600 }}>
                   {title}
                   {folderId}
-                </Text> */}
+                </ThemedText> */}
                 <TouchableOpacity
                   onPress={() => setOpenEdit(!openEdit)}
                   style={{
@@ -215,8 +214,9 @@ const FullShoppingList: React.FC = () => {
             flex: 1,
           }}
         >
-          {/* {note !== null && <Text>{note.id}</Text>} */}
+          {/* {note !== null && <ThemedText>{note.id}</ThemedText>} */}
           <TextInput
+            allowFontScaling={false}
             style={[styles.input]}
             placeholderTextColor={Colors["light"].neutral400}
             multiline
@@ -231,78 +231,6 @@ const FullShoppingList: React.FC = () => {
           />
         </EmptyShoppingList>
       </KeyboardAvoidingView>
-      {/* 
-      <NotificationModal
-        title="Rename Template"
-        titleStyles={{
-          textAlign: "left",
-        }}
-        // subtitle="Enable Push Notification"
-        visible={openEdit}
-        onClose={() => setOpenEdit(false)}
-        onEnable={() => {
-          setOpenEdit(false);
-          // handle permission logic here
-        }}
-        setClose={setOpenEdit}
-        actionStyles={{
-          flexDirection: "column",
-          paddingHorizontal: 18,
-        }}
-      >
-        <View>
-          <Input
-            label="Template Name"
-            // onChangeText={(value) => setRole(value)}
-            labelStyle={{
-              fontWeight: 500,
-              fontSize: 12,
-            }}
-            containerStyle={{
-              marginBottom: 26,
-              marginTop: -6,
-            }}
-            placeholder=""
-          />
-        </View>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Button
-            title={loading ? "Saving..." : "Save"}
-            buttonStyle={{
-              width: "48%",
-              alignSelf: "center",
-              backgroundColor: Colors["light"].chorePurple,
-            }}
-            disabled={!formButtonDisabled}
-            onPress={() => {
-              // addNewRole();
-              setOpenEdit(false);
-            }}
-          />
-          <Button
-            title="Cancel"
-            variant="outline"
-            buttonStyle={{
-              width: "48%",
-              alignSelf: "center",
-              borderColor: Colors["light"].chorePurple,
-            }}
-            textStyle={{
-              color: Colors["light"].chorePurple,
-            }}
-            onPress={() => {
-              setOpenEdit(false);
-              // router.push("/(auth)/signup/interest-topic");
-            }}
-          />
-        </View>
-      </NotificationModal> */}
     </>
   );
 };

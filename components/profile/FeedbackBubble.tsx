@@ -2,7 +2,6 @@ import { ArrowDown, ArrowDown2, Smileys } from "iconsax-react-native";
 import { useContext } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -13,6 +12,7 @@ import {
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { chatThemes, Colors } from "@/constants/Colors";
 import { GlobalContext } from "@/context/context";
+import { ThemedText } from "../ThemedText";
 
 type MessageBubbleProps = {
   message: string;
@@ -51,11 +51,11 @@ export const FeedbackBubble: React.FC<MessageBubbleProps> = ({
             ]}
           >
             <View style={[styles.bubble, bubbleStyle, {backgroundColor: chatThemes[4].icon}]}>
-              <Text style={{
+              <ThemedText style={{
                 color: "white",
                 fontSize: 12,
                 fontWeight: 400
-              }}>{message}</Text>
+              }}>{message}</ThemedText>
             </View>
             {/* <Image source={avatar} style={styles.avatar} /> */}
           </View>
@@ -79,17 +79,17 @@ export const FeedbackBubble: React.FC<MessageBubbleProps> = ({
               borderBottomLeftRadius: 0,
               borderBottomRightRadius: 20,
               }]}>
-              <Text style={[styles.messageText, messageStyle]}>{message}</Text>
+              <ThemedText style={[styles.messageText, messageStyle]}>{message}</ThemedText>
             </View>
             <View style={[styles.avatar, {
               marginLeft: 0,
               marginRight: 8,
             }]}>
-              <Text style={{
-                fontSize: 28,
+              <ThemedText style={{
+                fontSize: 18,
                 fontWeight: 600,
                  color: "#FFD4BE"
-              }}>M</Text>
+              }}>M</ThemedText>
             </View>
           </View>
 
@@ -126,6 +126,7 @@ const styles = StyleSheet.create({
   messageText: {
     color: "white",
     fontSize: 12,
+    lineHeight: 15,
     fontWeight: 400,
   },
   avatar: {

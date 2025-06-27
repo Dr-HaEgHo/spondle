@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -19,6 +18,7 @@ import {
 import { GlobalContext } from "@/context/context";
 import { CheckBox } from "@/components/tools/chores/ShoppingCard";
 import { debounce } from "@/constants/functions";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -86,7 +86,7 @@ const FullShoppingList: React.FC = () => {
     fetchLists(shopList.id);
     // fetchLists(folderId as unknown as string);
   }, [folderId]);
-
+ 
   return (
     <>
       <Stack.Screen
@@ -115,9 +115,9 @@ const FullShoppingList: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Shopping List
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -133,9 +133,9 @@ const FullShoppingList: React.FC = () => {
         }}
       >
         {loading === true && <ActivityIndicator />}
-        <Text style={styles.category}>{shopList.Category}</Text>
+        <ThemedText style={styles.category}>{shopList.Category}</ThemedText>
         <View style={styles.detail}>
-          <Text style={styles.title}>{shopList.subCategory}</Text>
+          <ThemedText style={styles.title}>{shopList.subCategory}</ThemedText>
           <View style={styles.timeWrapper}>
             {/* CHECK ITEM ON THE LIST */}
             <View style={{ gap: 18 }}>
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   category: {
     color: Colors["light"].foreground,
     fontWeight: 500,
-    fontSize: 20,
+    fontSize: 18,
     marginBottom: 16,
     // marginLeft: 10,
   },
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   },
   detail: {},
   title: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 400,
     color: Colors["light"].foreground,
     lineHeight: 20,

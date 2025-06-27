@@ -147,9 +147,10 @@ const styles = StyleSheet.create({
     color: "#6B7280",
     // width: 100,
     textAlign: "right",
+    fontSize: 14,
   },
   headerText: {
-    fontSize: 18,
+    fontSize: 16,
     color: Colors["light"].dashHead,
     fontWeight: "600",
     textTransform: "capitalize"

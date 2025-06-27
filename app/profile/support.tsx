@@ -3,7 +3,6 @@ import { useContext, useEffect, useState } from "react";
 import {
   Image,
   StyleSheet,
-  Text,
   TextInput,
   TouchableOpacity,
   useColorScheme,
@@ -17,6 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import { Ionicons } from "@expo/vector-icons";
+import { ThemedText } from "@/components/ThemedText";
 
 const Support = () => {
   const colorScheme = useColorScheme();
@@ -68,12 +68,14 @@ const Support = () => {
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.text}>Hello! 🖐️</Text>
-        <Text style={styles.subtext}>How can we help you today?</Text>
+        <ThemedText style={styles.text}>Hello! 🖐️</ThemedText>
+        <ThemedText style={styles.subtext}>How can we help you today?</ThemedText>
 
         <View style={styles.container}>
           <TouchableOpacity style={styles.eachLink}>
-            <Text>Messages</Text>
+            <ThemedText style={{
+              fontSize: 12
+            }}>Messages</ThemedText>
             <Image
               source={require("@/assets/icons/message.png")}
               style={{
@@ -84,7 +86,9 @@ const Support = () => {
             />
           </TouchableOpacity>
           <TouchableOpacity style={styles.eachLink}>
-            <Text>Help</Text>
+            <ThemedText style={{
+              fontSize: 12
+            }}>Help</ThemedText>
             <Image
               source={require("@/assets/icons/help.png")}
               style={{
@@ -100,6 +104,7 @@ const Support = () => {
           <View style={[styles.inputContainer]}>
             <TextInput
               style={styles.input}
+              allowFontScaling={false}
               placeholder="Type Response"
               value={message}
               onChangeText={setMessage}
@@ -108,8 +113,8 @@ const Support = () => {
               <Image
                 source={require("@/assets/icons/search.png")}
                 style={{
-                  width: 24,
-                  height: 24,
+                  width: 18,
+                  height: 18,
                   resizeMode: "contain",
                 }}
               />
@@ -118,7 +123,7 @@ const Support = () => {
 
           {[1, 2, 3, 4].map((_, idx) => (
             <TouchableOpacity key={idx} style={[styles.eachLink, {paddingVertical: 6}]}>
-              <Text style={styles.question}>How do I find prompts?</Text>
+              <ThemedText style={styles.question}>How do I find prompts?</ThemedText>
               <Entypo
                 name="chevron-right"
                 size={18}
@@ -143,6 +148,7 @@ const Support = () => {
             style={styles.input}
             placeholder="Type Response"
             value={message}
+            allowFontScaling={false}
             onChangeText={setMessage}
           />
           <TouchableOpacity style={styles.sendButton}>
@@ -152,7 +158,7 @@ const Support = () => {
             /> */}
             <Ionicons
               name="send"
-              size={20}
+              size={18}
               color={chatThemes[4].sendButton}
             />
             {/* <Codicon name="codicon-save" size={30} color="#000" /> */}
@@ -235,6 +241,7 @@ const styles = StyleSheet.create({
   text: {
     fontWeight: "500",
     fontSize: 32,
+    lineHeight: 32,
     color: Colors["light"].background,
   },
   subtext: {
@@ -246,14 +253,16 @@ const styles = StyleSheet.create({
     marginTop: 8,
     color: "#333",
     fontSize: 14,
+    lineHeight: 14,
+    backgroundColor: "orange",
     fontWeight: "600",
   },
   buttons: {
     flexDirection: "row",
     justifyContent: "space-between",
     backgroundColor: Colors["light"].background,
-    paddingTop: 20,
-    paddingBottom: 40,
+    paddingTop: 14,
+    paddingBottom: 10,
   },
   modalOverlay: {
     flex: 1,
@@ -269,8 +278,9 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    paddingVertical: 14,
-    fontSize: 14,
+    paddingVertical: 10,
+    lineHeight: 15,
+    fontSize: 12,
     color: Colors["light"].profileTitle,
   },
   inputContainer2: {

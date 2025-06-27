@@ -11,7 +11,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   TouchableWithoutFeedback,
   useColorScheme,
@@ -34,6 +33,7 @@ import { useFormik } from "formik";
 import { getTopicsNoAuth, getUserFamily } from "@/constants/authService";
 import { updateFamily } from "@/constants/profileService";
 import Toast from "react-native-toast-message";
+import { ThemedText } from "@/components/ThemedText";
 
 const AboutYourFamily = () => {
   const colorScheme = useColorScheme();
@@ -180,9 +180,9 @@ const AboutYourFamily = () => {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: 600 }}>
-                About Your Family
-              </Text>
+              <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                About Your Household
+              </ThemedText>
             </View>
           ),
           headerTitleAlign: "left",
@@ -219,7 +219,7 @@ const AboutYourFamily = () => {
           onSelect={setFrequency}
           placeholder="Choose Frequency"
         />
-        <Text style={styles.label}>Select Topic of Interest</Text>
+        <ThemedText style={styles.label}>Select Topic of Interest</ThemedText>
         <View style={{ gap: 24 }}>
           {topics &&
             topics.map((item: any, idx: number) => (
@@ -245,6 +245,10 @@ const AboutYourFamily = () => {
           variant="primary"
           buttonStyle={{
             width: "48%",
+            paddingHorizontal: 0
+          }}
+          textStyle={{
+            fontSize: 14,
           }}
         />
         <Button

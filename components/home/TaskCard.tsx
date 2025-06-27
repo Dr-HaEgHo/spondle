@@ -1,7 +1,6 @@
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   ViewStyle,
@@ -9,6 +8,8 @@ import {
   ImageStyle,
   ImageSourcePropType,
 } from "react-native";
+import { ThemedText } from "../ThemedText";
+import { Colors } from "@/constants/Colors";
 
 type Avatar = {
   uri: ImageSourcePropType;
@@ -45,21 +46,26 @@ export const TaskCard: React.FC<TodoCardProps> = ({
         {/* Tag and Date */}
         <View style={styles.header}>
           <View style={[styles.tag, tagStyle]}>
-            <Text style={[styles.tagText, tagTextStyle]}>{tag}</Text>
+            <ThemedText style={[styles.tagText, tagTextStyle]}>{tag}</ThemedText>
           </View>
-          <Text style={[styles.dateText, dateTextStyle]}>{date}</Text>
+          {/* <ThemedText style={[styles.dateText, dateTextStyle]}>{date}</ThemedText> */}
         </View>
         {/* Title */}
-        <Text
+        <ThemedText
           numberOfLines={3}
           ellipsizeMode="tail"
           style={[styles.title, titleStyle]}
         >
           {title}
-        </Text>
+        </ThemedText>
       </View>
 
-      {/* Avatars */}
+      <View style={{
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      }}>
+        {/* Avatars */}
       <View style={styles.avatars}>
         {avatars.map((avatar, index) => (
           <Image
@@ -68,6 +74,8 @@ export const TaskCard: React.FC<TodoCardProps> = ({
             style={[styles.avatar, avatarStyle]}
           />
         ))}
+      </View>
+      <ThemedText style={[styles.tagText, {color: Colors['light'].neutral600}]}>Due</ThemedText>
       </View>
     </View>
   );
@@ -93,14 +101,15 @@ const styles = StyleSheet.create({
   },
   tag: {
     backgroundColor: "#F5C8B4",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 5,
+    paddingVertical: 2.5,
     borderRadius: 12,
   },
   tagText: {
     color: "#B85A2B",
     fontWeight: "400",
-    fontSize: 12,
+    fontSize: 10,
+    lineHeight: 12
   },
   dateText: {
     color: "#555",
@@ -110,6 +119,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "400",
     color: "#FF4F00",
+    lineHeight: 16
 
     // marginBottom:,
   },

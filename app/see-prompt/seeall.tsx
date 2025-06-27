@@ -78,7 +78,9 @@ const Prompt = () => {
             </TouchableOpacity>
           ),
           headerShadowVisible: true,
-          headerTitle: seeHeader,
+          headerTitle: () => (
+            <ThemedText style={{fontSize: 14, fontWeight: 600, color: "black"}}>{seeHeader}</ThemedText>
+          ),
           headerTitleAlign: "left",
         }}
       />

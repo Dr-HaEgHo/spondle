@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TextInputProps,
   StyleSheet,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "../ThemedText";
 
 type InputProps = TextInputProps & {
   label?: string;
@@ -48,7 +48,7 @@ export const Input: React.FC<InputProps> = ({
 
   return (
     <View style={[n.container, containerStyle]}>
-      {label && <Text style={[n.label, labelStyle]}>{label}</Text>}
+      {label && <ThemedText style={[n.label, labelStyle]}>{label}</ThemedText>}
 
       <View style={[n.inputWrapper, error && n.inputError, inputWrapperStyle]}>
         {leftIcon && <View style={n.icon}>{leftIcon}</View>}
@@ -59,6 +59,7 @@ export const Input: React.FC<InputProps> = ({
           secureTextEntry={hide}
           placeholderTextColor="#999"
           // onChangeText={handleChange}
+          allowFontScaling={false}
           {...props}
         />
 
@@ -71,7 +72,7 @@ export const Input: React.FC<InputProps> = ({
         )}
       </View>
 
-      { error && <Text style={n.errorText}>{error}</Text>}
+      { error && <ThemedText style={n.errorText}>{error}</ThemedText>}
     </View>
   );
 };
@@ -99,8 +100,9 @@ const n = StyleSheet.create({
   input: {
     flex: 1,
     color: "#000",
-    fontSize: 16,
-    paddingVertical: 10,
+    fontSize: 14,
+    lineHeight: 16,
+    paddingVertical: 15,
   },
   icon: {
     marginLeft: 6,

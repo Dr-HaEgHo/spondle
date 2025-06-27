@@ -2,12 +2,12 @@ import { Colors } from "@/constants/Colors";
 import { useState } from "react";
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ViewStyle,
   TextStyle,
 } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type Props = {
   isChecked?: boolean;
@@ -40,7 +40,7 @@ export const CheckInput: React.FC<Props> = ({
       <View style={styles.checkbox}>
         {isChecked || checked ? <View style={styles.innerSquare} /> : <></>}
       </View>
-      <Text style={[styles.label, labelStyle]}>{label}</Text>
+      <ThemedText style={[styles.label, labelStyle]}>{label}</ThemedText>
     </TouchableOpacity>
   );
 };
@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     padding: 17,
+    paddingHorizontal: 10
   },
   checkbox: {
     width: 22,
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Colors['light'].borderCheck,
     backgroundColor: Colors['light'].bgCheck,
-    borderRadius: 4,
+    borderRadius: 5,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 10,
@@ -72,7 +73,8 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   label: {
-    fontSize: 16,
+    fontSize: 14,
+    lineHeight: 20,
     color: Colors['light'].borderGray,
   },
 });

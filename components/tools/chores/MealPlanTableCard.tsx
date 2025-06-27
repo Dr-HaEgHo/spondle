@@ -2,13 +2,13 @@ import { Colors } from "@/constants/Colors";
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   Image,
 } from "react-native";
 import MiniMealPlannerTable from "./MiniMealPlannerTable";
+import { ThemedText } from "@/components/ThemedText";
 
 type Meal = {
   name: string;
@@ -58,7 +58,7 @@ export const MealPlanTableCard: React.FC<Props> = ({
           </View>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.text}>{data?.name}</Text>
+          <ThemedText style={styles.text}>{data?.name}</ThemedText>
         </View>
       </View>
     </TouchableOpacity>
@@ -67,6 +67,7 @@ export const MealPlanTableCard: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   container: {
+    // backgroundColor: "blue",
     backgroundColor: Colors["light"].tools100,
     borderRadius: 16,
     paddingHorizontal: 12,
@@ -87,6 +88,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 10,
+    lineHeight: 12,
     fontWeight: 500,
     color: Colors["light"].neutral700,
   },

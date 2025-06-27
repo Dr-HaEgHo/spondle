@@ -1,6 +1,7 @@
 import { Colors } from "@/constants/Colors";
 import { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TouchableOpacity, StyleSheet } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type Category = "All" | "Chat" | "Task" | "Prompt";
 
@@ -34,7 +35,7 @@ const CategorySelector: React.FC<Props> = ({ onSelectCategory }) => {
           ]}
           onPress={() => handlePress(category)}
         >
-          <Text
+          <ThemedText
             numberOfLines={1}
             style={[
               styles.text,
@@ -44,7 +45,7 @@ const CategorySelector: React.FC<Props> = ({ onSelectCategory }) => {
             ]}
           >
             {category}
-          </Text>
+          </ThemedText>
         </TouchableOpacity>
       ))}
     </View>
@@ -80,6 +81,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 12,
+    lineHeight: 14,
     fontWeight: "500",
   },
   selectedText: {

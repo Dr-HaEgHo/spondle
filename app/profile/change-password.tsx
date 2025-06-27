@@ -139,6 +139,7 @@ const ChangePassword = () => {
           variant="primary"
           buttonStyle={{
             width: "48%",
+            paddingHorizontal: 0
           }}
         />
         <Button

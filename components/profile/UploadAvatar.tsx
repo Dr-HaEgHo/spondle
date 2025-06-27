@@ -1,7 +1,6 @@
 import { FC, useState } from "react";
 import {
   View,
-  Text,
   Image,
   TouchableOpacity,
   StyleSheet,
@@ -15,6 +14,7 @@ import { Colors } from "@/constants/Colors";
 import { uploadToFirebase } from "@/constants/firebaseService";
 import { useAuthStore } from "@/store/auth";
 import { MediaTypeOptions } from "expo-image-picker";
+import { ThemedText } from "../ThemedText";
 
 interface props {
   containerStyles?: ViewStyle;
@@ -109,8 +109,8 @@ const UploadAvatar: FC<props> = ({ containerStyles, imageLink, setImageLink, loa
       </View>
 
       <View style={styles.textBlock}>
-        <Text style={styles.title}>Profile Picture</Text>
-        <Text style={styles.subtitle}>PNG, JPEG UNDER 10MB</Text>
+        <ThemedText style={styles.title}>Profile Picture</ThemedText>
+        <ThemedText style={styles.subtitle}>PNG, JPEG UNDER 10MB</ThemedText>
         <Button
           title="Upload new picture"
           fullWidth={false}
@@ -119,10 +119,11 @@ const UploadAvatar: FC<props> = ({ containerStyles, imageLink, setImageLink, loa
           textStyle={{
             fontWeight: 500,
             fontSize: 12,
-            color: Colors["light"].profileTitle,
+            color: Colors["light"].neutral600,
           }}
           buttonStyle={{
-            borderColor: Colors["light"].borderGray,
+            borderColor: Colors["light"].neutral300,
+            backgroundColor: Colors["light"].neutral200,
             paddingVertical: 8,
             paddingHorizontal: 13,
           }}
@@ -153,17 +154,20 @@ const styles = StyleSheet.create({
   title: {
     fontWeight: "bold",
     fontSize: 14,
+    lineHeight: 16,
     color: "#1F2937", // Tailwind slate-800
   },
   subtitle: {
     fontSize: 10,
+    lineHeight: 12,
     color: "#6B7280", // Tailwind gray-500
     marginTop: 8,
     marginBottom: 10,
   },
   button: {
     borderWidth: 1,
-    borderColor: "#D1D5DB", // Tailwind gray-300
+    borderColor: Colors['light'].neutral300, // Tailwind gray-300
+    backgroundColor: Colors['light'].neutral300, // Tailwind gray-300
     paddingHorizontal: 16,
     paddingVertical: Platform.OS === "ios" ? 10 : 8,
     borderRadius: 24,

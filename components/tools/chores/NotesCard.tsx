@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -13,6 +12,7 @@ import { getNotes } from "@/constants/toolService";
 import { formatDate, formatTime } from "@/constants/functions";
 import { router } from "expo-router";
 import { useToolStore } from "@/store/tools";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -80,7 +80,7 @@ const NotesCard: React.FC<CardProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.date}>April 2025</Text>
+      <ThemedText style={styles.date}>April 2025</ThemedText>
       {loading && <ActivityIndicator />}
 
       {/* DETAILS WRAPPER */}
@@ -97,18 +97,18 @@ const NotesCard: React.FC<CardProps> = ({
           >
             {/* DETAILS */}
             <View style={styles.detail}>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.time}>
+              <ThemedText style={styles.title}>{item.title}</ThemedText>
+              <ThemedText style={styles.body}>
                 {item.body === " " ? "No Note" : item.body}
-              </Text>
+              </ThemedText>
               <View style={styles.timeWrapper}>
-                <Text style={styles.time}>
+                <ThemedText style={styles.time}>
                   {formatDate(new Date(item.createdAt))}
-                </Text>
+                </ThemedText>
                 <View style={styles.dot}></View>
-                <Text style={styles.time}>
+                <ThemedText style={styles.time}>
                   {formatTime(new Date(item.createdAt))}
-                </Text>
+                </ThemedText>
               </View>
             </View>
           </TouchableOpacity>
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   },
   detail: {},
   title: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 500,
     color: Colors["light"].neutral600,
     lineHeight: 20,
@@ -156,9 +156,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
   },
-  time: {
+  body: {
     lineHeight: 20,
     fontSize: 10,
+    color: Colors["light"].neutral400,
+  },
+  time: {
+    lineHeight: 20,
+    fontSize: 8,
     color: Colors["light"].neutral400,
   },
   dot: {

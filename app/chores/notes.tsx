@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
@@ -38,6 +37,7 @@ const HomeStock: React.FC = () => {
 
   const createNote = async () => {
     setFolderId(null);
+    console.log("THEY HAVE ADDED NEW")
     const payload = {
       title: "Notes",
       body: "",
@@ -109,7 +109,7 @@ const HomeStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>Notes</Text>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>Notes</ThemedText>
               </View>
             </TouchableOpacity>
           ),

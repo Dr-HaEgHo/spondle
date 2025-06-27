@@ -132,10 +132,10 @@ const NewChore: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <Text style={{ fontSize: 14, fontWeight: 600 }}>
+                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
                   Add a meal
                   {/* {`to ${folderId}`} */}
-                </Text>
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
@@ -160,6 +160,9 @@ const NewChore: React.FC = () => {
                 placeholder="Omlete and toasts"
                 value={mealName}
                 onChangeText={setMealName}
+                inputStyle={{
+                  fontSize: 12
+                }}
               />
               <DropdownPush
                 label="Day of the week"
@@ -170,9 +173,12 @@ const NewChore: React.FC = () => {
               />
               <Input
                 label="Meal recipe link (Optional)"
-                placeholder="Omlete and toasts"
+                placeholder="https://www.link-to-omelette-and-toast.com"
                 value={link}
                 onChangeText={setLink}
+                inputStyle={{
+                  fontSize: 12
+                }}
               />
             </View>
             <View style={styles.buttons}>

@@ -10,11 +10,11 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
-  Text,
   View,
 } from "react-native";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import * as SecureStore from "expo-secure-store";
+import { ThemedText } from "@/components/ThemedText";
 
 const screenWidth = Dimensions.get("window").width;
 
@@ -80,11 +80,11 @@ const Onboarding = () => {
           <View style={i.content}>
             <MaskedView
               maskElement={
-                <Text
+                <ThemedText
                   style={[i.gradientText, { backgroundColor: "transparent" }]}
                 >
                   Spark Intentional
-                </Text>
+                </ThemedText>
               }
             >
               <LinearGradient
@@ -92,7 +92,7 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <Text style={[i.gradientText, { opacity: 100 }]}></Text>
+                <ThemedText style={[i.gradientText, { opacity: 100 }]}></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -101,11 +101,11 @@ const Onboarding = () => {
                 marginBottom: 8,
               }}
               maskElement={
-                <Text
+                <ThemedText
                   style={[i.gradientText, { backgroundColor: "transparent" }]}
                 >
                   Conversations
-                </Text>
+                </ThemedText>
               }
             >
               <LinearGradient
@@ -113,17 +113,17 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <Text style={[i.gradientText, { opacity: 100 }]}></Text>
+                <ThemedText style={[i.gradientText, { opacity: 100 }]}></ThemedText>
               </LinearGradient>
             </MaskedView>
 
             <MaskedView
               maskElement={
-                <Text
+                <ThemedText
                   style={[i.gradientPara, { backgroundColor: "transparent" }]}
                 >
                   Start intentional conversations that deepens the
-                </Text>
+                </ThemedText>
               }
             >
               <LinearGradient
@@ -131,7 +131,7 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <Text style={[i.gradientPara, { opacity: 100 }]}></Text>
+                <ThemedText style={[i.gradientPara, { opacity: 100 }]}></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -140,11 +140,11 @@ const Onboarding = () => {
                 marginBottom: 22,
               }}
               maskElement={
-                <Text
+                <ThemedText
                   style={[i.gradientPara, { backgroundColor: "transparent" }]}
                 >
                   bond between you and your partner
-                </Text>
+                </ThemedText>
               }
             >
               <LinearGradient
@@ -152,7 +152,7 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <Text style={[i.gradientPara, { opacity: 100 }]}></Text>
+                <ThemedText style={[i.gradientPara, { opacity: 100 }]}></ThemedText>
               </LinearGradient>
             </MaskedView>
 

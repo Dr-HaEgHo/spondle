@@ -30,9 +30,9 @@ export const s = StyleSheet.create({
   },
   subText:{
     color: Colors["light"].text,
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 400,
-    lineHeight: 16
+    lineHeight: 14
   },
   cta:{
     textAlign: "center",

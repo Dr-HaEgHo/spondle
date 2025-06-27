@@ -1,7 +1,6 @@
 import { Colors } from "@/constants/Colors";
 import React from "react";
 import {
-  Text,
   TouchableOpacity,
   ActivityIndicator,
   StyleSheet,
@@ -9,6 +8,7 @@ import {
   TextStyle,
   GestureResponderEvent,
 } from "react-native";
+import { ThemedText } from "../ThemedText";
 
 type ButtonProps = {
   title: string;
@@ -88,9 +88,9 @@ export const Button: React.FC<ButtonProps> = ({
       ) : (
         <>
           {iconFront && <>{iconFront}</>}
-          <Text style={[styles.text, getTextStyle(), textStyle]}>
+          <ThemedText style={[styles.text, getTextStyle(), textStyle]}>
             {title}
-          </Text>
+          </ThemedText>
           {icon && <>{icon}</>}
         </>
       )}
@@ -103,7 +103,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 16,
+    paddingVertical: 15,
+    // width: 345,
+    // height: 48,
     paddingHorizontal: 34,
     borderRadius: 20,
     alignSelf: "flex-start",
@@ -112,6 +114,7 @@ const styles = StyleSheet.create({
   text: {
     fontWeight: "600",
     fontSize: 14,
+    lineHeight: 16
   },
   disabled: {
     opacity: 0.5,

@@ -2,7 +2,6 @@ import { ArrowDown, ArrowDown2, Smileys } from "iconsax-react-native";
 import { useContext } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -52,7 +51,7 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
         <View style={[styles.wrapper, containerStyle]}>
           <View style={[styles.bubbleRow]}>
             <View style={[styles.bubble, bubbleStyle]}>
-              <Text style={[styles.messageText, messageStyle]}>{message}</Text>
+              <ThemedText style={[styles.messageText, messageStyle]}>{message}</ThemedText>
             </View>
             {/* <Image source={avatar} style={styles.avatar} /> */}
           </View>
@@ -140,7 +139,7 @@ export const ChatBubble: React.FC<MessageBubbleProps> = ({
                 },
               ]}
             >
-              <Text style={[styles.messageText, messageStyle]}>{message}</Text>
+              <ThemedText style={[styles.messageText, messageStyle]}>{message}</ThemedText>
             </View>
             {/* <Image
               source={avatar}
@@ -206,6 +205,7 @@ const styles = StyleSheet.create({
   messageText: {
     color: chatThemes[0].bubbleText,
     fontSize: 12,
+    lineHeight: 12,
     fontWeight: 400,
   },
   avatar: {

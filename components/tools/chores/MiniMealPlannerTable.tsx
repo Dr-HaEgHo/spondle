@@ -1,8 +1,8 @@
+import { ThemedText } from "@/components/ThemedText";
 import { Colors } from "@/constants/Colors";
 import React from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Linking,
   Pressable,
@@ -36,7 +36,7 @@ const MiniMealPlannerTable: React.FC<MealPlannerTableProps> = ({
         <View style={styles.firstColumnHeader} />
         {meals.map((meal) => (
           <View key={meal} style={styles.headerCell}>
-            <Text style={styles.headerText}>{meal}</Text>
+            <ThemedText style={styles.headerText}>{meal}</ThemedText>
           </View>
         ))}
       </View>
@@ -47,7 +47,7 @@ const MiniMealPlannerTable: React.FC<MealPlannerTableProps> = ({
           <View key={day} style={styles.row}>
             {/* Day Label */}
             <View style={styles.dayCell}>
-              <Text style={styles.dayText}>{day}</Text>
+              <ThemedText style={styles.dayText}>{day}</ThemedText>
             </View>
 
             {/* Meal Cells */}
@@ -63,12 +63,12 @@ const MiniMealPlannerTable: React.FC<MealPlannerTableProps> = ({
                 >
                   {cellData?.text || cellData?.link ? (
                     <View style={styles.card}>
-                      <Text style={[styles.cellText]}>
+                      <ThemedText style={[styles.cellText]}>
                         {cellData?.text || ""}
-                      </Text>
-                      <Text style={[cellData?.link && styles.link]}>
+                      </ThemedText>
+                      <ThemedText style={[cellData?.link && styles.link]}>
                         {cellData?.link || ""}
-                      </Text>
+                      </ThemedText>
                     </View>
                   ) : (
                     ""
@@ -110,6 +110,7 @@ const styles = StyleSheet.create({
     fontWeight: 500,
     color: "#fff",
     fontSize: 4,
+    lineHeight: 6,
   },
   rowWrapper: {
     borderTopWidth: 0,
@@ -132,6 +133,7 @@ const styles = StyleSheet.create({
   dayText: {
     fontWeight: "500",
     fontSize: 5,
+    lineHeight: 5,
     color: Colors["light"].neutral500,
   },
   cell: {

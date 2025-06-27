@@ -1,7 +1,8 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import React, { FC } from "react";
 import { Colors } from "@/constants/Colors";
 import { AntDesign } from "@expo/vector-icons";
+import { ThemedText } from "@/components/ThemedText";
 
 interface props {
   name: string;
@@ -21,7 +22,10 @@ const ShoppingListItem: FC<props> = ({ name, deleteAction }) => {
         justifyContent: "space-between",
       }}
     >
-      <Text>{name}</Text>
+      <ThemedText style={{
+        fontSize: 12,
+        lineHeight: 20,
+      }}>{name}</ThemedText>
       <TouchableOpacity onPress={() => deleteAction(name)}>
         <AntDesign name="close" size={18} color="black" />
       </TouchableOpacity>

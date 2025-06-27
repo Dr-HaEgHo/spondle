@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   TouchableOpacity,
@@ -13,6 +12,7 @@ import { GlobalContext } from "@/context/context";
 import { getStock, getStockById } from "@/constants/toolService";
 import { router } from "expo-router";
 import { useToolStore } from "@/store/tools";
+import { ThemedText } from "@/components/ThemedText";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -76,7 +76,7 @@ const StockCard: React.FC<CardProps> = ({
 
   return (
     <View style={styles.container}>
-      {title && <Text style={styles.date}>{title}</Text>}
+      {title && <ThemedText style={styles.date}>{title}</ThemedText>}
 
       {/* DETAILS WRAPPER */}
       {loading ? (
@@ -92,16 +92,16 @@ const StockCard: React.FC<CardProps> = ({
           >
             {/* DETAILS */}
             <View style={styles.detail}>
-              <Text style={styles.title}>{item.name}</Text>
+              <ThemedText style={styles.title}>{item.name}</ThemedText>
               {description && (
-                <Text style={styles.time}>
+                <ThemedText style={styles.time}>
                   Finally stumbled on something I think will really help us.
-                </Text>
+                </ThemedText>
               )}
               <View style={styles.timeWrapper}>
-                <Text style={styles.time}>
+                <ThemedText style={styles.time}>
                   {item.quantity} {item.metric}(s)
-                </Text>
+                </ThemedText>
               </View>
             </View>
           </TouchableOpacity>
@@ -125,7 +125,8 @@ const styles = StyleSheet.create({
   date: {
     color: Colors["light"].neutral500,
     fontWeight: 500,
-    fontSize: 10,
+    fontSize: 12,
+    lineHeight: 12
   },
   detailWrapper: {
     backgroundColor: Colors["light"].background,
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
   },
   detail: {},
   title: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 500,
     color: Colors["light"].neutral600,
     lineHeight: 20,

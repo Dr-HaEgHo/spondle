@@ -1,9 +1,10 @@
 import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Image, StyleSheet, TouchableOpacity } from "react-native";
 import moment from "moment";
 import { usePromptStore } from "@/store/prompts";
 import { router } from "expo-router";
 import { getPromptById } from "@/constants/promptService";
+import { ThemedText } from "../ThemedText";
 
 // Example: format timestamp
 const formattedDate = moment("2025-05-14T15:30:00Z").fromNow(); // e.g. "a few seconds ago"
@@ -68,31 +69,31 @@ const PromptCard: React.FC<Props> = ({ item }) => {
           <View style={styles.headerRow}>
               <View style={styles.tag}>
             {item.tag && (
-                <Text style={styles.tagText}>
+                <ThemedText style={styles.tagText}>
                   {item.room.type.toUpperCase()}
-                </Text>
+                </ThemedText>
             )}
               </View>
-            <Text style={styles.timestamp}>
+            <ThemedText style={styles.timestamp}>
               {moment(item.latestMessage?.createdAt).fromNow()}
-            </Text>
+            </ThemedText>
           </View>
 
           {/* Title */}
-          <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
+          <ThemedText style={styles.title} numberOfLines={2} ellipsizeMode="tail">
             {item.room?.description}
-          </Text>
+          </ThemedText>
 
           {/* Subtitle */}
-          <Text style={styles.subtitle} numberOfLines={1} ellipsizeMode="tail">
-            {item.latestMessage?.content}
-          </Text>
+          <ThemedText style={styles.subtitle} numberOfLines={1} ellipsizeMode="tail">
+            {item.latestMessage?.content} you responded
+          </ThemedText>
         </View>
 
         {/* Unread badge */}
         {item.unreadCount && item.unreadCount > 0 ? (
           <View style={styles.badge}>
-            <Text style={styles.badgeText}>{item.unreadCount}</Text>
+            <ThemedText style={styles.badgeText}>{item.unreadCount}</ThemedText>
           </View>
          ) : ""}
       </View>
@@ -129,29 +130,30 @@ const styles = StyleSheet.create({
   },
   tag: {
     backgroundColor: "#FFEFE6",
-    paddingHorizontal: 8,
+    paddingHorizontal: 15,
     paddingVertical: 2,
-    borderRadius: 6,
+    borderRadius: 20,
     marginRight: 8,
     maxWidth: "70%",
   },
   tagText: {
-    fontSize: 12,
+    fontSize: 9,
+    lineHeight: 11.8,
     fontWeight: "600",
     color: "#FF5C00",
   },
   timestamp: {
-    fontSize: 12,
+    fontSize: 10,
     color: "#999",
   },
   title: {
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: 14,
+    fontWeight: "600",
     color: "#1C1C1E",
-    lineHeight: 24,
+    lineHeight: 16,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 10,
     color: "#6E6E73",
     marginTop: 2,
   },

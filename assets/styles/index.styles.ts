@@ -8,7 +8,7 @@ export const i = StyleSheet.create({
     flex: 1,
   },
   container: {
-    paddingTop: 30
+    paddingTop: 30,
   },
   content: {
     width: "100%",
@@ -19,15 +19,15 @@ export const i = StyleSheet.create({
   },
   gradientText: {
     fontFamily: "Inter",
-    fontSize: 38,
+    fontSize: 36,
     fontWeight: "bold",
-    lineHeight: 44,
+    lineHeight: 36,
   },
   gradientPara: {
     fontFamily: "Inter",
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 400,
-    lineHeight: 18,
+    lineHeight: 14,
   },
 
 });

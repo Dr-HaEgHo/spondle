@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   Platform,
@@ -41,7 +40,7 @@ export const FileUploadInput: React.FC<FileInputProps> = ({
 
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <ThemedText style={styles.label}>{label}</ThemedText>}
 
       <TouchableOpacity
         style={styles.inputArea}
@@ -67,12 +66,12 @@ export const FileUploadInput: React.FC<FileInputProps> = ({
             gap: 2,
           }}
         >
-          <Text style={styles.boldText}>Click to upload </Text>
-          <Text style={styles.normalText}>or drag and drop</Text>
+          <ThemedText style={styles.boldText}>Click to upload </ThemedText>
+          <ThemedText style={styles.normalText}>or drag and drop</ThemedText>
         </View>
-        <Text style={styles.normalText2}>
+        <ThemedText style={styles.normalText2}>
           SVG, PNG, JPG orGIF (max. 800x400px)
-        </Text>
+        </ThemedText>
         
         <View style={styles.orLine}>
           <View style={s.line} />
@@ -81,10 +80,10 @@ export const FileUploadInput: React.FC<FileInputProps> = ({
         </View>
 
         <TouchableOpacity style={styles.button} onPress={pickDocument}>
-          <Text style={styles.buttonText}>Browse File</Text>
+          <ThemedText style={styles.buttonText}>Browse File</ThemedText>
         </TouchableOpacity>
 
-        {fileName && <Text style={styles.fileName}>Selected: {fileName}</Text>}
+        {fileName && <ThemedText style={styles.fileName}>Selected: {fileName}</ThemedText>}
       </TouchableOpacity>
     </View>
   );

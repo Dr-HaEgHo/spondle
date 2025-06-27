@@ -1,7 +1,8 @@
 import React from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import { View, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Button } from "./Button";
 import { Colors } from "@/constants/Colors";
+import { ThemedText } from "../ThemedText";
 
 
 const empty = require('@/assets/icons/empty.png')
@@ -28,8 +29,8 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         style={styles.image}
         resizeMode="contain"
       />
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.subtitle}>{subtitle}</Text>
+      <ThemedText style={styles.title}>{title}</ThemedText>
+      <ThemedText style={styles.subtitle}>{subtitle}</ThemedText>
 
       {actionLabel && onActionPress && (
         <Button
@@ -69,16 +70,19 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     textAlign: "center",
     color: Colors['light'].emptyHeader,
+    lineHeight: 12,
+    // backgroundColor: "red",
   },
   subtitle: {
     fontSize: 12,
     color: Colors['light'].emptySubheader,
     textAlign: "center",
+    // lineHeight: 14,
     marginBottom: 12,
   },
   buttonText: {
     color: "#fff",
     fontWeight: "600",
-    fontSize: 16,
+    fontSize: 12,
   },
 });

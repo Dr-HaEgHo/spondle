@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   Image,
@@ -19,6 +18,7 @@ import { msgStyles } from "@/components/messages/MessageCard";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { feedbacks } from "@/constants/data";
 import { FeedbackBubble } from "@/components/profile/FeedbackBubble";
+import { ThemedText } from "@/components/ThemedText";
 
 const uri =
   "https://s3-alpha-sig.figma.com/img/ba88/eb7b/4357ccf260ffcb69e9a74820541e8969?Expires=1745798400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=GdVdtes1zT8cUV6hzU~cMXgqb2mtSmLGsk7KbNPK4haY0WFXjymIjKMKJnPd5XZTq88RB2tm20NyUunnB6tKk9OqemUFRXhh7gCPBPw~Qq0RVZtY6bswJjN9u6JItOGMLbaqf-nVtjXt~jFI3aXTnl2hHeblyh9Bcg2bGrIuNiJrX~HowulHtO3PXaNP~txWmF~mDYX0ZgTzWHKUIyZlVUAQqx7LivYMf8TD9V73QASHjkNIOkv10RvLlrgDpS8IHHTzAdJDe9MqxEqas-ZLOb3OlMzRdShjzVvbR3xgkdt0ZTF~Lv7-nQrPdceWQs5rQNBKLQm4L9ZsziHaw3XiAQ__";
@@ -43,7 +43,7 @@ const Feedback: React.FC = () => {
         {/* Header */}
         <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={styles.scrollView}>
           {/* Conversation Prompt */}
-          <Text style={styles.prompt}>Ask us anything, or share your feedback</Text>
+          <ThemedText style={styles.prompt}>Ask us anything, or share your feedback</ThemedText>
 
           {feedbacks &&
             feedbacks.map((item, idx: number) => (
@@ -77,6 +77,7 @@ const Feedback: React.FC = () => {
             style={styles.input}
             placeholder="Type a message"
             value={message}
+            allowFontScaling={false}
             onChangeText={setMessage}
           />
           <TouchableOpacity style={styles.sendButton}>
@@ -160,6 +161,7 @@ const styles = StyleSheet.create({
   messageText: {
     color: "#333",
     fontSize: 14,
+    lineHeight: 14,
   },
   avatar: {
     width: 40,

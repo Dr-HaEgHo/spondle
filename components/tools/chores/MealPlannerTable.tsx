@@ -1,3 +1,4 @@
+import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { NotificationModal } from "@/components/ui/NotificationModal";
@@ -6,7 +7,6 @@ import { useToolStore } from "@/store/tools";
 import React, { useState } from "react";
 import {
   View,
-  Text,
   StyleSheet,
   Linking,
   Pressable,
@@ -47,7 +47,7 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
           <View style={styles.firstColumnHeader} />
           {meals.map((meal) => (
             <View key={meal} style={styles.headerCell}>
-              <Text style={styles.headerText}>{meal}</Text>
+              <ThemedText style={styles.headerText}>{meal}</ThemedText>
             </View>
           ))}
         </View>
@@ -58,7 +58,7 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
             <View key={day} style={styles.row}>
               {/* Day Label */}
               <View style={styles.dayCell}>
-                <Text style={styles.dayText}>{day}</Text>
+                <ThemedText style={styles.dayText}>{day}</ThemedText>
               </View>
 
               {/* Meal Cells */}
@@ -76,12 +76,12 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
                   >
                     {cellData?.text || cellData?.link ? (
                       <View style={styles.card}>
-                        <Text style={[styles.cellText]}>
+                        <ThemedText style={[styles.cellText]}>
                           {cellData?.text || ""}
-                        </Text>
-                        <Text style={[cellData?.link && styles.link]}>
+                        </ThemedText>
+                        <ThemedText style={[cellData?.link && styles.link]}>
                           {cellData?.link || ""}
-                        </Text>
+                        </ThemedText>
                       </View>
                     ) : (
                       ""
@@ -120,19 +120,19 @@ const MealPlannerTable: React.FC<MealPlannerTableProps> = ({
           }}
         >
           {mealDetails !== null && <View style={styles.modalContent}>
-            <Text style={styles.headerTitle}>Meal Name</Text>
-            <Text style={styles.title}>{mealDetails?.text}</Text>
-            <Text style={styles.headerLink2}>Link</Text>
+            <ThemedText style={styles.headerTitle}>Meal Name</ThemedText>
+            <ThemedText style={styles.title}>{mealDetails?.text}</ThemedText>
+            <ThemedText style={styles.headerLink2}>Link</ThemedText>
             <TouchableOpacity onPress={() => handleOpenLink(mealDetails?.link)}>
-              <Text style={styles.link2}>{mealDetails?.link}</Text>
+              <ThemedText style={styles.link2}>{mealDetails?.link}</ThemedText>
             </TouchableOpacity>
             
           </View>}
 
-          {/* <Text>
+          {/* <ThemedText>
             HI
             {mealDetails.text}
-          </Text> */}
+          </ThemedText> */}
         </View>
       </NotificationModal>
     </>

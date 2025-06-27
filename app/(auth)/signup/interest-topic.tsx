@@ -176,6 +176,7 @@ const InterestTopic = () => {
                 </ThemedText>
               </View>
 
+
               <View style={{ gap: 28 }}>
                 {loading === true ? (
                   <View
@@ -186,9 +187,9 @@ const InterestTopic = () => {
                       justifyContent: "center",
                     }}
                   >
-                    <ThemedText>Loading Topics</ThemedText>
+                    <ThemedText style={{fontSize: 12}}>Loading Topics</ThemedText>
                   </View>
-                ) : topics ? (
+                ) : topics && topics.length ? (
                   topics.map((item: any, idx: number) => (
                     <CheckInput
                       key={idx}
@@ -198,7 +199,7 @@ const InterestTopic = () => {
                   ))
                 ) : (
                   <View>
-                    <ThemedText>OOPS! No Data</ThemedText>
+                    <ThemedText style={{fontSize: 12, textAlign: "center"}}>OOPS! No Data</ThemedText>
                   </View>
                 )}
               </View>

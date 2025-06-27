@@ -8,6 +8,7 @@ import {
   ImageSourcePropType,
   TouchableOpacity,
 } from "react-native";
+import { ThemedText } from "@/components/ThemedText";
 
 type QuickActionCardProps = {
   title: string;
@@ -33,7 +34,7 @@ const ChoresCard: React.FC<QuickActionCardProps> = ({
       <View style={[styles.iconWrapper, { backgroundColor: iconBackground }]}>
         <Image source={icon} style={[styles.icon, { tintColor: color }]} />
       </View>
-      <Text style={[styles.title, { color }]}>{title}</Text>
+      <ThemedText style={[styles.title, { color }]}>{title}</ThemedText>
     </TouchableOpacity>
   );
 };
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
   },
   iconWrapper: {
     padding: 5,
-    borderRadius: 12,
+    borderRadius: 10,
   },
   icon: {
     width: 20,
@@ -59,6 +60,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 12,
+    lineHeight: 14,
     fontWeight: "500",
   },
 });
