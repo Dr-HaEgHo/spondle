@@ -12,6 +12,8 @@ type AuthState = {
 
   setup: string;
   isAuthenticated: boolean;
+  openPremium: boolean;
+
 
   login: (username: string, data: any) => void;
   setUserProfile: (data: any) => void;
@@ -19,6 +21,7 @@ type AuthState = {
   setFamilyName: (name: string) => void;
   setFamilyId: (name: string) => void;
   setSetup: (setup: string) => void;
+  setOpenPremium: (value: boolean) => void;
   setToken: (token: string) => void;
   setUserEmail: (email: string) => void;
   logout: () => void;
@@ -35,6 +38,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setup: "",
   userEmail: "",
   token: null,
+  openPremium: false,
 
   login: (username) => set({ user: username, isAuthenticated: true }),
   
@@ -44,6 +48,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setFamilyId: (id) => set({ familyId: id }),
   setUserEmail: (email) => set({ userEmail: email }),
   setSetup: (setup) => set({ setup: setup }),
+  setOpenPremium: (setup) => set({ openPremium: setup }),
   setToken: (token) => set({ token: token }),
   logout: () => set({ user: null, isAuthenticated: false }),
 }));

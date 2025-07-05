@@ -117,12 +117,25 @@ export const formatDateCons = (date: Date): string => {
   return `${year}-${month}-${day}`;
 };
 
+export const formatDateCal = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${month}-${year}`;
+};
+
 export const formatTimeCons = (date: Date): string => {
   const hours = String(date.getHours()).padStart(2, "0");
   const minutes = String(date.getMinutes()).padStart(2, "0");
   const seconds = String(date.getSeconds()).padStart(2, "0");
 
   return `${hours}:${minutes}:${seconds}`;
+};
+
+export const convertToISO = (dateStr: string): string => {
+  const date = new Date(dateStr);
+  return date.toISOString();
 };
 
 export function consolidateTimestamp(dateStr: string, timeStr: string) {
@@ -204,3 +217,26 @@ export function formatRelativeDate(timestamp: string): string {
     Math.abs(diffInDays) === 1 ? "" : "s"
   } ago`;
 };
+
+
+export function setColor(type: string): string {
+  let newColor: string
+  
+  switch(type) {
+    case "CHORES" : newColor ="#8959C6";
+    break;
+    case "FINANCE" : newColor ="#FB81B7";
+    break;
+    case "BABY_PREP" : newColor ="#C659B0";
+    break;
+    case "FAMILY_HEALTH" : newColor ="#6FB062";
+    break;
+    case "KIDS" : newColor ="#FF681D";
+    break;
+    case "TRAVEL_PLANNING" : newColor = "#668CFF";
+    break;
+    default : newColor ="#8959C6";
+  }
+
+  return newColor;
+}

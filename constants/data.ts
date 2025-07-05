@@ -167,14 +167,14 @@ export const tools = [
     icon: require("@/assets/images/travel.png"),
     route: "", 
   },
-  {
-    title: "New Folder",
-    subtitle: "Create new folder",
-    backgroundColor: "#FFEEFC",       // light blue
-    accentColor: "#FF0D69",           // bright blue
-    icon: require("@/assets/images/new-folder.png"),
-    route: "", 
-  },
+  // {
+  //   title: "New Folder",
+  //   subtitle: "Create new folder",
+  //   backgroundColor: "#FFEEFC",       // light blue
+  //   accentColor: "#FF0D69",           // bright blue
+  //   icon: require("@/assets/images/new-folder.png"),
+  //   route: "", 
+  // },
 ];
 
 export const chats = [
@@ -1096,3 +1096,46 @@ export const metricUnits = [
   { label: "Pack", value: "Pack" },
 ];
 
+export const calendarTasks = [
+  {id: 1, type: "CHORE", description: "Doctor's Appointment", start:"10:00am", end:"12:00pm"},
+  {id: 2, type: "FINANCE", description: "Pay School Fees", start:"10:00am", end:"12:00pm"},
+  {id: 3, type: "BABY_PREP", description: "Baby J's Diaper restock", start:"10:00am", end:"12:00pm"},
+  {id: 4, type: "FAMILY_HEALTH", description: "Gym tutor meeting", start:"10:00am", end:"12:00pm"},
+  {id: 5, type: "KIDS", description: "Baby J's Play date", start:"10:00am", end:"12:00pm"},
+  {id: 6, type: "TRAVEL_PLANNING", description: "Choose Accommodation for summer trip", start:"10:00am", end:"12:00pm"},
+  {id: 7, type: "KIDS", description: "Baby J's Play date", start:"10:00am", end:"12:00pm"},
+]
+
+const chore = require('@/assets/icons/create-chore.png')
+const prompt = require('@/assets/icons/start-chat.png')
+const note = require('@/assets/icons/add-note.png')
+const event = require('@/assets/icons/create-event.png')
+const family = require('@/assets/icons/invite-family.png')
+
+export const quickActions = [
+  {
+    title: "Create a chore",
+    icon: chore, // e.g. from MaterialCommunityIcons
+    route: "/chores",
+  },
+  {
+    title: "Start a prompt",
+    icon: prompt,
+    route: "/prompts/start",
+  },
+  {
+    title: "Add a note",
+    icon: note,
+    route: "/notes/add",
+  },
+  {
+    title: "Create an event",
+    icon: event,
+    route: "/events/create",
+  },
+  {
+    title: "Invite family member",
+    icon: family,
+    route: "/family/invite",
+  },
+];

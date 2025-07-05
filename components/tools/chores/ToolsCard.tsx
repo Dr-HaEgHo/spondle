@@ -66,9 +66,9 @@ const styles = StyleSheet.create({
     height: 40,
   },
   title: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "600",
-    lineHeight: 12,
+    lineHeight: 16,
     marginBottom: 4,
   },
   subtitle: {

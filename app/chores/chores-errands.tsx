@@ -22,16 +22,17 @@ const image = require("@/assets/images/chores.png");
 const ChoresErrands: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const [ loading, setLoading ] = useState<boolean>(false)
-  const { userProfile } = useAuthStore()
+  const { userProfile, setOpenPremium } = useAuthStore()
 
 
   const checkStatusAndRoute = (item: string) => {
     if(userProfile === null) return
 
-    if(userProfile.plan === "FREE"){
-      router.push('/profile/premium');
-      return
-    }
+    // if(userProfile.plan === "FREE"){
+    //   setOpenPremium(true)
+    //   // router.replace('/profile/premium');
+    //   return
+    // }
                     
     router.push(item);
   };

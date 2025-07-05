@@ -13,7 +13,7 @@ const icon = require("@/assets/images/orangeblock1.png");
 
 type ListItem = {
   id?: any;
-  type?: "message" | "tool" | "prompt";
+  type?: any;
   title?: string;
   subtitle?: string;
   timestamp?: string;
@@ -24,18 +24,21 @@ type ListItem = {
   promptId: string;
   tag?: string;
   icon?: any; // image source (local or remote)
+  name: string;
 };
 
 interface Props {
-  item: ListItem;
+  item: any;
+  setLoading: Function;
 }
 
-const PromptCard: React.FC<Props> = ({ item }) => {
+const PromptCard: React.FC<Props> = ({ item, setLoading }) => {
   const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
     usePromptStore();
 
   const handlePress = async (id: string) => {
     console.log("this is the IDEEEE:::", id);
+    setLoading(true)
     try {
       const res = await getPromptById(id);
       console.log("FETCH SUCCESS:::::::", res.prompt);
@@ -44,8 +47,10 @@ const PromptCard: React.FC<Props> = ({ item }) => {
         handlePromptId(id);
         router.push("/(chat)/chat");
       }
+      setLoading(false);
     } catch (err) {
       console.log("fetch error:::::", err);
+      setLoading(false);
     }
   };
 
@@ -61,32 +66,40 @@ const PromptCard: React.FC<Props> = ({ item }) => {
   // router.push("/(chat)/chat");
 
   return (
-    <TouchableOpacity onPress={() => handlePress(item.room.promptId)}>
+    <TouchableOpacity onPress={() => handlePress(item.prompt.id)}>
       <View style={styles.container}>
         <Image source={icon} style={styles.icon} />
         <View style={styles.content}>
           {/* Tag and Timestamp Row */}
           <View style={styles.headerRow}>
-              <View style={styles.tag}>
-            {item.tag && (
+            <View style={styles.tag}>
+              {item.tag && (
                 <ThemedText style={styles.tagText}>
-                  {item.room.type.toUpperCase()}
+                  {item?.type.toUpperCase()}
                 </ThemedText>
-            )}
-              </View>
+              )}
+            </View>
             <ThemedText style={styles.timestamp}>
-              {moment(item.latestMessage?.createdAt).fromNow()}
+              {moment(item.lastMessage?.createdAt).fromNow()}
             </ThemedText>
           </View>
 
           {/* Title */}
-          <ThemedText style={styles.title} numberOfLines={2} ellipsizeMode="tail">
-            {item.room?.description}
+          <ThemedText
+            style={styles.title}
+            numberOfLines={2}
+            ellipsizeMode="tail"
+          >
+            {item.name}
           </ThemedText>
 
           {/* Subtitle */}
-          <ThemedText style={styles.subtitle} numberOfLines={1} ellipsizeMode="tail">
-            {item.latestMessage?.content} you responded
+          <ThemedText
+            style={styles.subtitle}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
+            {item.latestMessage?.content ?? "you responded"} 
           </ThemedText>
         </View>
 
@@ -95,7 +108,9 @@ const PromptCard: React.FC<Props> = ({ item }) => {
           <View style={styles.badge}>
             <ThemedText style={styles.badgeText}>{item.unreadCount}</ThemedText>
           </View>
-         ) : ""}
+        ) : (
+          ""
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -126,7 +141,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 4,
+    marginBottom: 8,
   },
   tag: {
     backgroundColor: "#FFEFE6",

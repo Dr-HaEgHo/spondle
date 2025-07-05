@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Image,
   ImageSourcePropType,
+  Text,
 } from "react-native";
 import { FC, useCallback, useContext, useEffect, useState } from "react";
 import CategorySelector from "@/components/messages/CategorySelector";
@@ -33,7 +34,7 @@ import { ThemedText } from "@/components/ThemedText";
 
 const dummy = require("@/assets/icons/Profile-lo.png");
 
-interface NameCardProps {
+export interface NameCardProps {
   image: string;
   id: string;
   role: string;
@@ -41,7 +42,7 @@ interface NameCardProps {
   handlePress: (role: string) => void;
 }
 
-const NameCard: FC<NameCardProps> = ({
+export const NameCard: FC<NameCardProps> = ({
   image,
   id,
   role = "",
@@ -51,16 +52,16 @@ const NameCard: FC<NameCardProps> = ({
   return (
     <TouchableOpacity
       onPress={() => handlePress(id)}
-      style={{ flexDirection: "row", gap: 6 }}
+      style={{ flexDirection: "row", gap: 8 }}
     >
       <View
         style={{
-          height: 20,
-          width: 20,
-          borderRadius: 20,
+          height: 24,
+          width: 24,
+          borderRadius: 24,
           overflow: "hidden",
           backgroundColor: "#D9d9d9",
-          gap: 14,
+          gap: 16,
         }}
       >
         <Image
@@ -75,17 +76,18 @@ const NameCard: FC<NameCardProps> = ({
       <View>
         <ThemedText
           style={{
-            fontSize: 10,
+            fontSize: 12,
             lineHeight: 12,
             fontWeight: 600,
             color: Colors["light"].neutral700,
+            marginBottom: 2,
           }}
         >
           {role}
         </ThemedText>
         <ThemedText
           style={{
-            fontSize: 8,
+            fontSize: 10,
             lineHeight: 10,
             fontWeight: 400,
             color: Colors["light"].neutral500,
@@ -102,6 +104,7 @@ const MessagesHome = () => {
   const [cat, setCat] = useState("All");
   const [refreshing, setRefreshing] = useState(false);
   const [openPopup, setOpenPopup] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const { setChat, setChatTheme, rmId, setUserMsg } = useContext(GlobalContext);
   // const [ chatRooms, setChatRooms ] = useState([])
@@ -160,9 +163,16 @@ const MessagesHome = () => {
 
   const fetchChatRooms = async () => {
     let newArr: any = [];
+    setLoading(true);
     try {
       const response = await getChatrooms();
-      console.log("ROOMS SUCCESS::::::", response.rooms.map((room: any) => room.latestMessage !== null ? room.latestMessage.createdAt : room ));
+      console.log("ROOMS SUCCESS OF THE TYPE::::::", response.rooms[0].type);
+      // console.log(
+      //   "ROOMS SUCCESS::::::",
+      //   response.rooms.map((room: any) =>
+      //     room.latestMessage !== null ? room.latestMessage.createdAt : room
+      //   )
+      // );
 
       if (response && response.rooms) {
         newArr = response.rooms
@@ -175,7 +185,10 @@ const MessagesHome = () => {
       }
       // console.log("ROOMS INFORMATION:::::", response)
       setRooms(newArr);
+      setLoading(false);
+      console.log("ROOMS SUCCESS OF THE TYPE ROOMS::::::", rooms[0].type);
     } catch (err) {
+      setLoading(false);
       console.log("ROOMS ERROR::::::", err);
     }
   };
@@ -195,170 +208,178 @@ const MessagesHome = () => {
   }, []);
 
   // console.log("THE CHANGED ROOMS:::::::", rooms);
-  useEffect(() => {}, []);
+  useEffect(() => {
+    fetchChatRooms();
+  }, []);
 
   return (
-    <SafeAreaView style={styles.safeContainer}>
-      <View style={styles.fabWrapper}>
-        <TouchableOpacity
-          onPress={() => {
-            setOpenPopup(!openPopup);
-          }}
-          style={styles.fab}
-        >
-          {/* <Entypo name="plus" size={24} color={Colors["light"].primary} /> */}
-          <AntDesign
-            name="message1"
-            size={24}
-            color={Colors["light"].primary}
-          />
-        </TouchableOpacity>
+    <>
+      {loading && (
+        <View style={styles.loader}>
+          {/* <Text>Hello World</Text> */}
+        </View>
+      )}
+      <SafeAreaView style={styles.safeContainer}>
+        <View style={styles.fabWrapper}>
+          <TouchableOpacity
+            onPress={() => {
+              setOpenPopup(!openPopup);
+            }}
+            style={styles.fab}
+          >
+            {/* <Entypo name="plus" size={24} color={Colors["light"].primary} /> */}
+            <AntDesign
+              name="message1"
+              size={24}
+              color={Colors["light"].primary}
+            />
+          </TouchableOpacity>
 
-        {/* MEMBERS DISPLAY CARD */}
-        <View
-          style={{
-            // width: 167,
-            paddingHorizontal: 8,
-            backgroundColor: Colors["light"].neutral50,
-            borderRadius: 20,
-            marginBottom: 20,
-            gap: 14,
-            overflow: "hidden",
-            paddingVertical: openPopup === true ? 6 : 0,
-            paddingBottom: openPopup === true ? 12 : 0,
-            height: openPopup === true ? "auto" : 0,
-          }}
-        >
-          <ThemedText
+          {/* MEMBERS DISPLAY CARD */}
+          <View
             style={{
-              textAlign: "center",
-              paddingVertical: 5,
-              paddingHorizontal: 45,
-              fontSize: 9,
-              fontWeight: 400,
-              lineHeight: 10,
-              borderBottomWidth: 1,
-              borderBottomColor: Colors["light"].borderGrayLighter,
-              color: Colors["light"].neutral500,
+              // width: 167,
+              paddingHorizontal: 8,
+              backgroundColor: Colors["light"].neutral50,
+              borderRadius: 20,
+              marginBottom: 20,
+              gap: 14,
+              overflow: "hidden",
+              paddingVertical: openPopup === true ? 6 : 0,
+              paddingBottom: openPopup === true ? 12 : 0,
+              height: openPopup === true ? "auto" : 0,
             }}
           >
-            Send a message
-          </ThemedText>
+            <ThemedText
+              style={{
+                textAlign: "center",
+                paddingVertical: 5,
+                paddingHorizontal: 45,
+                fontSize: 12,
+                fontWeight: 400,
+                lineHeight: 10,
+                borderBottomWidth: 1,
+                borderBottomColor: Colors["light"].borderGrayLighter,
+                color: Colors["light"].neutral500,
+              }}
+            >
+              Send a message
+            </ThemedText>
 
-          {familyMembers === null ? (
-            <View>
-              <ThemedText>Invite a family member</ThemedText>
-            </View>
-          ) : (
-            familyMembers.map((item: any, idx: number) => (
-              <NameCard
-                handlePress={() =>
-                  fetchChatRoomsById(item.firstName, item.id, item.photoUrl)
-                }
-                id={item.id}
-                key={idx}
-                image={item.photoUrl}
-                role={"Role"}
-                name={`${item.firstName} ${item.lastName}`}
-              />
-            ))
-          )}
+            {familyMembers === null ? (
+              <View>
+                <ThemedText>Invite a family member</ThemedText>
+              </View>
+            ) : (
+              familyMembers.map((item: any, idx: number) => (
+                <NameCard
+                  handlePress={() =>
+                    fetchChatRoomsById(item.firstName, item.id, item.photoUrl)
+                  }
+                  id={item.id}
+                  key={idx}
+                  image={item.photoUrl}
+                  role={"Role"}
+                  name={`${item.firstName} ${item.lastName}`}
+                />
+              ))
+            )}
+          </View>
         </View>
-      </View>
-      <CategorySelector
-        onSelectCategory={(cate) => {
-          setCat(cate);
-        }}
-      />
+        <CategorySelector
+          onSelectCategory={(cate) => {
+            setCat(cate);
+          }}
+        />
 
-
-      {cat === "All" && rooms !== null && (
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={rooms}
-          keyExtractor={(item, idx: any) => idx}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
-          renderItem={({ item }) => (
-            <View>
-              {item.room.type === "Tools" && (
-                <TouchableOpacity onPress={() => handleTasks(item)}>
-                  <ToolsCard item={item} />
-                </TouchableOpacity>
-              )}
-              {item.room.type === "PROMPT" && (
-                <TouchableOpacity onPress={() => handlePrompts(item)}>
-                  <PromptCard item={item} />
-                </TouchableOpacity>
-              )}
-              {item.room.type === "CHAT" && (
-                <TouchableOpacity onPress={() => handleChats(item)}>
-                  <MessageCard item={item} />
-                </TouchableOpacity>
-              )}
-            </View>
-          )}
-        />
-      )}
-      {cat === "Chat" && rooms !== null && (
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={rooms}
-          keyExtractor={(itemm, idx: any) => idx}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
-          renderItem={({ item }: { item: any }) => (
-            <View>
-              {item.room.type === "CHAT" && (
-                <TouchableOpacity onPress={() => handleChats(item)}>
-                  <MessageCard item={item} />
-                </TouchableOpacity>
-              )}
-            </View>
-          )}
-        />
-      )}
-      {cat === "Task" && rooms !== null && (
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={LIST_DATA}
-          keyExtractor={(item, idx: any) => idx}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
-          renderItem={({ item }) => (
-            <View>
-              {item.tag === "Tools" && (
-                <TouchableOpacity onPress={() => handleTasks(item)}>
-                  <ToolsCard item={item} />
-                </TouchableOpacity>
-              )}
-            </View>
-          )}
-        />
-      )}
-      {cat === "Prompt" && rooms !== null && (
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={rooms}
-          keyExtractor={(item, idx: any) => idx}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
-          renderItem={({ item }) => (
-            <View>
-              {item.room.type === "PROMPT" && (
-                <TouchableOpacity onPress={() => handlePrompts(item)}>
-                  <PromptCard item={item} />
-                </TouchableOpacity>
-              )}
-            </View>
-          )}
-        />
-      )}
-    </SafeAreaView>
+        {cat === "All" && rooms !== null && (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={rooms}
+            keyExtractor={(item, idx: any) => idx}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            renderItem={({ item }) => (
+              <View>
+                {item.type === "Tools" && (
+                  <TouchableOpacity onPress={() => handleTasks(item)}>
+                    <ToolsCard item={item} />
+                  </TouchableOpacity>
+                )}
+                {item.type === "PROMPT" && (
+                  <TouchableOpacity onPress={() => handlePrompts(item)}>
+                    <PromptCard setLoading={setLoading} item={item} />
+                  </TouchableOpacity>
+                )}
+                {item.type === "CHAT" && (
+                  <TouchableOpacity onPress={() => handleChats(item)}>
+                    <MessageCard item={item} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          />
+        )}
+        {cat === "Chat" && rooms !== null && (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={rooms}
+            keyExtractor={(itemm, idx: any) => idx}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            renderItem={({ item }: { item: any }) => (
+              <View>
+                {item.type === "CHAT" && (
+                  <TouchableOpacity onPress={() => handleChats(item)}>
+                    <MessageCard item={item} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          />
+        )}
+        {cat === "Task" && rooms !== null && (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={LIST_DATA}
+            keyExtractor={(item, idx: any) => idx}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            renderItem={({ item }) => (
+              <View>
+                {item.tag === "Tools" && (
+                  <TouchableOpacity onPress={() => handleTasks(item)}>
+                    <ToolsCard item={item} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          />
+        )}
+        {cat === "Prompt" && rooms !== null && (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={rooms}
+            keyExtractor={(item, idx: any) => idx}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            renderItem={({ item }) => (
+              <View>
+                {item.type === "PROMPT" && (
+                  <TouchableOpacity onPress={() => handlePrompts(item)}>
+                    <PromptCard setLoading={setLoading} item={item} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          />
+        )}
+      </SafeAreaView>
+    </>
   );
 };
 
@@ -368,6 +389,7 @@ const styles = StyleSheet.create({
   safeContainer: {
     backgroundColor: Colors["light"].background,
     flex: 1,
+    // position: "relative"
   },
   fabWrapper: {
     position: "absolute",
@@ -390,5 +412,15 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
+  },
+  loader: {
+    // backgroundColor: "orange",
+    flex: 1,
+    width: "100%",
+    height: "100%",
+    position: "absolute",
+    zIndex: 9999,
+    top: 0,
+    left: 0,
   },
 });

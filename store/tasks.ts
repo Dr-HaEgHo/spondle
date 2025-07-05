@@ -1,13 +1,13 @@
 import { create } from "zustand";
 
-type PromptsState = {
+type TaskState = {
   upcomingTasks: any | null;
 
 
-  setUpcomingTasks : (prompt: any) => void;
+  setUpcomingTasks : (tasks: any) => void;
 };
 
-export const useTaskStore = create<PromptsState>((set) => ({
+export const useTaskStore = create<TaskState>((set) => ({
   upcomingTasks: null,
 
   

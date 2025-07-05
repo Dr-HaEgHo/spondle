@@ -67,15 +67,15 @@ export const TaskCard: React.FC<TodoCardProps> = ({
       }}>
         {/* Avatars */}
       <View style={styles.avatars}>
-        {avatars.map((avatar, index) => (
+        {avatars.map((avatar: any, index) => (
           <Image
             key={index}
-            source={avatar.uri}
+            source={{uri: avatar.user.photoUrl}}
             style={[styles.avatar, avatarStyle]}
           />
         ))}
       </View>
-      <ThemedText style={[styles.tagText, {color: Colors['light'].neutral600}]}>Due</ThemedText>
+      <ThemedText style={[styles.tagText, {color: Colors['light'].neutral600}]}>Due {date}</ThemedText>
       </View>
     </View>
   );

@@ -12,7 +12,7 @@ import {
   RefreshControl,
 } from "react-native";
 import { TaskCard } from "@/components/home/TaskCard";
-import { tasks } from "@/constants/data";
+import { quickActions, tasks } from "@/constants/data";
 import { GlobalContext } from "@/context/context";
 import { useAuthStore } from "@/store/auth";
 import { PromptCardLoader } from "@/components/home/PromptCardLoader";
@@ -26,13 +26,14 @@ import { useTaskStore } from "@/store/tasks";
 import { DailyPromptCard } from "@/components/home/DailyPromptCard";
 import { NoDailyPromptCard } from "@/components/home/NoDailyPrompt";
 import Entypo from "@expo/vector-icons/Entypo";
-import { getTasks } from "@/constants/homeService";
+import { getTasks, getTasksByDate } from "@/constants/homeService";
+import { NameCard } from "../messages/messages-home";
+import { QuickCard } from "@/components/home/QuickCard";
+import { formatRelativeDate } from "@/constants/functions";
 
 const Home = () => {
   const colorScheme = useColorScheme();
-  const {
-    loadingProfile,
-  } = useContext(GlobalContext);
+  const { loadingProfile } = useContext(GlobalContext);
 
   const { userProfile } = useAuthStore();
   const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
@@ -44,7 +45,7 @@ const Home = () => {
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
   const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState(false);
-
+  const [ openPopup, setOpenPopup ] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -52,6 +53,7 @@ const Home = () => {
     try {
       // call your data fetch function here
       await fetchDailyPrompt(); // or fetchDashboardData()
+      await fetchTasks();
       // await fetchTasks();
     } catch (error) {
       console.error("Refresh failed:", error);
@@ -101,15 +103,20 @@ const Home = () => {
 
   const fetchTasks = async () => {
     setLoadingPrompt(true);
+    const date = new Date();
+    console.log("THIS IS DATE SHA", date);
     try {
-      const res = await getTasks();
+      // const res = await getTasks();
+      const res = await getTasksByDate(date);
       if (res) {
-        console.log("THESE ARE THE TASKS SUCCESS::::::", res)
-        // setUpcomingTasks(res.tasks);
+        // console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0].TaskUser[0].user.photoUrl);
+        console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0]);
+        setUpcomingTasks(res.dailyTasks);
       }
       setLoadingPrompt(false);
     } catch (err) {
-      Toast.show({ 
+      console.log("THESE ARE THE TASKS ERROR::::::", err);
+      Toast.show({
         type: "error",
         text1: "Error Loading tasks",
       });
@@ -149,15 +156,48 @@ const Home = () => {
           </ThemedText>
         </View>
       ) : (
-        <View style={{
-          flex: 1,
-        }}>
-           {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
-           <View style={styles.fabWrapper}>
-              <TouchableOpacity style={styles.fab}>
-                <Entypo name="plus" size={24} color={Colors["light"].primary} />
-              </TouchableOpacity>
+        <View
+          style={{
+            flex: 1,
+          }}
+        >
+          {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
+          <View style={styles.fabWrapper}>
+            <TouchableOpacity onPress={() => setOpenPopup(!openPopup)} style={styles.fab}>
+              <Entypo name="plus" size={24} color={Colors["light"].primary} />
+            </TouchableOpacity>
+            <View
+              style={{
+                width: 200,
+                paddingHorizontal: 8,
+                backgroundColor: Colors["light"].neutral50,
+                borderRadius: 20,
+                marginBottom: 20,
+                gap: 14,
+                overflow: "hidden",
+                paddingVertical: openPopup === true ? 6 : 0,
+                paddingBottom: openPopup === true ? 12 : 0,
+                height: openPopup === true ? "auto" : 0,
+              }}
+            >
+             
+              {
+                quickActions.map((item: any, idx: number) => (
+                  <QuickCard
+                    handlePress={() => {
+                      router.push(item.route);
+                      setOpenPopup(false);
+                    }}
+                    id={item.id}
+                    key={idx}
+                    image={item.icon}
+                    role={""}
+                    name={item.title}
+                  />
+                ))
+              }
             </View>
+          </View>
           <ScrollView
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -167,12 +207,15 @@ const Home = () => {
               { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#fff" },
             ]}
           >
-           
-
             <View style={styles.container}>
               <View style={s.headContent}>
                 {/* <Text style={s.headerText}>Prompt of the day</Text> */}
-                <ThemedText allowFontScaling={false} style={[s.headerText, {marginBottom: 20}]}>Prompt of the day</ThemedText>
+                <ThemedText
+                  allowFontScaling={false}
+                  style={[s.headerText, { marginBottom: 20 }]}
+                >
+                  Prompt of the day
+                </ThemedText>
                 {/* <ThemedText style={s.headerText}>Upcoming Tasks</ThemedText> */}
                 {loadingPrompt ? (
                   <PromptCardLoader />
@@ -222,42 +265,72 @@ const Home = () => {
                       subtitle="you don't have any tasks"
                     />
                   ) : (
-                    <FlatList
-                      showsVerticalScrollIndicator={false}
-                      data={tasks}
-                      numColumns={2}
-                      // style={{flex:1}}
-                      columnWrapperStyle={{
-                        justifyContent: "space-between", // or 'flex-start' with margins
-                        gap: 12, // optional if supported (RN 0.71+)
-                        marginBottom: 16,
-                        flex: 1, // vertical gap
-                        // backgroundColor: "pink"
+                    // <FlatList
+                    //   showsVerticalScrollIndicator={false}
+                    //   data={null}
+                    //   numColumns={2}
+                    //   // style={{flex:1}}
+                    //   columnWrapperStyle={{
+                    //     justifyContent: "space-between", // or 'flex-start' with margins
+                    //     gap: 12, // optional if supported (RN 0.71+)
+                    //     marginBottom: 16,
+                    //     flex: 1, // vertical gap
+                    //     // backgroundColor: "pink"
+                    //   }}
+                    //   scrollEnabled={true}
+                    //   keyExtractor={(_, idx: number) => idx.toString()}
+                    //   contentContainerStyle={styles.flatContainer}
+                    //   renderItem={({ item }) => (
+                    //     <>
+                    //       {loadingTasks ? (
+                    //         <TaskCardLoader />
+                    //       ) : (
+                    //         <TaskCard
+                    //           title={item.title}
+                    //           tag={item.tag}
+                    //           date={item.date}
+                    //           tagStyle={{ backgroundColor: item.colors.tag }}
+                    //           tagTextStyle={{ color: item.colors.tagText }}
+                    //           containerStyle={{
+                    //             backgroundColor: item.colors.bg,
+                    //           }}
+                    //           titleStyle={{ color: item.colors.title }}
+                    //           avatars={item.avatars}
+                    //         />
+                    //       )}
+                    //     </>
+                    //   )}
+                    // />
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        flexWrap: "wrap",
+                        justifyContent: "space-between",
                       }}
-                      scrollEnabled={true}
-                      keyExtractor={(_, idx: number) => idx.toString()}
-                      contentContainerStyle={styles.flatContainer}
-                      renderItem={({ item }) => (
+                    >
+                      {upcomingTasks?.map((item: any, idx: number) => (
                         <>
                           {loadingTasks ? (
-                            <TaskCardLoader />
+                            <TaskCardLoader key={idx} />
                           ) : (
                             <TaskCard
-                              title={item.title}
-                              tag={item.tag}
-                              date={item.date}
-                              tagStyle={{ backgroundColor: item.colors.tag }}
-                              tagTextStyle={{ color: item.colors.tagText }}
-                              containerStyle={{
-                                backgroundColor: item.colors.bg,
-                              }}
-                              titleStyle={{ color: item.colors.title }}
-                              avatars={item.avatars}
+                              key={idx}
+                              title={item.name}
+                              tag={item.taskType}
+                              date={formatRelativeDate(item.end)}
+                              avatars={item.TaskUser}
+                              // tagStyle={{ backgroundColor: item.colors.tag }}
+                              // tagTextStyle={{ color: item.colors.tagText }}
+                              // containerStyle={{
+                              //   backgroundColor: item.colors.bg,
+                              //   marginBottom: 16,
+                              // }}
+                              // titleStyle={{ color: item.colors.title }}
                             />
                           )}
                         </>
-                      )}
-                    />
+                      ))}
+                    </View>
                   )}
                 </View>
               </View>
@@ -303,8 +376,12 @@ const styles = StyleSheet.create({
   },
   fabWrapper: {
     position: "absolute",
+    zIndex: 999,
     bottom: 20,
     right: 20,
+    flexDirection: "row-reverse",
+    alignItems: "flex-end",
+    gap: 6,
   },
   fab: {
     width: 50,

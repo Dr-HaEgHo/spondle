@@ -20,18 +20,18 @@ import { ThemedText } from "@/components/ThemedText";
 
 const plans = [
   {
-    id: 1,
-    title: "Monthly",
-    description: "Pay and cancel anytime",
-    value: "MONTHLY",
-    price: "£10/mo",
-  },
-  {
     id: 2,
     title: "Yearly",
     description: "Best Deal, save 20%",
     value: "YEARLY",
     price: "£100/yr",
+  },
+  {
+    id: 1,
+    title: "Monthly",
+    description: "Pay and cancel anytime",
+    value: "MONTHLY",
+    price: "£10/mo",
   },
 ];
 
@@ -98,10 +98,15 @@ const Premium = () => {
       <TouchableOpacity
         style={{
           alignSelf: "flex-end",
-          marginTop: 40,
+          marginTop: 48,
           position: "absolute",
           marginRight: 16,
+          zIndex: 999
         }}
+        onPress={() => {
+          router.back();
+        }}
+
       >
         <AntDesign name="close" size={24} color="black" />
       </TouchableOpacity>
@@ -114,7 +119,7 @@ const Premium = () => {
       >
         <View style={styles.card}>
           <ThemedText style={styles.price}>
-            Manage household tasks and responsibilities with ParentCo
+            Manage household tasks and responsibilities with Spondle
           </ThemedText>
           <ThemedText style={styles.basic}>Go premium and enjoy all features</ThemedText>
           {premiumFeatures &&

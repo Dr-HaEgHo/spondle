@@ -17,6 +17,8 @@ import * as SecureStore from "expo-secure-store";
 import { registerForPushNotificationsAsync } from "@/hooks/useNotification"; // path to your function
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "@/store/auth";
+import Premium from "@/components/ui/Premium";
+import PremiumOverlay from "@/components/global/PremuimOverlay";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -104,7 +106,8 @@ export default function RootLayout() {
     <GlobalContextProvider>
       <ThemeProvider
         value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
-      >
+        >
+        <PremiumOverlay/>
         <Stack
           screenOptions={{
             headerShown: false,
