@@ -10,12 +10,14 @@ import { useFormik } from "formik";
 import { changePasswordSchema } from "@/schemas";
 import { changePassword } from "@/constants/profileService";
 import Toast from "react-native-toast-message";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const ChangePassword = () => {
   const colorScheme = useColorScheme();
 
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const { goBack } = useGoBack();
 
   const onSubmit = async () => {
     setLoading(true);

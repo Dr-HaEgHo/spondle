@@ -6,9 +6,11 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { ThemedText } from "@/components/ThemedText";
+import { useGoBack } from "@/hooks/useGoBack";
 
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
+  const { goBack } = useGoBack();
 
   return (
     <Tabs
@@ -89,7 +91,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -111,7 +113,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -136,7 +138,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -162,7 +164,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -188,7 +190,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -213,7 +215,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -238,7 +240,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -263,7 +265,7 @@ export default function DashboardLayout() {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000"/>
             </TouchableOpacity>
@@ -290,7 +292,7 @@ export default function DashboardLayout() {
               style={{
                 marginRight: 16,
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <AntDesign
                 name="close"

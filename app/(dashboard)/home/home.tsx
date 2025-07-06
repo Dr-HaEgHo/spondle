@@ -29,7 +29,7 @@ import Entypo from "@expo/vector-icons/Entypo";
 import { getTasks, getTasksByDate } from "@/constants/homeService";
 import { NameCard } from "../messages/messages-home";
 import { QuickCard } from "@/components/home/QuickCard";
-import { formatRelativeDate } from "@/constants/functions";
+import { formatRelativeDate, setTheme } from "@/constants/functions";
 
 const Home = () => {
   const colorScheme = useColorScheme();
@@ -319,13 +319,13 @@ const Home = () => {
                               tag={item.taskType}
                               date={formatRelativeDate(item.end)}
                               avatars={item.TaskUser}
-                              // tagStyle={{ backgroundColor: item.colors.tag }}
-                              // tagTextStyle={{ color: item.colors.tagText }}
-                              // containerStyle={{
-                              //   backgroundColor: item.colors.bg,
-                              //   marginBottom: 16,
-                              // }}
-                              // titleStyle={{ color: item.colors.title }}
+                              tagStyle={{ backgroundColor: setTheme(item.taskType).tagBg }}
+                              tagTextStyle={{ color: setTheme(item.taskType).tagColor }}
+                              containerStyle={{
+                                backgroundColor: setTheme(item.taskType).bgColor,
+                                marginBottom: 16,
+                              }}
+                              titleStyle={{ color: setTheme(item.taskType).color }}
                             />
                           )}
                         </>

@@ -240,3 +240,56 @@ export function setColor(type: string): string {
 
   return newColor;
 }
+
+export function setTheme(type: string): { bgColor: string; color: string, tagBg: string, tagColor: string } {
+  let bgColor: string;
+  let color: string;
+  let tagBg: string;
+  let tagColor: string;
+
+  switch (type) {
+    case "CHORES":
+      bgColor = "#EFE2FF";
+      color = "#8959C6";
+      tagBg = "#8959C6";
+      tagColor = "#E0CCFA";
+      break;
+    case "FINANCE":
+      bgColor = "#FFECF4";
+      color = "#C95A89";
+      tagBg = "#FB81B7";
+      tagColor = "#FFECF4";
+      break;
+      case "BABY_PREP":
+        bgColor = "#FFE2F4";
+        color = "#C659B0";
+        tagBg = "#C659B0";
+        tagColor = "#FFE2F4";
+        break;
+        case "FAMILY_HEALTH":
+          bgColor = "#F1F6F1";
+          color = "#3C6944";
+      tagBg = "#D0F3CE";
+      tagColor = "#60A35B";
+      break;
+    case "KIDS":
+      bgColor = "#FFE5D9";
+      color = "#FF5400";
+      tagBg = "#FDC2A5";
+      tagColor = "#FE6D26";
+      break;
+      case "TRAVEL_PLANNING":
+        bgColor = "#EEF2FF";
+        color = "#668CFF";
+        tagBg = "#668CFF";
+        tagColor = "#EEF2FF";
+      break;
+    default:
+      bgColor = "#EFE2FF";
+      color = "#8959C6";
+      tagBg = "#8959C6";
+      tagColor = "#E0CCFA";
+  }
+
+  return { bgColor, color, tagColor, tagBg };
+}

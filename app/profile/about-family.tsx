@@ -34,6 +34,7 @@ import { getTopicsNoAuth, getUserFamily } from "@/constants/authService";
 import { updateFamily } from "@/constants/profileService";
 import Toast from "react-native-toast-message";
 import { ThemedText } from "@/components/ThemedText";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const AboutYourFamily = () => {
   const colorScheme = useColorScheme();
@@ -48,6 +49,8 @@ const AboutYourFamily = () => {
   const [familyName, setFamilyName] = useState<string>("");
   const { userProfile } = useAuthStore();
   const [saving, setSaving] = useState<boolean>(false);
+
+  const { goBack } = useGoBack();
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
 
@@ -112,15 +115,15 @@ const AboutYourFamily = () => {
     try {
       const res = await updateFamily(payload);
       if (res) {
-        console.log("FAMILY UPDATE SUCCESS::::::", res)
+        console.log("FAMILY UPDATE SUCCESS::::::", res);
         Toast.show({
           type: "success",
-          text1: "Updated"
-        })
+          text1: "Updated",
+        });
       }
       setSaving(false);
     } catch (err) {
-      console.log("FAMILY UPDATE ERROR::::::", err)
+      console.log("FAMILY UPDATE ERROR::::::", err);
       setSaving(false);
     }
   };
@@ -172,7 +175,7 @@ const AboutYourFamily = () => {
                 marginLeft: 24,
                 position: "relative",
               }}
-              onPress={() => router.back()}
+              onPress={() => goBack(2)}
             >
               <Entypo name="chevron-left" size={24} color="#000" />
             </TouchableOpacity>
@@ -180,7 +183,9 @@ const AboutYourFamily = () => {
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>
-              <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+              <ThemedText
+                style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+              >
                 About Your Household
               </ThemedText>
             </View>
@@ -240,12 +245,14 @@ const AboutYourFamily = () => {
       <View style={styles.buttons}>
         <Button
           title={saving ? "saving" : "Save Changes"}
-          onPress={() => {handleUpdateFamily()}}
+          onPress={() => {
+            handleUpdateFamily();
+          }}
           fullWidth={false}
           variant="primary"
           buttonStyle={{
             width: "48%",
-            paddingHorizontal: 0
+            paddingHorizontal: 0,
           }}
           textStyle={{
             fontSize: 14,

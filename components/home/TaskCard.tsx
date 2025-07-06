@@ -46,7 +46,7 @@ export const TaskCard: React.FC<TodoCardProps> = ({
         {/* Tag and Date */}
         <View style={styles.header}>
           <View style={[styles.tag, tagStyle]}>
-            <ThemedText style={[styles.tagText, tagTextStyle]}>{tag}</ThemedText>
+            <ThemedText style={[styles.tagText, tagTextStyle]}>{tag.toLowerCase()}</ThemedText>
           </View>
           {/* <ThemedText style={[styles.dateText, dateTextStyle]}>{date}</ThemedText> */}
         </View>
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   },
   tag: {
     backgroundColor: "#F5C8B4",
-    paddingHorizontal: 5,
+    paddingHorizontal: 14.5,
     paddingVertical: 2.5,
     borderRadius: 12,
   },
@@ -109,7 +109,8 @@ const styles = StyleSheet.create({
     color: "#B85A2B",
     fontWeight: "400",
     fontSize: 10,
-    lineHeight: 12
+    lineHeight: 12,
+    textTransform: "capitalize"
   },
   dateText: {
     color: "#555",

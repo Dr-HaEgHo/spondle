@@ -17,6 +17,7 @@ import { useFindData } from "@/hooks/useFindData";
 import { Colors } from "@/constants/Colors";
 import { SubscriptionOption } from "@/components/profile/SubscriptionOption";
 import { ThemedText } from "@/components/ThemedText";
+import { StackActions, useNavigation } from "@react-navigation/native";
 
 const plans = [
   {
@@ -41,9 +42,15 @@ const Premium = () => {
     useContext(GlobalContext);
   const [idSelector, setSelector] = useState("");
   const [userPlan, setUserPlan] = useState<"MONTHLY" | "YEARLY">("YEARLY");
-  const [member, setMember] = useState(""); 
+  const [member, setMember] = useState("");
 
   const result = useFindData(partnerPrompts, "selector", idSelector);
+
+  const navigation = useNavigation();
+
+  const handleGoBackTwice = () => {
+    navigation.dispatch(StackActions.pop(2));
+  };
 
   const handleChats = (data: any, sel: string) => {
     const result = data.find((item: chat) => item.selector === sel);
@@ -51,14 +58,14 @@ const Premium = () => {
   };
 
   const openLink = async (url: string) => {
-  const supported = await Linking.canOpenURL(url);
+    const supported = await Linking.canOpenURL(url);
 
-  if (supported) {
-    await Linking.openURL(url);
-  } else {
-    console.warn("Don't know how to open URI: " + url);
-  }
-};
+    if (supported) {
+      await Linking.openURL(url);
+    } else {
+      console.warn("Don't know how to open URI: " + url);
+    }
+  };
 
   return (
     <>
@@ -101,12 +108,12 @@ const Premium = () => {
           marginTop: 48,
           position: "absolute",
           marginRight: 16,
-          zIndex: 999
+          zIndex: 999,
         }}
         onPress={() => {
-          router.back();
+          // router.back();
+          handleGoBackTwice();
         }}
-
       >
         <AntDesign name="close" size={24} color="black" />
       </TouchableOpacity>
@@ -121,7 +128,9 @@ const Premium = () => {
           <ThemedText style={styles.price}>
             Manage household tasks and responsibilities with Spondle
           </ThemedText>
-          <ThemedText style={styles.basic}>Go premium and enjoy all features</ThemedText>
+          <ThemedText style={styles.basic}>
+            Go premium and enjoy all features
+          </ThemedText>
           {premiumFeatures &&
             premiumFeatures.map((item, idx) => (
               <View style={styles.check} key={idx}>
@@ -142,7 +151,7 @@ const Premium = () => {
           <View
             style={{
               marginTop: 24,
-              marginBottom: 60
+              marginBottom: 60,
             }}
           >
             {plans.map((item: any, idx: number) => (
@@ -170,7 +179,7 @@ const Premium = () => {
             textStyle={{
               color: "white",
               fontWeight: 700,
-              fontSize: 14
+              fontSize: 14,
             }}
           />
 
@@ -180,7 +189,7 @@ const Premium = () => {
               lineHeight: 12,
               color: Colors["light"].neutral500,
               textAlign: "center",
-              marginBottom: 60
+              marginBottom: 60,
             }}
           >
             You’ll be charged £100 per year. You can cancel anytime.

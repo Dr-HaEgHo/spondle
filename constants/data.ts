@@ -1121,21 +1121,21 @@ export const quickActions = [
   {
     title: "Start a prompt",
     icon: prompt,
-    route: "/prompts/start",
+    route: "/(dashboard)/prompt",
   },
-  {
-    title: "Add a note",
-    icon: note,
-    route: "/notes/add",
-  },
-  {
-    title: "Create an event",
-    icon: event,
-    route: "/events/create",
-  },
+  // {
+  //   title: "Add a note",
+  //   icon: note,
+  //   route: "/notes/add",
+  // },
+  // {
+  //   title: "Create an event",
+  //   icon: event,
+  //   route: "/events/create",
+  // },
   {
     title: "Invite family member",
     icon: family,
-    route: "/family/invite",
+    route: "/profile/invite-family",
   },
 ];

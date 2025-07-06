@@ -192,17 +192,6 @@ const InviteFamily = () => {
       <Stack.Screen
         options={{
           headerShown: true,
-          headerLeft: () => (
-            <TouchableOpacity
-              style={{
-                marginLeft: 24,
-                position: "relative",
-              }}
-              onPress={() => router.push("/(dashboard)/profile/my-profile")}
-            >
-              <Entypo name="chevron-left" size={24} color="#000" />
-            </TouchableOpacity>
-          ),
           headerShadowVisible: true,
           headerTitle: () => (
             <View style={{ paddingLeft: 16 }}>

@@ -17,11 +17,13 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import Entypo from "@expo/vector-icons/Entypo";
 import { Ionicons } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const Support = () => {
   const colorScheme = useColorScheme();
   const { setChat, setChatTheme, setTopics, seeHeader } =
     useContext(GlobalContext);
+    const { goBack } = useGoBack();
 
   const [idSelector, setSelector] = useState("");
   const [message, setMessage] = useState("");
@@ -63,7 +65,7 @@ const Support = () => {
             }}
           />
 
-          <TouchableOpacity onPress={() => router.push('/(dashboard)/profile/my-profile')}>
+          <TouchableOpacity onPress={() => goBack(2)}>
             <AntDesign name="close" size={26} color="#fff" />
           </TouchableOpacity>
         </View>
