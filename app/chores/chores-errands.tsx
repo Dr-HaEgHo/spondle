@@ -28,11 +28,11 @@ const ChoresErrands: React.FC = () => {
   const checkStatusAndRoute = (item: string) => {
     if(userProfile === null) return
 
-    // if(userProfile.plan === "FREE"){
-    //   setOpenPremium(true)
-    //   // router.replace('/profile/premium');
-    //   return
-    // }
+    if(userProfile.plan === "FREE"){
+      setOpenPremium(true)
+      // router.replace('/profile/premium');
+      return
+    }
                     
     router.push(item);
   };

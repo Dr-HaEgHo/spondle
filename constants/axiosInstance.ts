@@ -53,13 +53,13 @@ axiosInstance.interceptors.response.use(
       //   text1: "session expired, please login"
       // })
     }
-    // if(error.response && (error.response.status === 402)){
-    //   navigationService.replace('profile/premium');
-    //   Toast.show({
-    //     type: "error",
-    //     text1: "This feature requires premium",
-    //   });
-    // }
+    if(error.response && (error.response.status === 402)){
+      navigationService.replace('profile/premium');
+      Toast.show({
+        type: "error",
+        text1: "This feature requires premium",
+      });
+    }
     if(error === "Error: AxiosError: Network Error"){
       navigationService.replace('/(auth)/signin/login');
       Toast.show({
