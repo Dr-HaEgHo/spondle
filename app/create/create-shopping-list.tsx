@@ -3,6 +3,8 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -27,11 +29,13 @@ import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
 import { ThemedText } from "@/components/ThemedText";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const image = require("@/assets/images/chores.png");
 
 const NewChore = () => {
   const { folderId } = useContext(GlobalContext);
+  const { goBack } = useGoBack();
 
   const [cat, setCat] = useState<string>("");
   const [subCat, setSubCat] = useState<string>("");
@@ -78,7 +82,7 @@ const NewChore = () => {
   };
 
   const fetchCategory = async () => {
-    console.log("WE DEY FETCH OH")
+    console.log("WE DEY FETCH OH");
     try {
       const res = await getCategories();
       if (res) {
@@ -145,10 +149,10 @@ const NewChore = () => {
       if (res) {
         console.log("ADD SHOPPING LIST SUCCESS::::::", res);
         fetchShoppingList();
-        Toast.show({
-          type: "success",
-          text1: "List Added!",
-        });
+        // Toast.show({
+        //   type: "success",
+        //   text1: "List Added!",
+        // });
         router.back();
       }
     } catch (err: any) {
@@ -173,7 +177,6 @@ const NewChore = () => {
 
     console.log("THE SUBCAT IDEEEE:::::::", subCatId);
   }, [subCat]);
-
 
   useEffect(() => {
     if (subCatId !== "" && items.length) {
@@ -222,7 +225,7 @@ const NewChore = () => {
                 gap: 46,
               }}
               onPress={() => {
-                router.back();
+                goBack(1);
               }}
             >
               <Entypo
@@ -231,7 +234,9 @@ const NewChore = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Create a shopping list
                 </ThemedText>
               </View>
@@ -338,7 +343,7 @@ const NewChore = () => {
               buttonStyle={{
                 backgroundColor: Colors["light"].chorePurple,
                 width: "48%",
-                paddingHorizontal: 0
+                paddingHorizontal: 0,
               }}
             />
             <Button
@@ -449,61 +454,65 @@ const NewChore = () => {
           paddingHorizontal: 18,
         }}
       >
-        <View>
-          <Input
-            label="Sub category Name"
-            // onChangeText={(value) => setRole(value)}
-            labelStyle={{
-              fontWeight: 500,
-              fontSize: 12,
-            }}
-            value={subCatName}
-            onChangeText={setSubCatName}
-            containerStyle={{
-              marginBottom: 26,
-              marginTop: -6,
-            }}
-            placeholder=""
-          />
-        </View>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Button
-            title={loadCat ? "Saving..." : "Save"}
-            buttonStyle={{
-              width: "48%",
-              alignSelf: "center",
-              backgroundColor: Colors["light"].chorePurple,
-            }}
-            disabled={!subCatDisable}
-            onPress={() => {
-              // addNewRole();
-              addNewSubCategory();
-              // setSubOpen(false);
-            }}
-          />
-          <Button
-            title="Cancel"
-            variant="outline"
-            buttonStyle={{
-              width: "48%",
-              alignSelf: "center",
-              borderColor: Colors["light"].chorePurple,
-            }}
-            textStyle={{
-              color: Colors["light"].chorePurple,
-            }}
-            onPress={() => {
-              setSubOpen(false);
-              // router.push("/(auth)/signup/interest-topic");
-            }}
-          />
-        </View>
+        <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+          <View>
+            <View>
+              <Input
+                label="Sub category Name"
+                // onChangeText={(value) => setRole(value)}
+                labelStyle={{
+                  fontWeight: 500,
+                  fontSize: 12,
+                }}
+                value={subCatName}
+                onChangeText={setSubCatName}
+                containerStyle={{
+                  marginBottom: 26,
+                  marginTop: -6,
+                }}
+                placeholder=""
+              />
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <Button
+                title={loadCat ? "Saving..." : "Save"}
+                buttonStyle={{
+                  width: "48%",
+                  alignSelf: "center",
+                  backgroundColor: Colors["light"].chorePurple,
+                }}
+                disabled={!subCatDisable}
+                onPress={() => {
+                  // addNewRole();
+                  addNewSubCategory();
+                  // setSubOpen(false);
+                }}
+              />
+              <Button
+                title="Cancel"
+                variant="outline"
+                buttonStyle={{
+                  width: "48%",
+                  alignSelf: "center",
+                  borderColor: Colors["light"].chorePurple,
+                }}
+                textStyle={{
+                  color: Colors["light"].chorePurple,
+                }}
+                onPress={() => {
+                  setSubOpen(false);
+                  // router.push("/(auth)/signup/interest-topic");
+                }}
+              />
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
       </NotificationModal>
     </>
   );

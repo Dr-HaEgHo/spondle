@@ -17,10 +17,16 @@
       "distribution": "internal"
     },
     "production": {
+      "ios": {
+      },
       "autoIncrement": true
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+       "ios": {
+        "ascAppId": "6748359566"
+      }
+    }
   }
 }

@@ -7,6 +7,8 @@ import {
   GestureResponderEvent,
   ViewStyle,
   TextStyle,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { Image } from "react-native";
@@ -22,7 +24,7 @@ type NotificationModalProps = {
   actionStyles?: ViewStyle;
   subtitle?: string;
   setClose?: Function;
-  titleStyles? : TextStyle;
+  titleStyles?: TextStyle;
 };
 
 export const NotificationModal: React.FC<NotificationModalProps> = ({
@@ -39,32 +41,39 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
 }) => {
   return (
     <Modal visible={visible} transparent animationType="fade">
-      <View style={styles.overlay}>
-        <View style={styles.align}>
-        <View style={styles.modal}>
-          {image && image}
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+        <View style={styles.overlay}>
+          <View style={styles.align}>
+            <View style={styles.modal}>
+              {image && image}
 
-          <ThemedText style={[styles.title, titleStyles]}>{title}</ThemedText>
-          {subtitle && <ThemedText style={styles.subtitle}>{subtitle}</ThemedText>}
+              <ThemedText style={[styles.title, titleStyles]}>
+                {title}
+              </ThemedText>
+              {subtitle && (
+                <ThemedText style={styles.subtitle}>{subtitle}</ThemedText>
+              )}
 
-          <View style={[styles.actions, actionStyles]}>{children}</View>
+              <View style={[styles.actions, actionStyles]}>{children}</View>
+            </View>
+            {setClose ? (
+              <TouchableOpacity
+                onPress={() => setClose(false)}
+                style={styles.close}
+              >
+                <Image
+                  source={require("@/assets/icons/closemodal.png")}
+                  style={{
+                    width: 24,
+                    height: 24,
+                    resizeMode: "contain",
+                  }}
+                />
+              </TouchableOpacity>
+            ) : null}
+          </View>
         </View>
-        {
-          setClose ? (
-            <TouchableOpacity onPress={() => setClose(false)} style={styles.close}>
-          <Image
-            source={require("@/assets/icons/closemodal.png")}
-            style={{
-              width: 24,
-              height: 24,
-              resizeMode: "contain",
-            }}
-          />
-        </TouchableOpacity>
-          ): null
-        }
-        </View>
-      </View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };
@@ -91,11 +100,11 @@ const styles = StyleSheet.create({
   close: {
     alignSelf: "flex-start",
   },
-  align:{
+  align: {
     width: "100%",
     justifyContent: "center",
     flexDirection: "row",
-    gap: 10
+    gap: 10,
   },
   title: {
     fontSize: 16,

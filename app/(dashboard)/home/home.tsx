@@ -29,13 +29,17 @@ import Entypo from "@expo/vector-icons/Entypo";
 import { getTasks, getTasksByDate } from "@/constants/homeService";
 import { NameCard } from "../messages/messages-home";
 import { QuickCard } from "@/components/home/QuickCard";
-import { formatRelativeDate, setTheme } from "@/constants/functions";
+import {
+  formatRelativeDate,
+  routeBasedOnType,
+  setTheme,
+} from "@/constants/functions";
 
 const Home = () => {
   const colorScheme = useColorScheme();
   const { loadingProfile } = useContext(GlobalContext);
 
-  const { userProfile } = useAuthStore();
+  const { userProfile, setOpenPremium, setIsReady } = useAuthStore();
   const { setPromptId, dailyPrompt, setDailyPrompt, setPromptDetails } =
     usePromptStore();
 
@@ -43,9 +47,9 @@ const Home = () => {
 
   // STATES======================================
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
-  const [loadingTasks, setLaodingTasks] = useState<boolean>(false);
+  const [loadingTasks, setLoadingTasks] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [ openPopup, setOpenPopup ] = useState(false);
+  const [openPopup, setOpenPopup] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -92,17 +96,18 @@ const Home = () => {
       }
       setLoadingPrompt(false);
     } catch (err) {
-      Toast.show({
-        type: "error",
-        text1: "Error Loading Daily Prompt",
-      });
+      // Toast.show({
+      //   type: "error",
+      //   text1: "Error Loading Daily Prompt",
+      // });
       // console.log("DAILY PROMPT SUCCESS:::::::::", err)
       setLoadingPrompt(false);
     }
   };
 
   const fetchTasks = async () => {
-    setLoadingPrompt(true);
+    // setLoadingPrompt(true);
+    setLoadingTasks(true);
     const date = new Date();
     console.log("THIS IS DATE SHA", date);
     try {
@@ -112,21 +117,30 @@ const Home = () => {
         // console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0].TaskUser[0].user.photoUrl);
         console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0]);
         setUpcomingTasks(res.dailyTasks);
+        
       }
-      setLoadingPrompt(false);
+      setLoadingTasks(false);
+      // setLoadingPrompt(false);
     } catch (err) {
       console.log("THESE ARE THE TASKS ERROR::::::", err);
-      Toast.show({
-        type: "error",
-        text1: "Error Loading tasks",
-      });
-      setLoadingPrompt(false);
+      // Toast.show({
+      //   type: "error",
+      //   text1: "Error Loading tasks",
+      // });
+      setLoadingTasks(false);
+      // setLoadingPrompt(false);
     }
   };
 
   useEffect(() => {
+    // Toast.show({
+    //   type: "info",
+    //   text2: "please click on the '+' button to get started with spondle",
+    //   position: "bottom"
+    // })
     fetchDailyPrompt();
     fetchTasks();
+    setIsReady(true)
   }, []);
 
   return (
@@ -137,25 +151,26 @@ const Home = () => {
           headerShadowVisible: false,
         }}
       />
-      {loadingProfile ? (
-        //  General Loader
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: Colors["light"].background,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <ThemedText
-            style={{
-              color: Colors["light"].borderGray,
-            }}
-          >
-            Loading...
-          </ThemedText>
-        </View>
-      ) : (
+      {
+        // loadingProfile ? (
+        //   //  General Loader
+        //   <View
+        //     style={{
+        //       flex: 1,
+        //       backgroundColor: Colors["light"].background,
+        //       alignItems: "center",
+        //       justifyContent: "center",
+        //     }}
+        //   >
+        //     <ThemedText
+        //       style={{
+        //         color: Colors["light"].borderGray,
+        //       }}
+        //     >
+        //       Loading...
+        //     </ThemedText>
+        //   </View>
+        // ) :
         <View
           style={{
             flex: 1,
@@ -163,7 +178,10 @@ const Home = () => {
         >
           {/* FLOATING ACTION BUTTON AND FLOATING MENU */}
           <View style={styles.fabWrapper}>
-            <TouchableOpacity onPress={() => setOpenPopup(!openPopup)} style={styles.fab}>
+            <TouchableOpacity
+              onPress={() => setOpenPopup(!openPopup)}
+              style={styles.fab}
+            >
               <Entypo name="plus" size={24} color={Colors["light"].primary} />
             </TouchableOpacity>
             <View
@@ -173,34 +191,37 @@ const Home = () => {
                 backgroundColor: Colors["light"].neutral50,
                 borderRadius: 20,
                 marginBottom: 20,
-                gap: 14,
+                gap: 10,
                 overflow: "hidden",
                 paddingVertical: openPopup === true ? 6 : 0,
                 paddingBottom: openPopup === true ? 12 : 0,
                 height: openPopup === true ? "auto" : 0,
               }}
             >
-             
-              {
-                quickActions.map((item: any, idx: number) => (
-                  <QuickCard
-                    handlePress={() => {
-                      router.push(item.route);
-                      setOpenPopup(false);
-                    }}
-                    id={item.id}
-                    key={idx}
-                    image={item.icon}
-                    role={""}
-                    name={item.title}
-                  />
-                ))
-              }
+              {quickActions.map((item: any, idx: number) => (
+                <QuickCard
+                  handlePress={() => {
+                    router.push(item.route);
+                    setOpenPopup(false);
+                  }}
+                  id={item.id}
+                  key={idx}
+                  image={item.icon}
+                  role={""}
+                  name={item.title}
+                />
+              ))}
             </View>
           </View>
           <ScrollView
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => {
+                  fetchDailyPrompt(); // or fetchDashboardData()
+                  fetchTasks();
+                }}
+              />
             }
             style={[
               styles.safeContainer,
@@ -255,7 +276,29 @@ const Home = () => {
                   Quick overview of important upcoming tasks
                 </ThemedText>
                 <View style={{ flex: 1, marginTop: 24 }}>
-                  {upcomingTasks === null ? (
+                  {loadingTasks ? (
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        flexWrap: "wrap",
+                        justifyContent: "space-between",
+                        gap: 14,
+                      }}
+                    >
+                      {[...Array(4)].map((_, idx: number) => (
+                        <TaskCardLoader key={idx} />
+                      ))}
+                    </View>
+                  ) : upcomingTasks === null ? (
+                    <EmptyState
+                      // actionLabel="Add Task"
+                      // onActionPress={() => {
+                      //   router.push("/(dashboard)/tools");
+                      // }}
+                      title="Oops! You have no task available to show"
+                      subtitle="you don't have any tasks"
+                    />
+                  ) : !upcomingTasks.length ? (
                     <EmptyState
                       actionLabel="Add Task"
                       // onActionPress={() => {
@@ -309,26 +352,39 @@ const Home = () => {
                       }}
                     >
                       {upcomingTasks?.map((item: any, idx: number) => (
-                        <>
-                          {loadingTasks ? (
-                            <TaskCardLoader key={idx} />
-                          ) : (
-                            <TaskCard
-                              key={idx}
-                              title={item.name}
-                              tag={item.taskType}
-                              date={formatRelativeDate(item.end)}
-                              avatars={item.TaskUser}
-                              tagStyle={{ backgroundColor: setTheme(item.taskType).tagBg }}
-                              tagTextStyle={{ color: setTheme(item.taskType).tagColor }}
-                              containerStyle={{
-                                backgroundColor: setTheme(item.taskType).bgColor,
-                                marginBottom: 16,
-                              }}
-                              titleStyle={{ color: setTheme(item.taskType).color }}
-                            />
-                          )}
-                        </>
+                        // <View>
+                        //   {!loadingTasks ? (
+                        //     <TaskCardLoader key={idx} />
+                        //   ) : (
+                        <TaskCard
+                          key={idx}
+                          title={item.name}
+                          tag={item.taskType}
+                          date={formatRelativeDate(item.end)}
+                          avatars={item.TaskUser}
+                          tagStyle={{
+                            backgroundColor: setTheme(item.taskType).tagBg,
+                          }}
+                          tagTextStyle={{
+                            color: setTheme(item.taskType).tagColor,
+                          }}
+                          containerStyle={{
+                            backgroundColor: setTheme(item.taskType).bgColor,
+                            marginBottom: 16,
+                          }}
+                          titleStyle={{
+                            color: setTheme(item.taskType).color,
+                          }}
+                          onPress={() => {
+                            if (userProfile.plan === "FREE") {
+                              setOpenPremium(true);
+                            } else {
+                              routeBasedOnType(item.taskType);
+                            }
+                          }}
+                        />
+                        //   )}
+                        // </View>
                       ))}
                     </View>
                   )}
@@ -337,7 +393,7 @@ const Home = () => {
             </View>
           </ScrollView>
         </View>
-      )}
+      }
     </>
   );
 };

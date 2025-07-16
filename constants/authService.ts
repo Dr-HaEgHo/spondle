@@ -7,7 +7,7 @@ export interface RegisterUserPayload {
   lastName: string;
   email: string;
   country: string;
-  range: string;
+  range?: string;
   password: string;
 }
 
@@ -107,7 +107,7 @@ export const loginUser = async (payload: LoginUserPayload) => {
     if (error?.response?.data?.msg === "Email address is not verified") {
       navigationService.navigate("/(auth)/signup/confirm-email");
       console.log(":::::::no email verify:::::::");
-      
+
     }
 
     console.error("Login failed:", error.response.data.msg);

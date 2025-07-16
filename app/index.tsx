@@ -15,11 +15,13 @@ import {
 import AntDesign from "@expo/vector-icons/AntDesign";
 import * as SecureStore from "expo-secure-store";
 import { ThemedText } from "@/components/ThemedText";
+import { useAuthStore } from "@/store/auth";
 
 const screenWidth = Dimensions.get("window").width;
 
 const Onboarding = () => {
   const colorScheme = useColorScheme();
+  const { setIsReady } = useAuthStore();
 
   // const getToken = async () => {
   //   const token = await SecureStore.getItemAsync("parentco-token");
@@ -34,7 +36,7 @@ const Onboarding = () => {
   // };
 
   useEffect(() => {
-    // getToken();
+    setIsReady(true);
   }, []);
 
   return (
@@ -62,7 +64,11 @@ const Onboarding = () => {
         }}
       /> */}
       <SafeAreaView style={i.safeContainer}>
-        <ScrollView  showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} style={i.container}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+          style={i.container}
+        >
           <Image
             source={require("@/assets/images/pills.png")}
             alt="title"
@@ -92,7 +98,9 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <ThemedText style={[i.gradientText, { opacity: 100 }]}></ThemedText>
+                <ThemedText
+                  style={[i.gradientText, { opacity: 100 }]}
+                ></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -113,7 +121,9 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <ThemedText style={[i.gradientText, { opacity: 100 }]}></ThemedText>
+                <ThemedText
+                  style={[i.gradientText, { opacity: 100 }]}
+                ></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -131,7 +141,9 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <ThemedText style={[i.gradientPara, { opacity: 100 }]}></ThemedText>
+                <ThemedText
+                  style={[i.gradientPara, { opacity: 100 }]}
+                ></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -152,7 +164,9 @@ const Onboarding = () => {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
               >
-                <ThemedText style={[i.gradientPara, { opacity: 100 }]}></ThemedText>
+                <ThemedText
+                  style={[i.gradientPara, { opacity: 100 }]}
+                ></ThemedText>
               </LinearGradient>
             </MaskedView>
 
@@ -160,7 +174,7 @@ const Onboarding = () => {
               title="Get Started"
               icon={<AntDesign name="arrowright" size={22} color="white" />}
               onPress={() => {
-                router.replace("/(auth)/signup/signup");
+                router.replace("/(auth)/signup/family-type");
               }}
             />
           </View>

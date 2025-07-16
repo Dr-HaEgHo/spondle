@@ -31,15 +31,15 @@ export const QuickCard: FC<QuickActionCardProps> = ({
         flexDirection: "row",
         gap: 8,
         alignItems: "center",
-        paddingVertical: 6,
+        paddingVertical: 8,
         paddingHorizontal: 6
         // backgroundColor: "orange",
       }}
     >
       <View
         style={{
-          height: 16,
-          width: 16,
+          height: 20,
+          width: 20,
           // borderRadius: 24,
           overflow: "hidden",
           // backgroundColor: "#D9d9d9",
@@ -73,13 +73,13 @@ export const QuickCard: FC<QuickActionCardProps> = ({
         </ThemedText> */}
         <ThemedText
           style={{
-            fontSize: 10,
-            lineHeight: 10,
+            fontSize: 14,
+            lineHeight: 16,
             fontWeight: 400,
             color: Colors["light"].neutral500,
           }}
         >
-          {name}
+          {name} 
         </ThemedText>
       </View>
     </TouchableOpacity>

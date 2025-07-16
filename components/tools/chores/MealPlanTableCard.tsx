@@ -95,9 +95,9 @@ const styles = StyleSheet.create({
   topTable: {
     overflow: "hidden",
     backgroundColor: Colors["light"].background,
-    paddingHorizontal: 7,
+    paddingHorizontal: 6,
     justifyContent: "flex-start",
-    paddingTop: 10,
+    paddingTop: 6,
   },
   tableView: {
     overflow: "hidden",

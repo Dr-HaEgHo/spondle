@@ -19,6 +19,7 @@ import { GlobalContext } from "@/context/context";
 import { CheckBox } from "@/components/tools/chores/ShoppingCard";
 import { debounce } from "@/constants/functions";
 import { ThemedText } from "@/components/ThemedText";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -30,6 +31,7 @@ const FullShoppingList: React.FC = () => {
   const { shopList } = useToolStore();
   const [checked, setChecked] = useState<boolean>(false);
   const { folderId } = useContext(GlobalContext);
+  const { goBack } = useGoBack();
 
   const fetchLists = async (id: string) => {
     setLoading(true);
@@ -86,7 +88,7 @@ const FullShoppingList: React.FC = () => {
     fetchLists(shopList.id);
     // fetchLists(folderId as unknown as string);
   }, [folderId]);
- 
+
   return (
     <>
       <Stack.Screen
@@ -106,7 +108,7 @@ const FullShoppingList: React.FC = () => {
                 gap: 46,
               }}
               onPress={() => {
-                router.back();
+                goBack(1);
               }}
             >
               <Entypo
@@ -115,7 +117,9 @@ const FullShoppingList: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Shopping List
                 </ThemedText>
               </View>

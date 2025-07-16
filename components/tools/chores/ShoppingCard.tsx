@@ -89,7 +89,7 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({ item, reload }) => {
   const handleOpenList = () => {
     setShopList(item);
     setFolderId(item.id);
-    router.push("chores/full-shopping-list");
+    router.push("/create/full-shopping-list");
     console.log("SHOP LIST::::::", item);
   };
 

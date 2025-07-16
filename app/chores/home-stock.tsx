@@ -167,7 +167,7 @@ const HomeStock: React.FC = () => {
                 title="Add New"
                 onPress={() => {
                   setFolderId(null);
-                  router.push("chores/new-stock");
+                  router.push("/create/new-stock");
                 }}
                 textStyle={{
                   fontSize: 10,
@@ -195,7 +195,7 @@ const HomeStock: React.FC = () => {
                 : count.map((item, idx: number) => (
                     <TouchableOpacity onPress={() => {
                       router.push({
-                        pathname: "/chores/stock-list",
+                        pathname: "/create/stock-list",
                         params: { route: item.point},
                       });
                     }} key={idx} style={styles.dashCountView}>
@@ -210,7 +210,7 @@ const HomeStock: React.FC = () => {
                 title="Add a new Item"
                 onPress={() => {
                   setFolderId(null);
-                  router.push("chores/new-stock");
+                  router.push("/create/new-stock");
                 }}
                 variant="primary"
                 buttonStyle={{
@@ -262,9 +262,7 @@ const HomeStock: React.FC = () => {
                       title={formatMonth(new Date(item.createdAt))}
                       item={item}
                       reload={reload}
-                      onPress={() => {
-                        router.push("tools/chores/stock-details");
-                      }}
+                      onPress={() => {}}
                     />
                   )}
                 />

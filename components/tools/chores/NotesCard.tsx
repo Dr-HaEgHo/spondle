@@ -65,7 +65,7 @@ const NotesCard: React.FC<CardProps> = ({
     // setFolderId(id);
     setNote(item);
     console.log("SET NOTE:::::", note);
-    router.push("chores/write-note");
+    router.push("/create/write-note");
   };
 
   useEffect(() => {

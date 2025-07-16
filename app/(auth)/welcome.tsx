@@ -2,7 +2,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import { router, Stack } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Image,
   Keyboard,
@@ -15,9 +15,16 @@ import {
   View,
 } from "react-native";
 import { TouchableWithoutFeedback } from "react-native-gesture-handler";
+import * as SecureStore from 'expo-secure-store'
+
+
 
 const Welcome = () => {
   const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    SecureStore.setItem("spondled", "true");
+  }, [])
 
   return (
     <>

@@ -22,91 +22,81 @@ import { debounce } from "@/constants/functions";
 import { GlobalContext } from "@/context/context";
 import { getFolders, getNotes, updateNote } from "@/constants/toolService";
 import { AntDesign } from "@expo/vector-icons";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const image = require("@/assets/icons/shopping-list.png");
 const edit = require("@/assets/icons/edit-black.png");
 
-const FullShoppingList: React.FC = () => {
+const WriteNote: React.FC = () => {
   const { note, setNotes } = useToolStore();
-
+  const { goBack } = useGoBack();
   const scrollViewRef = useRef<ScrollView>(null);
-  const [loading, setLoading] = useState<boolean>(false);
 
-  const [list, setList] = useState<any[] | null>([...Array(2)]);
-  const { shopList } = useToolStore();
-  const [checked, setChecked] = useState<boolean>(false);
-  const [openEdit, setOpenEdit] = useState<boolean>(false);
-  const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
-  const [body, setBody] = useState<string>(note.body);
-  const [title, setTitle] = useState<string>(note.title);
+  const [loading, setLoading] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [formButtonDisabled, setFormButtonDisabled] = useState(false);
+
+  const [title, setTitle] = useState(note?.title || "");
+  // const [body, setBody] = useState(note?.body || "");
+  const [body, setBody] = useState("");
 
   const fetchNotes = async () => {
     try {
       const res = await getFolders("NOTES");
       if (res) {
-        console.log("FETCH NOTES SUCCESS::::::", res);
+        console.log("FETCH NOTES SUCCESS::::::", res.folders);
         setNotes(res.folders);
+        
       }
-    } catch (err: any) {
-      console.log("FETCH ERROR SUCCESS::::::", err);
+    } catch (err) {
+      console.log("FETCH NOTES ERROR::::::", err);
     }
   };
 
-  const updateNotes = async (title: string, body: string) => {
-    console.log("WE HAVE DEBOUNCED SUCCESSFULLY:::", title, body);
+  const updateNotes = async (newTitle: string, newBody: string) => {
     const payload = {
-      folderId: note.id as string,
-      title: title,
-      body: body,
+      folderId: note.id,
+      title: newTitle,
+      body: newBody,
     };
-    console.log("WE HAVE DEBOUNCED SUCCESSFULLY PAYLOAD:::", payload);
+
+    console.log("This is the payload mehn::::::", payload)
 
     setLoading(true);
     try {
-      const res = await updateNote(payload, note.id as string);
+      const res = await updateNote(payload, note.id);
       if (res) {
         console.log("UPDATE NOTE SUCCESS::::::", res);
         setBody(res.note.body);
         setTitle(res.note.title);
-
         fetchNotes();
-        router.push("chores/write-note");
       }
-      setLoading(false);
-    } catch (err: any) {
+    } catch (err) {
       console.log("UPDATE NOTE ERROR::::::", err);
+    } finally {
       setLoading(false);
     }
   };
 
   const debouncedUpdate = useCallback(debounce(updateNotes, 2000), []);
 
-  // const handleChangeBody = (value: string) => {
-  //   console.log("THE VALUE:::::", value);
-  //   setBody(value);
-  //   // debouncedUpdate();
-  // };
-
-  // const handleChangeTitle = (value: string) => {
-  //   console.log("THE VALUE:::::", value);
-  //   setTitle(value);
-  //   // debouncedUpdate();
-  // };
-
   useEffect(() => {
     debouncedUpdate(title, body);
-    console.log("THE TWO VALUES", title, body);
   }, [title, body]);
 
-  // useEffect(() => {
-  //   if (note?.body) {
-  //     setBody(note.body);
-  //   }
+  const handleTitleSubmit = () => {
+    if (openEdit) {
+      updateNotes(title, body);
+      setOpenEdit(false);
+    }else{
+      setOpenEdit(true);
+    }
+  };
 
-  //   if (note?.title) {
-  //     setTitle(note.title);
-  //   }
-  // }, [note]);
+  useEffect(() => {
+    setBody(note?.body);
+  }, []);
 
   return (
     <>
@@ -114,24 +104,12 @@ const FullShoppingList: React.FC = () => {
         options={{
           headerShown: true,
           headerStyle: {
-            backgroundColor: "#EFE2FF", // change to your desired color
+            backgroundColor: "#EFE2FF",
           },
           headerTitle: () => null,
           headerLeft: () => (
-            <View
-              style={{
-                marginLeft: 24,
-                position: "relative",
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 46,
-              }}
-            >
-              <TouchableOpacity
-                onPress={() => {
-                  router.back();
-                }}
-              >
+            <View style={{ marginLeft: 24, flexDirection: "row", gap: 46 }}>
+              <TouchableOpacity onPress={() => goBack(1)}>
                 <Entypo
                   name="chevron-left"
                   size={20}
@@ -139,46 +117,29 @@ const FullShoppingList: React.FC = () => {
                 />
               </TouchableOpacity>
               <View
-                style={{
-                  paddingLeft: 0,
-                  alignItems: "center",
-                  flexDirection: "row",
-                  gap: 4,
-                }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
               >
                 <TextInput
                   allowFontScaling={false}
                   style={{
                     fontSize: 14,
-                    fontWeight: 600,
+                    fontWeight: "600",
                     padding: 4,
                     paddingHorizontal: 10,
                     borderColor: "#000",
-                    borderBottomWidth: openEdit === true ? 0.5 : 0,
+                    borderBottomWidth: openEdit ? 0.5 : 0,
                   }}
-                  aria-disabled
                   value={title}
                   editable={openEdit}
-                  onChangeText={(val: string) => {
-                    // handleChangeTitle(val);
-                    setTitle(val);
-                  }}
+                  onChangeText={setTitle}
                 />
-                {/* <ThemedText style={{ fontSize: 14, fontWeight: 600 }}>
-                  {title}
-                  {folderId}
-                </ThemedText> */}
                 <TouchableOpacity
-                  onPress={() => setOpenEdit(!openEdit)}
-                  style={{
-                    width: 16,
-                    height: 16,
-                    marginLeft: 8,
-                  }}
+                  onPress={handleTitleSubmit}
+                  style={{ width: 16, height: 16, marginLeft: 8 }}
                 >
-                  {loading === true ? (
-                    <ActivityIndicator />
-                  ) : openEdit === true ? (
+                  {loading ? (
+                    <ActivityIndicator size="small" />
+                  ) : openEdit ? (
                     <AntDesign
                       name="check"
                       size={18}
@@ -202,32 +163,23 @@ const FullShoppingList: React.FC = () => {
         }}
       />
 
-      {/* Existing return structure here */}
       <KeyboardAvoidingView
         style={styles.containerField}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <EmptyShoppingList
-          containerStyles={{
-            padding: 24,
-            paddingTop: 33,
-            flex: 1,
-          }}
+          containerStyles={{ padding: 24, paddingTop: 33, flex: 1 }}
         >
-          {/* {note !== null && <ThemedText>{note.id}</ThemedText>} */}
           <TextInput
             allowFontScaling={false}
-            style={[styles.input]}
+            style={styles.input}
+            placeholder="Write your note here..."
             placeholderTextColor={Colors["light"].neutral400}
             multiline
             numberOfLines={6}
-            placeholder="Write your note here..."
-            value={body === "" ? note.body : body}
-            onChangeText={(value: string) => {
-              setBody(value);
-              // handleChangeBody(value)
-            }}
             textAlignVertical="top"
+            value={body}
+            onChangeText={setBody}
           />
         </EmptyShoppingList>
       </KeyboardAvoidingView>
@@ -323,4 +275,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FullShoppingList;
+export default WriteNote;

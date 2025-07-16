@@ -18,7 +18,8 @@
   ],
   "extra": {
     "eas": {
-      "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7"
+      "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7",
+      "baseUrl": "https://parentco-server-645adcf0e96f.herokuapp.com/api/v1"
     }
   },
   "runtimeVersion": {
@@ -30,8 +31,8 @@
   "android": {},
   "ios": {},
   "expo": {
-    "name": "parentco",
-    "scheme": "parentco",
+    "name": "spondle",
+    "scheme": "spondle",
     "version": "1.0.0",
     "android": {
       "package": "com.teem.dev.parentco",
@@ -55,7 +56,8 @@
     },
     "extra": {
       "eas": {
-        "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7"
+        "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7",
+        "baseUrl": "https://parentco-server-645adcf0e96f.herokuapp.com/api/v1"
       }
     },
     "runtimeVersion": {
@@ -65,12 +67,19 @@
       "url": "https://u.expo.dev/ee439c1a-b7de-4d35-af34-26c88eaab1c7"
     },
     "ios": {
+      "bundleIdentifier": "com.parentco.spondle",
       "associatedDomains": [
+        "applinks:expo.dev",
         "applinks:expo.dev"
-      ]
+      ],
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "plugins": [
       "expo-web-browser"
-    ]
+    ],
+    "owner": "teem.dev",
+    "slug": "parentco"
   }
 }

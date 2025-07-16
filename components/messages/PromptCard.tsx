@@ -72,13 +72,14 @@ const PromptCard: React.FC<Props> = ({ item, setLoading }) => {
         <View style={styles.content}>
           {/* Tag and Timestamp Row */}
           <View style={styles.headerRow}>
-            <View style={styles.tag}>
+            {/* <View style={styles.tag}>
               {item.tag && (
                 <ThemedText style={styles.tagText}>
                   {item?.type.toUpperCase()}
                 </ThemedText>
               )}
-            </View>
+            </View> */}
+            <View></View>
             <ThemedText style={styles.timestamp}>
               {moment(item.lastMessage?.createdAt).fromNow()}
             </ThemedText>
@@ -160,6 +161,8 @@ const styles = StyleSheet.create({
   timestamp: {
     fontSize: 10,
     color: "#999",
+    textAlign: "right",
+    //  "end"
   },
   title: {
     fontSize: 14,

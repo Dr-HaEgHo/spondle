@@ -17,7 +17,7 @@ export default function ChatLayout() {
         headerShown: false,
         headerTitle: "",
         tabBarStyle: {
-          display: "none",
+          // display: "none",
         },
       }}
     >

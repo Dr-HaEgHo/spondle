@@ -12,24 +12,25 @@ import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
-import {
-  getDynamicStock,
-} from "@/constants/toolService";
+import { getDynamicStock } from "@/constants/toolService";
 import { useToolStore } from "@/store/tools";
 import { formatDate, formatMonth } from "@/constants/functions";
 import StockCard from "@/components/tools/chores/StockCard";
 import EmptyState from "@/components/ui/EmptyState";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const image = require("@/assets/images/chores.png");
 
 const StockList: React.FC = () => {
   const { stockDetails } = useToolStore();
   const { route } = useLocalSearchParams();
+  const { goBack } = useGoBack();
 
   const [metricOpen, setMetricOpen] = useState<boolean>(false);
   const [folders, setFolders] = useState<any | null>(null);
+  const [items, setItems] = useState<any | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const [ headerTitle, setHeaderTitle ] = useState<string>("");
+  const [headerTitle, setHeaderTitle] = useState<string>("");
 
   const fetchStock = async () => {
     setLoading(true);
@@ -37,7 +38,13 @@ const StockList: React.FC = () => {
       const res = await getDynamicStock(route as string);
       if (res) {
         console.log("FETCHING SINGLE TOTAL CALL SUCCESS", res);
-        setFolders(res.folders || res.items);
+        if (res.folders) {
+          setFolders(res.folders);
+          console.log("WE SET FOLDERS");
+        } else {
+          setItems(res.items);
+          console.log("WE SET ITEMS");
+        }
       }
       setLoading(false);
     } catch (err: any) {
@@ -51,14 +58,14 @@ const StockList: React.FC = () => {
   }, [route]);
 
   useEffect(() => {
-    if(route === "/stocks"){
-      setHeaderTitle("Total stock")
+    if (route === "/stocks") {
+      setHeaderTitle("Total stock");
     }
-    if(route === "/stocks/los"){
-      setHeaderTitle("Low stock")
+    if (route === "/stocks/low") {
+      setHeaderTitle("Low stock");
     }
-    if(route === "/stocks/out"){
-      setHeaderTitle("Out of stock")
+    if (route === "/stocks/out") {
+      setHeaderTitle("Out of stock");
     }
   }, [route]);
 
@@ -81,7 +88,7 @@ const StockList: React.FC = () => {
                 gap: 46,
               }}
               onPress={() => {
-                router.back();
+                goBack(1);
               }}
             >
               <Entypo
@@ -101,33 +108,61 @@ const StockList: React.FC = () => {
       />
 
       {/* Existing return structure here */}
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         {loading === true && <ActivityIndicator />}
         <View style={styles.contain}>
           {folders === null ? (
             <></>
           ) : !folders.length ? (
-            <View style={{
-              flex: 1,
-            }}>
+            <View
+              style={{
+                flex: 1,
+              }}
+            >
               <EmptyState></EmptyState>
             </View>
           ) : (
             folders.map((item: any, idx: number) => (
               <View key={idx}>
-                <ThemedText style={{fontSize: 16, fontWeight: 600, lineHeight: 40, marginBottom: 4}}>{formatMonth(new Date(item.createdAt))}</ThemedText>
-                <StockCard
-                  item={item}
-                  onPress={() => {
-                    router.push("tools/chores/stock-details");
+                <ThemedText
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 600,
+                    lineHeight: 40,
+                    marginBottom: 4,
                   }}
-                />
+                >
+                  {formatMonth(new Date(item.createdAt))}
+                </ThemedText>
+                <StockCard item={item} onPress={() => {}} />
               </View>
             ))
           )}
+
+          {items === null ? (
+            <></>
+          ) : !items.length ? (
+            <View
+              style={{
+                flex: 1,
+              }}
+            >
+              <EmptyState></EmptyState>
+            </View>
+          ) : (
+            <View>
+              {/* <ThemedText style={{fontSize: 16, fontWeight: 600, lineHeight: 40, marginBottom: 4}}>{formatMonth(new Date(item.createdAt))}</ThemedText> */}
+              <StockCard
+                // item={}
+                // title={formatMonth(new Date(item.end))}
+                items={items.length ? items : null}
+                onPress={() => {}}
+              />
+            </View>
+          )}
           {/* <ThemedText>{formatDate(new Date(folder.createdAt))}</ThemedText> */}
         </View>
-      </View>
+      </ScrollView>
     </>
   );
 };
@@ -139,7 +174,7 @@ const styles = StyleSheet.create({
   },
   contain: {
     paddingHorizontal: 24,
-    flex: 1
+    flex: 1,
   },
   form: {
     paddingTop: 20,

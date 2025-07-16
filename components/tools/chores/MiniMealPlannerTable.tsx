@@ -1,3 +1,4 @@
+import { tabs } from "@/app/create/meal-planning";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors } from "@/constants/Colors";
 import React from "react";
@@ -22,62 +23,100 @@ type MealPlannerTableProps = {
   onCellPress?: (day: string, meal: string, cell: CellData) => void;
 };
 
-const MiniMealPlannerTable: React.FC<MealPlannerTableProps> = ({
-  days = ["Mon", "Tues", "Wed"],
-  meals = ["Breakfast", "Lunch", "Dinner", "Snacks"],
-  data = {},
-  cellHeight = 17,
-  onCellPress,
-}) => {
+const meals = [
+  { name: "Breakfast", recipe: "Omelete and toasts" },
+  {
+    name: "Lunch",
+    recipe: "Fried rice and chicken",
+    link: "http://myfriedricerecipe.com",
+  },
+];
+
+const MiniMealPlannerTable: React.FC<MealPlannerTableProps> = ({}) => {
   return (
     <View style={styles.container}>
       {/* Header Row */}
       <View style={styles.headerRow}>
-        <View style={styles.firstColumnHeader} />
-        {meals.map((meal) => (
-          <View key={meal} style={styles.headerCell}>
-            <ThemedText style={styles.headerText}>{meal}</ThemedText>
+        {/* <View style={styles.firstColumnHeader} /> */}
+        {tabs.map((meal, idx: number) => (
+          <View
+            key={idx}
+            style={[
+              styles.headerCell,
+              {
+                backgroundColor:
+                  meal.name === "M" ? Colors["light"].purpleLight6 :"none" ,
+              },
+            ]}
+          >
+            <ThemedText
+              style={[
+                styles.headerText,
+                {
+                  color: idx === 0 ? "#fff" : "",
+                },
+              ]}
+            >
+              {meal.name}
+            </ThemedText>
           </View>
         ))}
       </View>
-
-      <View style={styles.rowWrapper}>
-        {/* Body Rows */}
-        {days.map((day) => (
-          <View key={day} style={styles.row}>
-            {/* Day Label */}
-            <View style={styles.dayCell}>
-              <ThemedText style={styles.dayText}>{day}</ThemedText>
-            </View>
-
-            {/* Meal Cells */}
-            {meals.map((meal) => {
-              const cellData = data?.[day]?.[meal];
-              return (
-                <TouchableOpacity
-                  key={meal}
-                  style={[styles.cell, { height: cellHeight }]}
-                  onPress={() =>
-                    onCellPress?.(day, meal, cellData ?? { text: "" })
-                  }
+      <View style={{
+        gap: 6
+      }}>
+        {meals.map((meal, idx: number) => (
+        <View
+          key={idx}
+          style={{
+            backgroundColor: Colors["light"].neutral50,
+            borderColor: Colors["light"].neutral100,
+            borderWidth: 1,
+            padding: 2.34,
+            borderRadius: 6,
+          }}
+        >
+          <ThemedText
+            style={{
+              fontSize: 6.25,
+              lineHeight: 7.82,
+              fontWeight: 700,
+              color: "#000",
+              marginBottom: 2,
+              textTransform: "capitalize",
+            }}
+          >
+            {meal.name.toLowerCase()}
+          </ThemedText>
+          <View>
+            <ThemedText
+              style={{
+                fontSize: 4.69,
+                lineHeight: 7.82,
+                fontWeight: 500,
+                color: "#000",
+              }}
+            >
+              {meal.recipe}
+            </ThemedText>
+            {meal.link && (
+              <TouchableOpacity>
+                <ThemedText
+                  style={{
+                    fontSize: 4.69,
+                    lineHeight: 6,
+                    fontWeight: 400,
+                    color: Colors["light"].chorePurple,
+                    fontStyle: "italic",
+                  }}
                 >
-                  {cellData?.text || cellData?.link ? (
-                    <View style={styles.card}>
-                      <ThemedText style={[styles.cellText]}>
-                        {cellData?.text || ""}
-                      </ThemedText>
-                      <ThemedText style={[cellData?.link && styles.link]}>
-                        {cellData?.link || ""}
-                      </ThemedText>
-                    </View>
-                  ) : (
-                    ""
-                  )}
-                </TouchableOpacity>
-              );
-            })}
+                  {meal.link}
+                </ThemedText>
+              </TouchableOpacity>
+            )}
           </View>
-        ))}
+        </View>
+      ))}
       </View>
     </View>
   );
@@ -88,29 +127,36 @@ export default MiniMealPlannerTable;
 const styles = StyleSheet.create({
   container: {
     overflow: "hidden",
-    marginTop: -36,
+    marginTop: 0,
+    // backgroundColor:"orange"
   },
   headerRow: {
     flexDirection: "row",
-    backgroundColor: Colors["light"].purpleLight1, // light purple Colors['light'].purpleLight1
+    justifyContent: "space-between",
+    marginBottom: 4,
+    // backgroundColor: Colors["light"].purpleLight1, // light purple Colors['light'].purpleLight1
   },
   firstColumnHeader: {
     width: 19,
   },
   headerCell: {
-    flex: 1,
-    paddingVertical: 4,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 40
+    padding: 4,
+    // width: 14,
+    // backgroundColor: Colors["light"].purpleLight6,
+    borderRadius: 14,
     // borderLeftWidth: 1,
     // borderColor: "#e5e7eb",
   },
+  headerTextWhite: {
+    color: "#fff",
+  },
   headerText: {
     fontWeight: 500,
-    color: "#fff",
-    fontSize: 4,
-    lineHeight: 6,
+    color: "#000",
+    fontSize: 6.43,
+    lineHeight: 8,
   },
   rowWrapper: {
     borderTopWidth: 0,

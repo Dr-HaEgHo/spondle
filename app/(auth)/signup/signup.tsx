@@ -45,7 +45,7 @@ const Signup = () => {
         lastName: values.lastname,
         email: values.email.toLowerCase(),
         country: values.location,
-        range: values.age,
+        // range: values.age,
         password: values.password,
       };
 
@@ -73,7 +73,7 @@ const Signup = () => {
         lastname: "",
         email: "",
         location: "",
-        age: "",
+        // age: "",
         password: "",
       },
       validationSchema: signupSchema,
@@ -107,13 +107,13 @@ const Signup = () => {
       values.lastname !== "" &&
       values.email !== "" &&
       values.location !== "" &&
-      values.age !== "" &&
+      // values.age !== "" &&
       values.password !== "" &&
       !errors.firstname &&
       !errors.lastname &&
       !errors.email &&
       !errors.location &&
-      !errors.age &&
+      // !errors.age &&
       !errors.password &&
       loading === false
     ) {
@@ -241,14 +241,14 @@ const Signup = () => {
                         placeholder="United States"
                         error={errors.location}
                       />
-                      <Dropdown
+                      {/* <Dropdown
                         label="Age"
                         options={ageRange}
                         value={values.age}
                         onSelect={handleChange("age")}
                         placeholder="25-34"
                         error={errors.age}
-                      />
+                      /> */}
                     </View>
                   )}
                   {/* <Input

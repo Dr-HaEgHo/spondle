@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { router, Stack } from "expo-router";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   Image,
   Keyboard,
@@ -19,20 +19,43 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFormik } from "formik";
 import { loginSchema } from "@/schemas";
-import { loginUser } from "@/constants/authService";
+import { getUserProfile, loginUser } from "@/constants/authService";
 import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
+import { GlobalContext } from "@/context/context";
 
 const Signin = () => {
   const colorScheme = useColorScheme();
 
+  const { setLoadingProfile, loadingProfile } = useContext(GlobalContext);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [token, setToken] = useState<string>("");
   // const [userEmail, setUserEmail] = useState<string | null>(null);
 
-  const { login, setUserEmail,  } = useAuthStore();
+  const { login, setUserEmail, setUserProfile, setIsReady } = useAuthStore();
 
+  const getUserData = async () => {
+    setLoadingProfile(true);
+    try {
+      const res = await getUserProfile();
+
+      if (res) {
+        console.log("USER PROFILE SUCCESS:::::::", res);
+        setUserProfile(res.user);
+      }
+      // Toast.show({
+      //   type: "success",
+      //   text1: "Authenticated!",
+      // });
+      setLoadingProfile(false);
+      setIsReady(true);
+    } catch (err) {
+      console.log("USER PROFILE ERROR::::: ", err);
+      setLoadingProfile(false);
+    }
+  };
+ 
   const onSubmit = async () => {
     setLoading(true);
     setUserEmail(values.email);
@@ -41,7 +64,7 @@ const Signin = () => {
       const newUser = {
         email: values.email.toLowerCase(),
         password: values.password,
-      }; 
+      };
 
       const response = await loginUser(newUser);
       console.log("Login Successful::::::", response.user);
@@ -49,12 +72,13 @@ const Signin = () => {
         const user = response.user;
 
         login(user.email, response.user);
-        router.replace("/(dashboard)/home/home");
-        Toast.show({
-          type: "success", // 'success' | 'error' | 'info'
-          text1: "Login Successful",
-          // text2: error.toString(),
-        });
+        getUserData();
+        // router.replace("/(dashboard)/home/home");
+        // Toast.show({
+        //   type: "success", // 'success' | 'error' | 'info'
+        //   text1: "Login Successful",
+        //   // text2: error.toString(),
+        // });
       }
       // router.push("/(auth)/confirm-email");
       setLoading(false);
@@ -98,6 +122,11 @@ const Signin = () => {
       setFormButtonDisabled(false);
     }
   }, [values, errors, loading]);
+
+  useEffect(() => {
+    getUserData()
+    setIsReady(true)
+  }, []);
 
   return (
     <>
@@ -164,8 +193,8 @@ const Signin = () => {
                 </View>
 
                 <Button
-                  title={loading ? "Loading..." : "Sign in"}
-                  disabled={loading || !formButtonDisabled}
+                  title={loading  || loadingProfile ? "Loading..." : "Sign in"}
+                  disabled={loading || loadingProfile || !formButtonDisabled}
                   onPress={() => handleSubmit()}
                   buttonStyle={{
                     marginTop: 24,
@@ -173,10 +202,10 @@ const Signin = () => {
                     alignSelf: "center",
                   }}
                   textStyle={{
-                    fontSize: 14
+                    fontSize: 14,
                   }}
-                  // 
-                />  
+                  //
+                />
 
                 <View style={s.orLine}>
                   <View style={s.line} />
@@ -194,7 +223,7 @@ const Signin = () => {
                     }}
                     textStyle={{
                       fontWeight: 500,
-                      fontSize: 14
+                      fontSize: 14,
                     }}
                     iconFront={
                       <Image
@@ -214,7 +243,7 @@ const Signin = () => {
                     }}
                     textStyle={{
                       fontWeight: 500,
-                      fontSize: 14
+                      fontSize: 14,
                     }}
                     iconFront={
                       <Image
@@ -237,9 +266,11 @@ const Signin = () => {
                     <ThemedText style={s.ctaText}>Sign up</ThemedText>
                   </TouchableOpacity>
                 </View>
-                <View style={{
-                  height: 100
-                }}></View>
+                <View
+                  style={{
+                    height: 100,
+                  }}
+                ></View>
               </ScrollView>
             </View>
           </TouchableWithoutFeedback>

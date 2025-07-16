@@ -7,6 +7,7 @@ import {
   TextStyle,
   ImageStyle,
   ImageSourcePropType,
+  TouchableOpacity,
 } from "react-native";
 import { ThemedText } from "../ThemedText";
 import { Colors } from "@/constants/Colors";
@@ -26,22 +27,24 @@ type TodoCardProps = {
   dateTextStyle?: TextStyle;
   titleStyle?: TextStyle;
   avatarStyle?: ImageStyle;
+  onPress: () => void
 };
 
 export const TaskCard: React.FC<TodoCardProps> = ({
   tag = "Todo List",
   date = "12-05-2025",
   title,
-  avatars = [],
+  avatars = [], 
   containerStyle,
   tagStyle,
   tagTextStyle,
   dateTextStyle,
   titleStyle,
   avatarStyle,
+  onPress
 }) => {
   return (
-    <View style={[styles.card, containerStyle]}>
+    <TouchableOpacity onPress={onPress} style={[styles.card, containerStyle]}>
       <View>
         {/* Tag and Date */}
         <View style={styles.header}>
@@ -77,7 +80,7 @@ export const TaskCard: React.FC<TodoCardProps> = ({
       </View>
       <ThemedText style={[styles.tagText, {color: Colors['light'].neutral600}]}>Due {date}</ThemedText>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

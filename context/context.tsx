@@ -76,6 +76,8 @@ interface ContextProps {
   setRmId: Dispatch<SetStateAction<string | null>>
   folderId: string | null;
   setFolderId: Dispatch<SetStateAction<string |null>>
+  messages: any[];
+  setMessages: Dispatch<SetStateAction<any[]>>;
 }
 
 export const GlobalContext = createContext<ContextProps>({
@@ -98,7 +100,9 @@ export const GlobalContext = createContext<ContextProps>({
   rmId: null,
   setRmId: () : string | null => null,
   folderId: null,
-  setFolderId: () : string | null => null
+  setFolderId: () : string | null => null,
+  messages: [],
+  setMessages: () : any[] => [], 
 });
 
 const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -112,7 +116,8 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [ promptChat, setPromptChat ] = useState<Prompt | null> (null);
   const [rmId, setRmId] = useState<string | null>(null);
   const [ userMsg, setUserMsg ] = useState<messageProp | null>(null);
-  const [ folderId, setFolderId ] = useState<string | null >(null)
+  const [ folderId, setFolderId ] = useState<string | null >(null);
+  const [messages, setMessages] = useState<any[]>([]);
  
   return (
     <GlobalContext.Provider
@@ -136,7 +141,9 @@ const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
         userMsg, 
         setUserMsg,
         folderId, 
-        setFolderId
+        setFolderId,
+        messages, 
+        setMessages
       }}
     >
       {children}

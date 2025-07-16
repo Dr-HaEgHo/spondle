@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import SpondleCalendar from "@/components/calendar/Spondlecalendar";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { getTasksByDate } from "@/constants/homeService";
 import Toast from "react-native-toast-message";
 import { Colors } from "@/constants/Colors";
@@ -26,10 +26,11 @@ import { Button } from "@/components/ui/Button";
 const Events = () => {
   const [date, setDate] = useState<Date>(new Date());
   const [loading, setLoading] = useState<boolean>(false);
+  // const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tasks, setTasks] = useState<any[] | null>(null);
   const [visible, setVisible] = useState<boolean>(false);
 
-  const {calendarTasks, setCalendarTasks} = useCalendarStore();
+  const { calendarTasks, setCalendarTasks } = useCalendarStore();
 
   const handleConfirmStartDate = (date: Date) => {
     setDate(date);
@@ -46,7 +47,7 @@ const Events = () => {
 
   const fetchEvents = async () => {
     setLoading(true);
-    console.log("START DATE THINGY:::::::", date)
+    console.log("START DATE THINGY:::::::", date);
     try {
       const res = await getTasksByDate(date);
       if (res) {
@@ -55,10 +56,10 @@ const Events = () => {
       }
       setLoading(false);
     } catch (err) {
-      Toast.show({
-        type: "error",
-        text1: "Error Loading tasks",
-      });
+      // Toast.show({
+      //   type: "error",
+      //   text1: "Error Loading tasks",
+      // });
       setLoading(false);
     }
   };
@@ -80,6 +81,24 @@ const Events = () => {
 
           headerLeft: () => (
             <View style={styles.headerWrapper}>
+              <TouchableOpacity
+                style={{
+                  marginLeft: 24,
+                  position: "relative",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 46,
+                }}
+                onPress={() => {
+                  router.back();
+                }}
+              >
+                <Entypo
+                  name="chevron-left"
+                  size={20}
+                  color={Colors["light"].dashHead}
+                />
+              </TouchableOpacity>
               <TouchableOpacity
                 style={styles.dateWrapper}
                 onPress={openDatePicker}
@@ -120,9 +139,13 @@ const Events = () => {
         }}
       />
       <View style={styles.container}>
-        <SpondleCalendar setLoading={setLoading} selectedDate={date} onDatePress={() => date} />
+        <SpondleCalendar
+          setLoading={setLoading}
+          selectedDate={date}
+          onDatePress={() => date}
+        />
 
-        { loading && <ActivityIndicator/>}
+        {/* {loading && <ActivityIndicator />} */}
 
         {/* Dates Grid */}
         {calendarTasks === null ? (
@@ -141,7 +164,12 @@ const Events = () => {
             /> */}
           </View>
         ) : !calendarTasks.length ? (
-          <EmptyState />
+          <EmptyState
+            actionLabel="Add a Task"
+            onActionPress={() => {
+              router.push("/chores/chores-schedule");
+            }}
+          />
         ) : (
           <FlatList
             data={calendarTasks}
@@ -149,7 +177,7 @@ const Events = () => {
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatCont}
             refreshControl={
-              <RefreshControl onRefresh={fetchEvents} refreshing={loading}/>
+              <RefreshControl onRefresh={fetchEvents} refreshing={loading} />
             }
             renderItem={({ item }) => (
               <Event
@@ -200,20 +228,20 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   emptyCont: {
-    flex:1,
+    flex: 1,
     marginBottom: 20,
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
   emptyHeader: {
     fontSize: 16,
     fontWeight: 600,
-    color: Colors['light'].neutral600,
-    marginBottom :4,
+    color: Colors["light"].neutral600,
+    marginBottom: 4,
   },
   emptyText: {
     fontSize: 12,
     fontWeight: 400,
-    color: Colors['light'].neutral500
-  }
+    color: Colors["light"].neutral500,
+  },
 });

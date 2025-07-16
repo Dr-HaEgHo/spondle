@@ -19,8 +19,10 @@ import EmptyChore from "@/components/tools/chores/EmptyChore";
 import { getChores } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { useToolStore } from "@/store/tools";
+import { useAuthStore } from "@/store/auth";
 
 const image = require("@/assets/icons/calendar-chore.png");
+const premium = require("@/assets/icons/basic.png");
 
 const ChoreSchedule: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
@@ -31,6 +33,7 @@ const ChoreSchedule: React.FC = () => {
   const [reload, setReload] = useState<boolean>(false);
 
   const { chores, setChores } = useToolStore();
+  const { userProfile } = useAuthStore();
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -146,14 +149,40 @@ const ChoreSchedule: React.FC = () => {
       />
 
       {/* Existing return structure here */}
+
       {loading ? (
         <ActivityIndicator />
+      ) : userProfile.plan === "FREE" ? (
+        <View style={{
+          backgroundColor:Colors['light'].background,
+          flex:1,
+          width: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8
+        }}>
+          <Image
+            source={premium}
+            style={{
+              width: 30,
+              height: 30,
+              resizeMode: "contain",
+            }}
+          />
+          <ThemedText style={{
+            fontSize: 12,
+            fontWeight: 400,
+            width: "60%",
+            textAlign: "center",
+            lineHeight: 13
+          }}>You can only view this page on the premium plan</ThemedText>
+        </View>
       ) : chores === null ? (
         <EmptyChore
           actionLabel="Add new chore"
           onActionPress={() => {
             setFolderId(null);
-            router.push("chores/new-chore");
+            router.push("/create/new-chore");
           }}
         />
       ) : (
@@ -189,7 +218,7 @@ const ChoreSchedule: React.FC = () => {
               <Button
                 variant="outline"
                 title="Create New"
-                onPress={() => router.push("chores/new-chore")}
+                onPress={() => router.push("/create/new-chore")}
                 textStyle={{
                   fontSize: 10,
                   color: "#000",

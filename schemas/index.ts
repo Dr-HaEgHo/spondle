@@ -15,7 +15,7 @@ export const signupSchema = yup.object().shape({
     )
     .required("Required"),
   email: yup.string().email("Please enter a valid email").required("Required"),
-  age: yup.string().required("Required"),
+  // age: yup.string().required("Required"),
   password: yup
     .string()
     .min(8)

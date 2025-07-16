@@ -82,10 +82,10 @@ const FamilyType = () => {
             >
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Select Your family type
+                  Select Your household type
                 </ThemedText>
                 <ThemedText style={s.subText}>
-                  What type of family do you have?
+                  What type of household do you have?
                 </ThemedText>
               </View>
 

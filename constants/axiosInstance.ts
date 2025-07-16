@@ -4,10 +4,13 @@ import * as SecureStore from "expo-secure-store";
 import { useAuthStore } from '@/store/auth';
 import navigationService from '@/constants/navigationService';
 import Toast from 'react-native-toast-message';
+import Constants from "expo-constants";
 
+// const { baseUrl } = Constants.expoConfig.extra;
 
 // Set up the axios instance with default settings
 const axiosInstance = axios.create({
+  // baseURL: baseUrl, // Replace with your API base URL or use environment variable
   // baseURL: process.env.BASE_URL, // Replace with your API base URL or use environment variable
   baseURL: 'https://parentco-server-645adcf0e96f.herokuapp.com/api/v1', // Replace with your API base URL or use environment variable
   timeout: 10000, // Optional, set a timeout for requests
@@ -53,13 +56,13 @@ axiosInstance.interceptors.response.use(
       //   text1: "session expired, please login"
       // })
     }
-    if(error.response && (error.response.status === 402)){
-      navigationService.replace('profile/premium');
-      Toast.show({
-        type: "error",
-        text1: "This feature requires premium",
-      });
-    }
+    // if(error.response && (error.response.status === 402)){
+    //   navigationService.replace('profile/premium');
+    //   Toast.show({
+    //     type: "error",
+    //     text1: "This feature requires premium",
+    //   });
+    // }
     if(error === "Error: AxiosError: Network Error"){
       navigationService.replace('/(auth)/signin/login');
       Toast.show({

@@ -124,7 +124,7 @@ const ShoppingList: React.FC = () => {
             title="Create a shopping list"
             onPress={() => {
               setFolderId(null);
-              router.push("/chores/create-shopping-list");
+              router.push("/create/create-shopping-list");
             }}
             variant="primary"
             buttonStyle={{
@@ -188,7 +188,7 @@ const ShoppingList: React.FC = () => {
                   color: "#000",
                   fontWeight: 400,
                 }}
-                onPress={() => router.push("chores/create-shopping-list")}
+                onPress={() => router.push("/create/create-shopping-list")}
                 buttonStyle={{
                   paddingVertical: 10,
                   paddingHorizontal: 24,

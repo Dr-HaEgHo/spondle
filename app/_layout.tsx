@@ -39,9 +39,10 @@ export default function RootLayout() {
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
   const token = SecureStore.getItem("parentco-token");
+  const spondled = SecureStore.getItem("spondled")
   
 
-  const { setUserEmail } = useAuthStore();
+  const { setUserEmail, isReady } = useAuthStore();
 
   const [] = useState<string | null>(null);
 
@@ -76,19 +77,22 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (loaded) {
+    if (loaded && isReady) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [loaded, isReady]);
 
   useEffect(() => {
-    console.log("this is our secure token:::::", token)
+    console.log("this is our secure token:::::", token);
 
     if(!loaded){
       return;
     }
 
-    if(loaded && token){
+    if(!spondled){
+      router.replace('/')
+    }
+    else if(loaded && spondled && token){
       router.replace('/(dashboard)/home/home')
     }else{
       router.replace('/(auth)/signin/login')
@@ -98,9 +102,7 @@ export default function RootLayout() {
 
   if (!loaded) {
     return null;
-  }
-
-
+  };
 
   return (
     <GlobalContextProvider>

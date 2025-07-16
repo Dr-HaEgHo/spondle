@@ -1,39 +1,26 @@
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
-  Image,
-  FlatList,
   TouchableWithoutFeedback,
   Keyboard,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useFonts } from "expo-font";
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import {
   cateoryOptions,
-  chores,
-  NotificationFrequencies,
   weekDays,
 } from "@/constants/data";
-import ChoresCard from "@/components/tools/chores/ChoresCard";
 import { Input } from "@/components/ui/Input";
-import { MultipleDateInput } from "@/components/tools/chores/MultipleDateInput";
-import { MultipleTimeInput } from "@/components/tools/chores/MultipleTimeInput";
-import { Dropdown } from "@/components/ui/DropDownInput";
 import { Button } from "@/components/ui/Button";
 import { DropdownPush } from "@/components/tools/chores/DropDownPush";
 import { GlobalContext } from "@/context/context";
 import { addMeals, getFolders } from "@/constants/toolService";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
-
-const image = require("@/assets/images/chores.png");
 
 const NewChore: React.FC = () => {
   const [category, setCategory] = useState<string>("");
@@ -88,8 +75,8 @@ const NewChore: React.FC = () => {
     } catch (err: any) {
       console.log("ADDED MEAL ERROR::::::", err);
       Toast.show({
-        type: "success",
-        text1: "Meal Added",
+        type: "error",
+        text1: "Something went wrong",
         text2: err.message,
       });
       setLoading(false);

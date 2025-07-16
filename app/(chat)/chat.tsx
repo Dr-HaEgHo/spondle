@@ -6,7 +6,6 @@ import {
   Image,
   StyleSheet,
   ScrollView,
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   TouchableWithoutFeedback,
@@ -20,8 +19,6 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import Entypo from "@expo/vector-icons/Entypo";
 import { SocialShareModal } from "@/components/prompt/SocialShareModal";
 import { useFonts } from "expo-font";
-import { Button } from "@/components/ui/Button";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { usePromptStore } from "@/store/prompts";
 import {
   getMessages,
@@ -41,13 +38,13 @@ const uri =
 
 const Chat: React.FC = () => {
   const [message, setMessage] = useState<string>("");
-  const { chatTheme, chat, promptChat, setPromptChat, rmId, setRmId } =
+  const { chatTheme, chat, promptChat, setPromptChat, rmId, setRmId, messages, setMessages } =
     useContext(GlobalContext);
   const [modalVisible, setModalVisible] = useState(false);
   const [loadingPrompt, setLoadingPrompt] = useState<boolean>(false);
   const [loadingMsg, setLoadingMsg] = useState<boolean>(false);
   const [loadNudge, setLoadNudge] = useState<boolean>(false);
-  const [messages, setMessages] = useState<any[]>([]);
+  // const [messages, setMessages] = useState<any[]>([]);
   const [disabled, setDisabled] = useState<boolean>(false);
 
   const [chatIds, setChatIds] = useState<string[]>([]);
@@ -109,7 +106,7 @@ const Chat: React.FC = () => {
       });
       setLoadingMsg(false);
       setLoadingPrompt(false);
-    }
+    } 
   };
 
   const sendNewChat = async () => {
@@ -134,7 +131,7 @@ const Chat: React.FC = () => {
       dedupId: tempId,
     };
 
-    setMessages((prevMessages) => [...prevMessages, newMessage]);
+    setMessages((prevMessages: any) => [...prevMessages, newMessage]);
 
     try {
       const res = await sendMessage(chat);
@@ -204,8 +201,11 @@ const Chat: React.FC = () => {
   }, [messages]); // Add `messages` if this is chat-like
 
   useEffect(() => {
+    setMessages([])
     // console.log("USER DETAILS::::::", userDetails);
     fetchPromptById();
+
+    
   }, []);
 
   if (!fontsLoaded) {
@@ -354,9 +354,9 @@ const Chat: React.FC = () => {
                 >
                   {/* Conversation Prompt */}
 
-                  {loadingMsg ? (
+                  {loadingMsg || loChat ? (
                     <></>
-                  ) : messages === null ? (
+                  ) : !messages.length ? (
                     <ThemedText style={styles.prompt}>
                       Start a conversation with your partner
                     </ThemedText>
@@ -364,14 +364,12 @@ const Chat: React.FC = () => {
                     <></>
                   )}
 
-                  {loadingMsg ? (
+                  {loadingMsg || loChat ? (
                     <ChatLoader />
-                  ) : messages === null ? (
-                    <></>
-                  ) : (
+                  ) : messages.length ? (
                     messages.map((item, idx: number) => (
                       <ChatBubble
-                        key={idx}
+                        key={idx} 
                         avatar={{ uri: uri }}
                         sender={
                           item.userId === userProfile.id ? "me" : "partner"
@@ -396,6 +394,8 @@ const Chat: React.FC = () => {
                         }}
                       />
                     ))
+                  ) : (
+                    <></>
                   )}
                 </ScrollView>
 

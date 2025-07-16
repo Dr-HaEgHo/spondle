@@ -47,7 +47,7 @@ const ScheduleCard: React.FC<CardProps> = ({
   const handlePressItem = (item: any) => {
     console.log("CHORE DETAILS ITEM TB PUSHED", item)
     setChoreDetails(item) 
-    router.push('chores/chore-details');
+    router.push('/create/chore-details');
   }
 
   useEffect(() => {

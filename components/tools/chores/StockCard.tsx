@@ -13,13 +13,15 @@ import { getStock, getStockById } from "@/constants/toolService";
 import { router } from "expo-router";
 import { useToolStore } from "@/store/tools";
 import { ThemedText } from "@/components/ThemedText";
+import { formatDate } from "@/constants/functions";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
 
 interface CardProps {
   description?: string;
-  item: any;
+  item?: any;
+  items?: any | null;
   title?: string;
   array?: number;
   reload?: boolean;
@@ -29,6 +31,7 @@ interface CardProps {
 const StockCard: React.FC<CardProps> = ({
   description,
   item,
+  items,
   title,
   array = 4,
   reload,
@@ -61,7 +64,7 @@ const StockCard: React.FC<CardProps> = ({
     setFolderId(item.id);
     setStockDetails(item);
     console.log("STOCK ITEM TO BE PUSHED::::::", item);
-    router.push("/chores/stock-details");
+    router.push("/create/stock-details");
   };
 
   useEffect(() => {
@@ -81,31 +84,70 @@ const StockCard: React.FC<CardProps> = ({
       {/* DETAILS WRAPPER */}
       {loading ? (
         <ActivityIndicator />
-      ) : list === null ? (
-        <View></View>
+      ) : !items || items === null ? (
+        <>
+          {list === null ? (
+            <View></View>
+          ) : (
+            list.map((item: any, idx: number) => (
+              <TouchableOpacity
+                onPress={() => setIdAndRoute(item)}
+                key={idx}
+                style={styles.detailWrapper}
+              >
+                {/* DETAILS */}
+                <View style={styles.detail}>
+                  <ThemedText style={styles.title}>{item.name}</ThemedText>
+                  {description && (
+                    <ThemedText style={styles.time}>
+                      Finally stumbled on something I think will really help us.
+                    </ThemedText>
+                  )}
+                  <View style={styles.timeWrapper}>
+                    <ThemedText style={styles.time}>
+                      {item.quantity} {item.metric}(s)
+                    </ThemedText>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))
+          )}
+        </>
       ) : (
-        list.map((item: any, idx: number) => (
-          <TouchableOpacity
-            onPress={() => setIdAndRoute(item)}
-            key={idx}
-            style={styles.detailWrapper}
-          >
-            {/* DETAILS */}
-            <View style={styles.detail}>
-              <ThemedText style={styles.title}>{item.name}</ThemedText>
-              {description && (
-                <ThemedText style={styles.time}>
-                  Finally stumbled on something I think will really help us.
-                </ThemedText>
-              )}
-              <View style={styles.timeWrapper}>
-                <ThemedText style={styles.time}>
-                  {item.quantity} {item.metric}(s)
-                </ThemedText>
-              </View>
-            </View>
-          </TouchableOpacity>
-        ))
+        <>
+        {
+          items.map((item: any, idx: number) => (
+              <TouchableOpacity
+                onPress={() => setIdAndRoute(item)}
+                key={idx}
+                style={styles.detailWrapper}
+              >
+                {/* DETAILS */}
+                <View style={styles.detail}>
+                  <ThemedText style={styles.title}>{item.name}</ThemedText>
+                  {description && (
+                    <ThemedText style={styles.time}>
+                      Finally stumbled on something I think will really help us.
+                    </ThemedText>
+                  )}
+                  <View style={styles.timeWrapper}>
+                    <ThemedText style={styles.time}>
+                      {item.quantity} {item.metric}(s)
+                    </ThemedText>
+                    <View style={{
+                      width: 4,
+                      height: 4,
+                      backgroundColor: Colors['light'].neutral500,
+                      borderRadius: 4
+                    }}/>
+                    <ThemedText style={styles.time}>
+                      {formatDate(new Date(item.end))}
+                    </ThemedText>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))
+        }</>
       )}
     </View>
   );
@@ -126,7 +168,7 @@ const styles = StyleSheet.create({
     color: Colors["light"].neutral500,
     fontWeight: 500,
     fontSize: 12,
-    lineHeight: 12
+    lineHeight: 12,
   },
   detailWrapper: {
     backgroundColor: Colors["light"].background,

@@ -43,6 +43,7 @@ const MealBoard: React.FC = () => {
     setFolderId(null);
     router.push("chores/new-meal");
   };
+  
   const fetchFolders = async () => {
     try {
       const res = await getFolders("MEAL_BOARD");

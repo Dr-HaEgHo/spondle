@@ -47,7 +47,7 @@ const HomeStock: React.FC = () => {
       if (res) {
         console.log("ADD NOTE SUCCESS::::::", res.data.folderId);
         setFolderId(res.data.folderId);
-        router.push("chores/write-note");
+        router.push("/create/write-note");
       }
     } catch (err: any) {
       console.log("ADD NOTE ERROR::::::", err);

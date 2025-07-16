@@ -216,32 +216,43 @@ export function formatRelativeDate(timestamp: string): string {
   return `${Math.abs(diffInDays)} day${
     Math.abs(diffInDays) === 1 ? "" : "s"
   } ago`;
-};
-
+}
 
 export function setColor(type: string): string {
-  let newColor: string
-  
-  switch(type) {
-    case "CHORES" : newColor ="#8959C6";
-    break;
-    case "FINANCE" : newColor ="#FB81B7";
-    break;
-    case "BABY_PREP" : newColor ="#C659B0";
-    break;
-    case "FAMILY_HEALTH" : newColor ="#6FB062";
-    break;
-    case "KIDS" : newColor ="#FF681D";
-    break;
-    case "TRAVEL_PLANNING" : newColor = "#668CFF";
-    break;
-    default : newColor ="#8959C6";
+  let newColor: string;
+
+  switch (type) {
+    case "CHORES":
+      newColor = "#8959C6";
+      break;
+    case "FINANCE":
+      newColor = "#FB81B7";
+      break;
+    case "BABY_PREP":
+      newColor = "#C659B0";
+      break;
+    case "FAMILY_HEALTH":
+      newColor = "#6FB062";
+      break;
+    case "KIDS":
+      newColor = "#FF681D";
+      break;
+    case "TRAVEL_PLANNING":
+      newColor = "#668CFF";
+      break;
+    default:
+      newColor = "#8959C6";
   }
 
   return newColor;
 }
 
-export function setTheme(type: string): { bgColor: string; color: string, tagBg: string, tagColor: string } {
+export function setTheme(type: string): {
+  bgColor: string;
+  color: string;
+  tagBg: string;
+  tagColor: string;
+} {
   let bgColor: string;
   let color: string;
   let tagBg: string;
@@ -260,15 +271,15 @@ export function setTheme(type: string): { bgColor: string; color: string, tagBg:
       tagBg = "#FB81B7";
       tagColor = "#FFECF4";
       break;
-      case "BABY_PREP":
-        bgColor = "#FFE2F4";
-        color = "#C659B0";
-        tagBg = "#C659B0";
-        tagColor = "#FFE2F4";
-        break;
-        case "FAMILY_HEALTH":
-          bgColor = "#F1F6F1";
-          color = "#3C6944";
+    case "BABY_PREP":
+      bgColor = "#FFE2F4";
+      color = "#C659B0";
+      tagBg = "#C659B0";
+      tagColor = "#FFE2F4";
+      break;
+    case "FAMILY_HEALTH":
+      bgColor = "#F1F6F1";
+      color = "#3C6944";
       tagBg = "#D0F3CE";
       tagColor = "#60A35B";
       break;
@@ -278,11 +289,11 @@ export function setTheme(type: string): { bgColor: string; color: string, tagBg:
       tagBg = "#FDC2A5";
       tagColor = "#FE6D26";
       break;
-      case "TRAVEL_PLANNING":
-        bgColor = "#EEF2FF";
-        color = "#668CFF";
-        tagBg = "#668CFF";
-        tagColor = "#EEF2FF";
+    case "TRAVEL_PLANNING":
+      bgColor = "#EEF2FF";
+      color = "#668CFF";
+      tagBg = "#668CFF";
+      tagColor = "#EEF2FF";
       break;
     default:
       bgColor = "#EFE2FF";
@@ -293,3 +304,62 @@ export function setTheme(type: string): { bgColor: string; color: string, tagBg:
 
   return { bgColor, color, tagColor, tagBg };
 }
+
+export function routeBasedOnType(type: string): { route: string } {
+  let route: string;
+
+  switch (type) {
+    case "CHORES":
+      route = "";
+      break;
+    case "FINANCE":
+      route = "";
+      break;
+    case "BABY_PREP":
+      route = "";
+      break;
+    case "FAMILY_HEALTH":
+      route = "";
+      break;
+    case "KIDS":
+      route = "";
+      break;
+    case "TRAVEL_PLANNING":
+      route = "";
+      break;
+    default:
+      route = "";
+  }
+
+  return { route };
+}
+
+
+type Meal = {
+  category: string;
+  createdAt: string;
+  familyId: string;
+  folderId: string;
+  id: string;
+  link: string;
+  name: string;
+  weekDay: string;
+};
+
+const meals: Meal[] = [/* your data here */];
+
+export function filterMealsByDay(day: string, meals: Meal[]) /*: Meal[] */ {
+
+  let newMeals: Meal[];
+
+  
+  newMeals = meals.filter((meal) => meal.weekDay.toUpperCase() === day.toUpperCase());
+  
+  console.log("THIS HAPPENED TO BE THE MEALS", newMeals);
+
+  return newMeals
+}
+
+// Example usage:
+const mondayMeals = filterMealsByDay("MON", meals);
+console.log(mondayMeals);

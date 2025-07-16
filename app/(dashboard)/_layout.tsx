@@ -24,11 +24,11 @@ import Premium from "@/components/ui/Premium";
 export default function DashboardLayout() {
   const colorScheme = useColorScheme();
 
-  const { seeHeader, setLoadingProfile } = useContext(GlobalContext);
+  const { seeHeader, setLoadingProfile, messages } = useContext(GlobalContext);
   const { setUserProfile } = useAuthStore();
   const { setTopics, topics, setPromptId } = usePromptStore();
   const { rooms, setRooms } = useMessagesStore();
-  const { userProfile } = useAuthStore();
+  const { userProfile, setIsReady } = useAuthStore();
   const { setFamilyMembers } = useMessagesStore();
 
   const fetchTopics = async () => {
@@ -40,10 +40,10 @@ export default function DashboardLayout() {
         topics.forEach((topic: any) => {});
       }
     } catch (err: any) {
-      Toast.show({
-        type: "error",
-        text1: "Error Fetching Topics",
-      });
+      // Toast.show({
+      //   type: "error",
+      //   text1: "Error Fetching Topics",
+      // });
     }
   };
 
@@ -78,7 +78,9 @@ export default function DashboardLayout() {
   };
 
   const getUserData = async () => {
-    setLoadingProfile(true);
+    if(userProfile !== null) return;
+
+    // setLoadingProfile(true);
     try {
       const res = await getUserProfile();
 
@@ -86,15 +88,16 @@ export default function DashboardLayout() {
         console.log("USER PROFILE SUCCESS:::::::", res);
         setUserProfile(res.user);
       }
-      Toast.show({
-        type: "success",
-        text1: "Authenticated!",
-      });
-      setLoadingProfile(false);
+      // Toast.show({
+      //   type: "success",
+      //   text1: "Authenticated!",
+      // });
+      // setLoadingProfile(false);
+      setIsReady(true);
       fetchTopics();
     } catch (err) {
       console.log("USER PROFILE ERROR::::: ", err);
-      setLoadingProfile(false);
+      // setLoadingProfile(false);
     }
   };
 
@@ -244,7 +247,7 @@ export default function DashboardLayout() {
           //  },
         }}
       >
-       
+       <ThemedText>Hello</ThemedText>
         <Tabs.Screen
           name="home"
           options={{
@@ -353,16 +356,31 @@ export default function DashboardLayout() {
             headerLeft: () => (
               <View style={{ marginLeft: 16 }}>
                 <ThemedText
+                 numberOfLines={1}
                   style={{
                     fontSize: 22,
                     fontWeight: 600,
                     color: Colors["light"].primary,
+                    
                   }}
                 >
                   Messages
                 </ThemedText>
               </View>
             ),
+            // headerTitle: () => (
+            //   <View style={{ marginLeft: 16 }}>
+            //     <ThemedText
+            //       style={{
+            //         fontSize: 22,
+            //         fontWeight: 600,
+            //         color: Colors["light"].primary,
+            //       }}
+            //     >
+            //       Prompt
+            //     </ThemedText>
+            //   </View>
+            // ),
             tabBarIcon: ({ focused }) => (
               <Image
                 source={

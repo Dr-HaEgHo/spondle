@@ -2,6 +2,7 @@ import {
   View,
   TouchableOpacity,
   StyleSheet,
+  ActivityIndicator,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -11,48 +12,77 @@ import { Button } from "@/components/ui/Button";
 import EmptyShoppingList from "@/components/tools/chores/EmptyShoppingList";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
-import MealPlannerTable, { CellData } from "@/components/tools/chores/MealPlannerTable";
+import MealPlannerTable, {
+  CellData,
+} from "@/components/tools/chores/MealPlannerTable";
 import { NotificationModal } from "@/components/ui/NotificationModal";
 import { Input } from "@/components/ui/Input";
 import { GlobalContext } from "@/context/context";
 import { getMeals } from "@/constants/toolService";
-import { mapMeals, MappedMeals } from "@/constants/functions";
+import { filterMealsByDay, mapMeals, MappedMeals } from "@/constants/functions";
 import { ThemedText } from "@/components/ThemedText";
+import MealDayCard from "@/components/tools/meals/MealDayCard";
+import { MealDayLoader } from "@/components/tools/meals/MealDayLoader";
 
+export const tabs = [
+  { id: 1, name: "M", day: "MON" },
+  { id: 1, name: "T", day: "TUE" },
+  { id: 1, name: "W", day: "WED" },
+  { id: 1, name: "T", day: "THUR" },
+  { id: 1, name: "F", day: "FRI" },
+  { id: 1, name: "S", day: "SAT" },
+  { id: 1, name: "S", day: "SUN" },
+];
 
 const MealPlanning: React.FC = () => {
+  const [load, setLoad] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [list, setList] = useState<MappedMeals | null>(null);
+  // const [list, setList] = useState<MappedMeals | null>(null);
+  const [list, setList] = useState<any | null>(null);
+  const [dayMeals, setDayMeals] = useState<any[] | null>(null);
+  const [active, setActive] = useState<string>("MON");
   const [open, setOpen] = useState<boolean>(false);
-  const [ openMealDetails, setOpenMealDetails] = useState<boolean>(false)
+  const [openMealDetails, setOpenMealDetails] = useState<boolean>(false);
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(false);
   const { meals, mealDetails, setMealDetails } = useToolStore();
   const { folderId, setFolderId } = useContext(GlobalContext);
 
-  const fetchMeal = async () => {
-    console.log("the meal folderID:::::", folderId)
+  const fetchMeal = async (day: string) => {
+    setLoad(true);
+    console.log("the meal folderID:::::", folderId);
     try {
       const res = await getMeals(folderId as string);
-      if(res){
+      if (res) {
         console.log("SET OF MEAL TABLE SUCCESS:::::", res.data.meals);
-        setList(mapMeals(res.data.meals));
-      };
+        // filterMealsByDay(active, res.data.meals);
+
+        // setList(res.data.meals);
+        setDayMeals(filterMealsByDay(day, res.data.meals));
+        setLoad(false);
+      }
     } catch (err: any) {
       console.log("SET OF MEAL TABLE ERROR:::::", err);
-    };
-  }; 
- 
-  const handlePress = () => { 
+      setLoad(false);
+    }
+  };
+
+  const handlePress = () => {
     console.log("BUTTON PRESS WORKING");
     router.push("/chores/new-meal");
-  }; 
+  };
+
+  const switchTab = (day: string) => {
+    setActive(day);
+    fetchMeal(day);
+    setDayMeals(null);
+    // setDayMeals(filterMealsByDay(day,  list))
+  };
 
   useEffect(() => {
-    console.log("WE DON DEY LOAD FOR HERE OH")
-    fetchMeal();
+    console.log("WE DON DEY LOAD FOR HERE OH");
+
+    fetchMeal(active);
   }, [meals]);
-
-
 
   //   useEffect(() => {
   //   if (reload === true) {
@@ -60,8 +90,7 @@ const MealPlanning: React.FC = () => {
   //   }
   // }, [reload]);
 
-
-  return ( 
+  return (
     <>
       <Stack.Screen
         options={{
@@ -89,7 +118,9 @@ const MealPlanning: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Meal Planning Board
                 </ThemedText>
               </View>
@@ -103,12 +134,81 @@ const MealPlanning: React.FC = () => {
       <EmptyShoppingList
         containerStyles={{
           padding: 24,
-          paddingTop: 0, 
+          paddingTop: 0,
         }}
       >
-        <MealPlannerTable
+        {/* TABS */}
+        <View
+          style={{
+            flexDirection: "row",
+            width: "100%",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginTop: -50,
+            marginBottom: 30,
+            paddingHorizontal: 10,
+          }}
+        >
+          {tabs.map((tab, idx: number) => (
+            <TouchableOpacity
+              key={idx}
+              onPress={() => {
+                switchTab(tab.day);
+              }}
+              style={{
+                backgroundColor:
+                  active === tab.day ? Colors["light"].chorePurple : "none",
+                padding: 10,
+                height: 39,
+                width: 35,
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 50,
+              }}
+            >
+              <ThemedText 
+                style={{
+                  fontSize: 16,
+                  lineHeight: 18,
+                  color:
+                    active === tab.day ? Colors["light"].background : "#000",
+                }}
+              >
+                {tab.name}
+              </ThemedText>
+            </TouchableOpacity>
+          ))}
+        </View>
+        {/* {load && <ActivityIndicator />} */}
+
+        {load ? (
+          <View>
+            <ActivityIndicator />
+            {/* {[...Array(3)].map((_, idx: number) => (<MealDayLoader key={idx} />))} */}
+          </View>
+        ) : dayMeals === null || dayMeals === undefined ? (
+          <ThemedText>Oops an error occurred</ThemedText>
+        ) : !dayMeals.length ? (
+          <ThemedText>Nothing to show</ThemedText>
+        ) : (
+          <View
+            style={{
+              gap: 16,
+            }}
+          >
+            {dayMeals.map((item, idx: number) => (
+              <MealDayCard
+                key={idx}
+                meal={item.category}
+                recipe={item.name}
+                link={item.link}
+              />
+            ))}
+          </View>
+        )}
+        {/* <MealPlannerTable
           data={list as unknown as Record<string, Record<string, CellData>> | undefined }
-        />
+        /> */}
         {/* <MealPlannerTable
           data={{ 
             Mon: {
@@ -301,7 +401,7 @@ const MealPlanning: React.FC = () => {
             }}
           />
         </View>
-      </NotificationModal> 
+      </NotificationModal>
     </>
   );
 };

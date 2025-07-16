@@ -49,16 +49,22 @@ export const NameCard: FC<NameCardProps> = ({
   name = "",
   handlePress,
 }) => {
+  const { userProfile } = useAuthStore();
+
   return (
     <TouchableOpacity
       onPress={() => handlePress(id)}
-      style={{ flexDirection: "row", gap: 8 }}
+      style={{
+        flexDirection: "row",
+        gap: 10,
+        display: userProfile.id === id ? "none" : "flex",
+      }}
     >
       <View
         style={{
-          height: 24,
-          width: 24,
-          borderRadius: 24,
+          height: 30,
+          width: 30,
+          borderRadius: 30,
           overflow: "hidden",
           backgroundColor: "#D9d9d9",
           gap: 16,
@@ -76,8 +82,8 @@ export const NameCard: FC<NameCardProps> = ({
       <View>
         <ThemedText
           style={{
-            fontSize: 12,
-            lineHeight: 12,
+            fontSize: 14,
+            lineHeight: 14,
             fontWeight: 600,
             color: Colors["light"].neutral700,
             marginBottom: 2,
@@ -87,8 +93,8 @@ export const NameCard: FC<NameCardProps> = ({
         </ThemedText>
         <ThemedText
           style={{
-            fontSize: 10,
-            lineHeight: 10,
+            fontSize: 12,
+            lineHeight: 12,
             fontWeight: 400,
             color: Colors["light"].neutral500,
           }}
@@ -106,17 +112,17 @@ const MessagesHome = () => {
   const [openPopup, setOpenPopup] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const { setChat, setChatTheme, rmId, setUserMsg } = useContext(GlobalContext);
+  const { setChat, setChatTheme, rmId, setUserMsg, messages } = useContext(GlobalContext);
   // const [ chatRooms, setChatRooms ] = useState([])
   const { rooms, setRooms } = useMessagesStore();
   const { userProfile } = useAuthStore();
 
-  const { loChat, setLoChat } = useAblyMessage(rmId);
+  // const { loChat, setLoChat } = useAblyMessage(rmId);
   const { familyMembers } = useMessagesStore();
 
   const handleTasks = (item: any) => {
     // router.push("/")
-    alert("This frontend for this feature will be available very soon");
+    alert("This feature will be available very soon");
   };
 
   const handleChats = (item: any) => {
@@ -166,13 +172,7 @@ const MessagesHome = () => {
     setLoading(true);
     try {
       const response = await getChatrooms();
-      console.log("ROOMS SUCCESS OF THE TYPE::::::", response.rooms[0].type);
-      // console.log(
-      //   "ROOMS SUCCESS::::::",
-      //   response.rooms.map((room: any) =>
-      //     room.latestMessage !== null ? room.latestMessage.createdAt : room
-      //   )
-      // );
+      console.log("ROOMS SUCCESS OF THE TYPE::::::", response.rooms);
 
       if (response && response.rooms) {
         newArr = response.rooms
@@ -186,7 +186,7 @@ const MessagesHome = () => {
       // console.log("ROOMS INFORMATION:::::", response)
       setRooms(newArr);
       setLoading(false);
-      console.log("ROOMS SUCCESS OF THE TYPE ROOMS::::::", rooms[0].type);
+      
     } catch (err) {
       setLoading(false);
       console.log("ROOMS ERROR::::::", err);
@@ -210,14 +210,12 @@ const MessagesHome = () => {
   // console.log("THE CHANGED ROOMS:::::::", rooms);
   useEffect(() => {
     fetchChatRooms();
-  }, []);
+  }, [messages]);
 
   return (
     <>
       {loading && (
-        <View style={styles.loader}>
-          {/* <Text>Hello World</Text> */}
-        </View>
+        <View style={styles.loader}>{/* <Text>Hello World</Text> */}</View>
       )}
       <SafeAreaView style={styles.safeContainer}>
         <View style={styles.fabWrapper}>
@@ -255,9 +253,9 @@ const MessagesHome = () => {
                 textAlign: "center",
                 paddingVertical: 5,
                 paddingHorizontal: 45,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: 400,
-                lineHeight: 10,
+                lineHeight: 14,
                 borderBottomWidth: 1,
                 borderBottomColor: Colors["light"].borderGrayLighter,
                 color: Colors["light"].neutral500,
@@ -286,11 +284,11 @@ const MessagesHome = () => {
             )}
           </View>
         </View>
-        <CategorySelector
+        {/* <CategorySelector
           onSelectCategory={(cate) => {
             setCat(cate);
           }}
-        />
+        /> */}
 
         {cat === "All" && rooms !== null && (
           <FlatList
@@ -321,7 +319,7 @@ const MessagesHome = () => {
             )}
           />
         )}
-        {cat === "Chat" && rooms !== null && (
+        {/* {cat === "Chat" && rooms !== null && (
           <FlatList
             showsVerticalScrollIndicator={false}
             data={rooms}
@@ -377,7 +375,7 @@ const MessagesHome = () => {
               </View>
             )}
           />
-        )}
+        )} */}
       </SafeAreaView>
     </>
   );

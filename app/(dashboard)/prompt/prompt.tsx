@@ -71,10 +71,10 @@ const Prompt = () => {
       setLoading(false);
     } catch (err: any) {
       // console.log("FETCH TOPICS ERROR:::::", err);
-      Toast.show({
-        type: "error",
-        text1: "Error Fetching Topics",
-      });
+      // Toast.show({
+      //   type: "error",
+      //   text1: "Error Fetching Topics",
+      // });
       setLoading(false);
     }
   };

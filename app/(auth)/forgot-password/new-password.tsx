@@ -1,9 +1,7 @@
 import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
-import { AntDesign } from "@expo/vector-icons";
 import { router, Stack } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -12,13 +10,11 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   useColorScheme,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon } from "@iconify/react";
 import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
 import { updatePassword } from "@/constants/authService";
