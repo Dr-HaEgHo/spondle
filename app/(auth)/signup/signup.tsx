@@ -34,7 +34,7 @@ const Signup = () => {
   const [userEmailScoped, setUserEmailScoped] = useState<string | null>(null);
   const [filledFirst, setFilledFirst] = useState<boolean>(false);
 
-  const { setUserEmail } = useAuthStore();
+  const { setUserEmail, setUserProfile } = useAuthStore();
 
   const onSubmit = async () => {
     setLoading(true);
@@ -54,6 +54,7 @@ const Signup = () => {
       const email = response.user.email;
       email && setUserEmail(email);
       router.push("/(auth)/confirm-email");
+      console.log("THE USER PROFILE FROM SIGNUP::::::", response);
       setLoading(false);
     } catch (error: any) {
       setLoading(false);

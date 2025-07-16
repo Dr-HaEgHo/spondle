@@ -6,35 +6,67 @@ import {
   Platform,
   GestureResponderEvent,
 } from "react-native";
-import * as DocumentPicker from "expo-document-picker";
+// import * as DocumentPicker from "expo-document-picker";
+import * as ImagePicker from "expo-image-picker";
 import { AntDesign } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import { CloudAdd } from "iconsax-react-native";
 import { s } from "@/assets/styles/auth/signup.styles";
 import { ThemedText } from "../ThemedText";
+import { uploadToFirebase } from "@/constants/firebaseService";
+import { useAuthStore } from "@/store/auth";
 
 type FileInputProps = {
   label?: string;
-  onFileSelect?: (file: DocumentPicker.DocumentPickerAsset) => void;
+  loading: boolean;
+  setLoading: Function;
+  setImageLink: Function;
+  onFileSelect?: (file: ImagePicker.ImagePickerAsset) => void;
 };
 
 export const FileUploadInput: React.FC<FileInputProps> = ({
   label,
   onFileSelect,
+  loading,
+  setLoading,
+  setImageLink,
 }) => {
   const [fileName, setFileName] = useState<string | null>(null);
+  const { userProfile } = useAuthStore();
 
   const pickDocument = async (event?: GestureResponderEvent) => {
     try {
-      const result = await DocumentPicker.getDocumentAsync({ type: "*/*" });
+      // const result = await DocumentPicker.getDocumentAsync({ type: "*/*" });
 
-      if (result.assets && result.assets.length > 0) {
-        const file = result.assets[0];
-        setFileName(file.name);
-        onFileSelect?.(file);
+      // if (result.assets && result.assets.length > 0) {
+      //   const file = result.assets[0];
+      //   setFileName(file.name);
+      //   onFileSelect?.(file);
+      // }
+
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+
+      if (!result.canceled) {
+        setLoading(true);
+        const uploadResp = await uploadToFirebase(
+          result.assets[0].uri,
+          userProfile.firstName
+        );
+        if (uploadResp) {
+          setLoading(false);
+          setImageLink(uploadResp);
+        }
+        console.log("UPLOAD RESPONSE::::::", uploadResp);
+        setLoading(false);
       }
     } catch (error) {
       console.log("Document pick error", error);
+      setLoading(false);
     }
   };
 
@@ -44,7 +76,10 @@ export const FileUploadInput: React.FC<FileInputProps> = ({
 
       <TouchableOpacity
         style={styles.inputArea}
-        onPress={pickDocument}
+        onPress={() => {
+          if (loading) return;
+          pickDocument();
+        }}
         activeOpacity={0.7}
       >
         <View
@@ -72,18 +107,26 @@ export const FileUploadInput: React.FC<FileInputProps> = ({
         <ThemedText style={styles.normalText2}>
           SVG, PNG, JPG orGIF (max. 800x400px)
         </ThemedText>
-        
+
         <View style={styles.orLine}>
           <View style={s.line} />
           <ThemedText style={s.or}>or</ThemedText>
           <View style={s.line} />
         </View>
 
-        <TouchableOpacity style={styles.button} onPress={pickDocument}>
-          <ThemedText style={styles.buttonText}>Browse File</ThemedText>
-        </TouchableOpacity>
+        {loading ? (
+          <View style={[styles.button, { opacity: 0.5 }]}>
+            <ThemedText style={styles.buttonText}>Uploadng...</ThemedText>
+          </View>
+        ) : (
+          <TouchableOpacity style={styles.button} onPress={pickDocument}>
+            <ThemedText style={styles.buttonText}>Browse File</ThemedText>
+          </TouchableOpacity>
+        )}
 
-        {fileName && <ThemedText style={styles.fileName}>Selected: {fileName}</ThemedText>}
+        {fileName && (
+          <ThemedText style={styles.fileName}>Selected: {fileName}</ThemedText>
+        )}
       </TouchableOpacity>
     </View>
   );
@@ -127,11 +170,11 @@ const styles = StyleSheet.create({
   },
   orLine: {
     marginTop: 20,
-    marginBottom:20,
+    marginBottom: 20,
     flexDirection: "row",
     alignItems: "center",
     width: "100%",
-    gap: 8
+    gap: 8,
   },
   button: {
     marginTop: 6,

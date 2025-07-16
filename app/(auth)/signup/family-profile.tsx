@@ -29,6 +29,8 @@ const FamilyProfile = () => {
   const { setup, setFamilyName } = useAuthStore();
 
   const [isDisabled, setIsDisabled] = useState<boolean>(false);
+  const [ loading, setLoading ] = useState<boolean>(false);
+  const [ imageLink, setImageLink ] = useState<string>("")
   // const [name, setName] = useState<string>("");
 
   // const handleContinue = (value: string) => {
@@ -46,7 +48,7 @@ const FamilyProfile = () => {
       initialValues: {
         name: "",
       },
-      validationSchema: familyNameSchema,
+      validationSchema: familyNameSchema, 
       onSubmit,
     });
 
@@ -108,16 +110,19 @@ const FamilyProfile = () => {
               </TouchableOpacity> */}
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>
-                  Create your family profile
+                  Create your household profile
                 </ThemedText>
                 <ThemedText style={s.subText}>
-                  Fill details to create a profile for your family
+                  Fill details to create a profile for your household
                 </ThemedText>
               </View>
 
               <View>
                 <FileUploadInput
                   label="Upload Profile Picture"
+                  loading={loading}
+                  setLoading={setLoading}
+                  setImageLink={setImageLink}
                   onFileSelect={(file) => console.log("Selected file:", file)}
                 />
                 <Input
@@ -127,7 +132,7 @@ const FamilyProfile = () => {
                   error={errors.name}
                   onBlur={handleBlur}
                   touched={touched.name}
-                  label="Family Name"
+                  label="Household Name"
                   placeholder="The Joes"
                 />
               </View>

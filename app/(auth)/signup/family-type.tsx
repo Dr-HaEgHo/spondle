@@ -153,6 +153,70 @@ const FamilyType = () => {
                     />
                   }
                 />
+                <Button
+                  title="👩‍👦Single household"
+                  onPress={() => {
+                    setSetupLocal("SINGLE");
+                  }}
+                  variant="outline"
+                  buttonStyle={{
+                    paddingVertical: 12,
+                    width: "100%",
+                    borderRadius: 99,
+                    borderColor:
+                      setupLocal === "SINGLE"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
+                    filter: "grayscale(100%)",
+                  }}
+                  textStyle={{
+                    fontWeight: 500,
+                    color:
+                      setupLocal === "SINGLE"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
+                  }}
+                  // iconFront={
+                  //   <Image
+                  //     source={require("@/assets/images/partner.png")}
+                  //     alt=""
+                  //     width={24}
+                  //     height={24}
+                  //   />
+                  // }
+                />
+                <Button
+                  title=" Flatmates (Shared home, siblings)"
+                  onPress={() => {
+                    setSetupLocal("SHARED");
+                  }}
+                  variant="outline"
+                  buttonStyle={{
+                    paddingVertical: 12,
+                    width: "100%",
+                    borderRadius: 99,
+                    borderColor:
+                      setupLocal === "SHARED"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
+                    filter: "grayscale(100%)",
+                  }}
+                  textStyle={{
+                    fontWeight: 500,
+                    color:
+                      setupLocal === "SHARED"
+                        ? Colors["light"].primary
+                        : Colors["light"].borderGray,
+                  }}
+                  // iconFront={
+                  //   <Image
+                  //     source={require("@/assets/images/partner.png")}
+                  //     alt=""
+                  //     width={24}
+                  //     height={24}
+                  //   />
+                  // }
+                />
               </View>
 
               <Button

@@ -174,7 +174,7 @@ const Onboarding = () => {
               title="Get Started"
               icon={<AntDesign name="arrowright" size={22} color="white" />}
               onPress={() => {
-                router.replace("/(auth)/signup/family-type");
+                router.replace("/(auth)/signup/signup");
               }}
             />
           </View>
