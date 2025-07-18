@@ -13,7 +13,8 @@ import { getStock, getStockById } from "@/constants/toolService";
 import { router } from "expo-router";
 import { useToolStore } from "@/store/tools";
 import { ThemedText } from "@/components/ThemedText";
-import { formatDate } from "@/constants/functions";
+import { formatDate, setTheme } from "@/constants/functions";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -25,7 +26,9 @@ interface CardProps {
   title?: string;
   array?: number;
   reload?: boolean;
+  loading: boolean;
   onPress: () => void;
+  setLoading: Function;
 }
 
 const StockCard: React.FC<CardProps> = ({
@@ -36,10 +39,12 @@ const StockCard: React.FC<CardProps> = ({
   array = 4,
   reload,
   onPress,
+  loading,
+  setLoading
 }) => {
   const { folderId, setFolderId } = useContext(GlobalContext);
   const [list, setList] = useState<any[] | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
+  // const [loading, setLoading] = useState<boolean>(false);
   const { setStockDetails } = useToolStore();
 
   const getAllStock = async () => {
@@ -82,9 +87,11 @@ const StockCard: React.FC<CardProps> = ({
       {title && <ThemedText style={styles.date}>{title}</ThemedText>}
 
       {/* DETAILS WRAPPER */}
-      {loading ? (
-        <ActivityIndicator />
-      ) : !items || items === null ? (
+      {
+      // loading ? (
+      //   <Loader theme={setTheme("CHORES").color} />
+      // ) : 
+      !items || items === null ? (
         <>
           {list === null ? (
             <View></View>

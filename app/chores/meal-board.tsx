@@ -6,12 +6,13 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
 import { useFonts } from "expo-font";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { chores } from "@/constants/data";
 import ChoresCard from "@/components/tools/chores/ChoresCard";
@@ -22,6 +23,9 @@ import { getFolders, getMeals } from "@/constants/toolService";
 import { MealPlanTableCard } from "@/components/tools/chores/MealPlanTableCard";
 import { GlobalContext } from "@/context/context";
 import { useToolStore } from "@/store/tools";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
+import { setTheme } from "@/constants/functions";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/icons/meal-planning.png");
 
@@ -29,30 +33,48 @@ const MealBoard: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [reload, setReload] = useState<boolean>(false);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
   const { setFolderId } = useContext(GlobalContext);
 
-  const { meals, setMeals} = useToolStore();
+  const { meals, setMeals } = useToolStore();
 
   const handlePress = (item: any) => {
     console.log("BUTTON PRESS WORKING");
     setFolderId(item.id);
-    router.push("/chores/meal-planning");
+    router.push("/create/meal-planning");
   };
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await fetchFolders(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const nullIdAndRoute = () => {
     setFolderId(null);
-    router.push("chores/new-meal");
+    router.push("/create/new-meal");
   };
-  
+
   const fetchFolders = async () => {
+    setLoading(true);
     try {
       const res = await getFolders("MEAL_BOARD");
       if (res) {
         console.log("GET MEAL_PLAN FOLDERS SUCCESS::::::", res);
         setMeals(res.folders);
       }
+      setLoading(false);
     } catch (err: any) {
       console.log("GET MEAL_PLAN FOLDERS ERROR::::::", err.message);
+      setLoading(false);
     }
   };
 
@@ -99,7 +121,9 @@ const MealBoard: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Meal planning board
                 </ThemedText>
               </View>
@@ -110,6 +134,7 @@ const MealBoard: React.FC = () => {
       />
 
       {/* Existing return structure here */}
+      <FullScreenLoader visible={loading} theme={setTheme("CHORES").color} />
       {loading ? (
         <ActivityIndicator />
       ) : meals === null || meals === undefined || !meals.length ? (
@@ -167,6 +192,7 @@ const MealBoard: React.FC = () => {
             </View>
 
             <View style={styles.container}>
+              {refreshing && <Loader theme={setTheme("CHORES").color} />}
               <FlatList
                 showsVerticalScrollIndicator={false}
                 data={meals}
@@ -180,11 +206,17 @@ const MealBoard: React.FC = () => {
                   flex: 1,
                   marginBottom: 10,
                 }}
+                refreshControl={
+                  <RefreshControl onRefresh={onRefresh} refreshing={false} />
+                }
                 scrollEnabled={true}
                 keyExtractor={(_, idx: number) => idx.toString()}
                 contentContainerStyle={styles.flatContainer}
                 renderItem={({ item }: { item: any }) => (
-                  <MealPlanTableCard data={item} onPress={() => handlePress(item)} />
+                  <MealPlanTableCard
+                    data={item}
+                    onPress={() => handlePress(item)}
+                  />
                 )}
               />
             </View>

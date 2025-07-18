@@ -15,13 +15,19 @@ import Toast from "react-native-toast-message";
 import { Colors } from "@/constants/Colors";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { Entypo, FontAwesome6 } from "@expo/vector-icons";
-import { formatDateCal, formatMonth, setColor } from "@/constants/functions";
+import {
+  formatDateCal,
+  formatMonth,
+  setColor,
+  setTheme,
+} from "@/constants/functions";
 import Calendar from "@/components/calendar/Calendar";
 import Event from "@/components/calendar/Event";
 // import { calendarTasks } from "@/constants/data";
 import EmptyState from "@/components/ui/EmptyState";
 import { useCalendarStore } from "@/store/calendar";
 import { Button } from "@/components/ui/Button";
+import Loader from "@/components/ui/Loader";
 
 const Events = () => {
   const [date, setDate] = useState<Date>(new Date());
@@ -138,6 +144,7 @@ const Events = () => {
           ),
         }}
       />
+
       <View style={styles.container}>
         <SpondleCalendar
           setLoading={setLoading}
@@ -148,7 +155,9 @@ const Events = () => {
         {/* {loading && <ActivityIndicator />} */}
 
         {/* Dates Grid */}
-        {calendarTasks === null ? (
+        {loading ? (
+          <Loader />
+        ) : calendarTasks === null ? (
           <View style={styles.emptyCont}>
             <Text style={styles.emptyHeader}>Oops!</Text>
             <Text style={styles.emptyText}>something went wrong</Text>
@@ -171,24 +180,27 @@ const Events = () => {
             }}
           />
         ) : (
-          <FlatList
-            data={calendarTasks}
-            numColumns={1}
-            keyExtractor={(item, index) => index.toString()}
-            contentContainerStyle={styles.flatCont}
-            refreshControl={
-              <RefreshControl onRefresh={fetchEvents} refreshing={loading} />
-            }
-            renderItem={({ item }) => (
-              <Event
-                description={item.name}
-                start={item.start}
-                end={item.end}
-                onPress={() => {}}
-                bgColor={setColor(item.taskType)}
-              />
-            )}
-          />
+          <View style={{ flex: 1,}}>
+            {/* {loading && <Loader />} */}
+            <FlatList
+              data={calendarTasks}
+              numColumns={1}
+              keyExtractor={(item, index) => index.toString()}
+              contentContainerStyle={styles.flatCont}
+              refreshControl={
+                <RefreshControl onRefresh={fetchEvents} refreshing={false} />
+              }
+              renderItem={({ item }) => (
+                <Event
+                  description={item.name}
+                  start={item.start}
+                  end={item.end}
+                  onPress={() => {}}
+                  bgColor={setColor(item.taskType)}
+                />
+              )}
+            />
+          </View>
         )}
       </View>
     </>
@@ -226,6 +238,8 @@ const styles = StyleSheet.create({
   },
   flatCont: {
     gap: 12,
+    // backgroundColor: "yellow",
+    // flex: 1
   },
   emptyCont: {
     flex: 1,

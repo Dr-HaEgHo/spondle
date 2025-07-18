@@ -57,7 +57,7 @@ const WriteNote: React.FC = () => {
   const updateNotes = async (newTitle: string, newBody: string) => {
     const payload = {
       folderId: note.id,
-      title: newTitle,
+      title: newTitle, 
       body: newBody,
     };
 

@@ -17,9 +17,10 @@ import {
 } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { CheckBox } from "@/components/tools/chores/ShoppingCard";
-import { debounce } from "@/constants/functions";
+import { debounce, setTheme } from "@/constants/functions";
 import { ThemedText } from "@/components/ThemedText";
 import { useGoBack } from "@/hooks/useGoBack";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -136,7 +137,7 @@ const FullShoppingList: React.FC = () => {
           paddingTop: 33,
         }}
       >
-        {loading === true && <ActivityIndicator />}
+        {loading === true && <Loader theme={setTheme("CHORES").color}/>}
         <ThemedText style={styles.category}>{shopList.Category}</ThemedText>
         <View style={styles.detail}>
           <ThemedText style={styles.title}>{shopList.subCategory}</ThemedText>

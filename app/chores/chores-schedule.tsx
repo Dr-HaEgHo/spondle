@@ -20,6 +20,9 @@ import { getChores } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { useToolStore } from "@/store/tools";
 import { useAuthStore } from "@/store/auth";
+import Loader from "@/components/ui/Loader";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
+import { setTheme } from "@/constants/functions";
 
 const image = require("@/assets/icons/calendar-chore.png");
 const premium = require("@/assets/icons/basic.png");
@@ -46,6 +49,18 @@ const ChoreSchedule: React.FC = () => {
       setRefreshing(false);
     }
   }, []);
+  
+  const fetchFirst = useCallback(async () => {
+    setLoading(true);
+
+    try {
+      await fetchFolders();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   const fetchFolders = async () => {
     try {
@@ -70,7 +85,8 @@ const ChoreSchedule: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchFolders();
+    fetchFirst()
+    // fetchFolders();
   }, []);
 
   useEffect(() => {
@@ -150,9 +166,9 @@ const ChoreSchedule: React.FC = () => {
 
       {/* Existing return structure here */}
 
-      {loading ? (
-        <ActivityIndicator />
-      ) : userProfile.plan === "FREE" ? (
+      <FullScreenLoader visible={loading} theme={setTheme("CHORES").color} />
+
+      { userProfile.plan === "FREE" ? (
         <View style={{
           backgroundColor:Colors['light'].background,
           flex:1,
@@ -234,13 +250,14 @@ const ChoreSchedule: React.FC = () => {
             </View>
 
             <View style={styles.container}>
+              {refreshing && <Loader theme={setTheme("CHORES").color} />}
               <FlatList
                 showsVerticalScrollIndicator={false}
                 data={chores}
                 numColumns={1}
                 refreshControl={
                   <RefreshControl
-                    refreshing={refreshing}
+                    refreshing={false}
                     onRefresh={onRefresh}
                   />
                 }

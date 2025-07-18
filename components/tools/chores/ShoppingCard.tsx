@@ -15,6 +15,8 @@ import { getShoppingList, getShoppingListById } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
 import { reload } from "expo-router/build/global-state/routing";
 import { ThemedText } from "@/components/ThemedText";
+import Loader from "@/components/ui/Loader";
+import { setTheme } from "@/constants/functions";
 
 const image = require("@/assets/images/chores.png");
 const emily = require("@/assets/images/emily.png");
@@ -135,7 +137,7 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({ item, reload }) => {
             {/* CHECK ITEM ON THE LIST */}
             <View style={{ gap: 10, pointerEvents: "none" }}>
               {loading ? (
-                <ActivityIndicator />
+                <Loader theme={setTheme("CHORES").color}/>
               ) : listItems === null ? (
                 <>
                   <ThemedText>No data</ThemedText>

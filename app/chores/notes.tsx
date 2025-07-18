@@ -6,19 +6,22 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import Entypo from "@expo/vector-icons/Entypo";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { FontAwesome6 } from "@expo/vector-icons";
 import NotesCard from "@/components/tools/chores/NotesCard";
 import { addNote, getFolders } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
-import { formatMonth, groupByDate } from "@/constants/functions";
+import { formatMonth, groupByDate, setTheme } from "@/constants/functions";
 import { useToolStore } from "@/store/tools";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/icons/home-stock.png");
 
@@ -26,6 +29,7 @@ const HomeStock: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [addLoading, setAddLoading] = useState<boolean>(false);
   const [reload, setReload] = useState<boolean>(false);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const { notes, setNotes } = useToolStore();
   const { folderId, setFolderId } = useContext(GlobalContext);
@@ -33,14 +37,42 @@ const HomeStock: React.FC = () => {
   const group = () => {
     if (notes === null) return;
     console.log("DATE GROUPING ::::::", groupByDate(notes));
-  }; 
+  };
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // call your data fetch function here
+      await fetchNotes(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+
+  const fetchFirst = useCallback(async () => {
+    setLoading(true);
+
+    try {
+      // call your data fetch function here
+      await fetchNotes(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   const createNote = async () => {
     setFolderId(null);
-    console.log("THEY HAVE ADDED NEW")
+    console.log("THEY HAVE ADDED NEW");
     const payload = {
       title: "Notes",
-      body: "",
+      body: " ",
     };
     try {
       const res = await addNote(payload);
@@ -52,7 +84,7 @@ const HomeStock: React.FC = () => {
     } catch (err: any) {
       console.log("ADD NOTE ERROR::::::", err);
     }
-  }; 
+  };
 
   const fetchNotes = async () => {
     try {
@@ -60,15 +92,16 @@ const HomeStock: React.FC = () => {
       if (res) {
         console.log("FETCH NOTES SUCCESS::::::", res);
         setNotes(res.folders);
-      };
+      }
     } catch (err: any) {
       console.log("FETCH ERROR SUCCESS::::::", err);
-    };
+    }
   };
 
   useEffect(() => {
     setFolderId(null);
-    fetchNotes(); 
+    fetchFirst();
+    // fetchNotes();
   }, []);
 
   useEffect(() => {
@@ -109,13 +142,19 @@ const HomeStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>Notes</ThemedText>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
+                  Notes
+                </ThemedText>
               </View>
             </TouchableOpacity>
           ),
           headerShadowVisible: false,
         }}
       />
+
+      <FullScreenLoader visible={loading} theme={setTheme("CHORES").color} />
 
       {/* Existing return structure here */}
       {loading ? (
@@ -139,6 +178,7 @@ const HomeStock: React.FC = () => {
                 flexDirection: "row",
                 justifyContent: "space-between",
                 alignItems: "center",
+                // backgroundColor: "red",
               }}
             >
               <View>
@@ -150,7 +190,7 @@ const HomeStock: React.FC = () => {
               <Button
                 variant="outline"
                 title="Add New"
-                onPress={createNote}
+                onPress={() => createNote()}
                 loading={addLoading}
                 textStyle={{
                   fontSize: 10,
@@ -213,6 +253,7 @@ const HomeStock: React.FC = () => {
               />
             ) : (
               <View style={styles.container}>
+                {refreshing && <Loader theme={setTheme("CHORES").color} />}
                 <FlatList
                   showsVerticalScrollIndicator={false}
                   data={notes}
@@ -223,6 +264,9 @@ const HomeStock: React.FC = () => {
                     flex: 1,
                     marginBottom: 10,
                   }}
+                  refreshControl={
+                    <RefreshControl onRefresh={onRefresh} refreshing={false} />
+                  }
                   scrollEnabled={true}
                   keyExtractor={(_, idx: number) => idx.toString()}
                   contentContainerStyle={styles.flatContainer}

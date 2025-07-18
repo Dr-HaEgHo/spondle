@@ -142,7 +142,7 @@ const InvviteSpouse = () => {
               <View style={s.headContent}>
                 <ThemedText style={s.headerText}>Invite spouse</ThemedText>
                 <ThemedText style={s.subText}>
-                  Invite your spouse to use ParentCo
+                  Invite your spouse to use Spondle
                 </ThemedText>
               </View>
 

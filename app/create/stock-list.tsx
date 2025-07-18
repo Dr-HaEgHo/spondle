@@ -14,10 +14,11 @@ import { useEffect, useRef, useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { getDynamicStock } from "@/constants/toolService";
 import { useToolStore } from "@/store/tools";
-import { formatDate, formatMonth } from "@/constants/functions";
+import { formatDate, formatMonth, setTheme } from "@/constants/functions";
 import StockCard from "@/components/tools/chores/StockCard";
 import EmptyState from "@/components/ui/EmptyState";
 import { useGoBack } from "@/hooks/useGoBack";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/images/chores.png");
 
@@ -109,7 +110,7 @@ const StockList: React.FC = () => {
 
       {/* Existing return structure here */}
       <ScrollView style={styles.container}>
-        {loading === true && <ActivityIndicator />}
+        {loading && <Loader theme={setTheme("CHORES").color} />}
         <View style={styles.contain}>
           {folders === null ? (
             <></>
@@ -134,7 +135,7 @@ const StockList: React.FC = () => {
                 >
                   {formatMonth(new Date(item.createdAt))}
                 </ThemedText>
-                <StockCard item={item} onPress={() => {}} />
+                <StockCard item={item} loading={loading} setLoading={setLoading} onPress={() => {}} />
               </View>
             ))
           )}
@@ -155,6 +156,8 @@ const StockList: React.FC = () => {
               <StockCard
                 // item={}
                 // title={formatMonth(new Date(item.end))}
+                loading={loading}
+                setLoading={setLoading}
                 items={items.length ? items : null}
                 onPress={() => {}}
               />

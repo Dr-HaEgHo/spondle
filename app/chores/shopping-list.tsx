@@ -21,6 +21,9 @@ import { Entypo, FontAwesome6 } from "@expo/vector-icons";
 import { useToolStore } from "@/store/tools";
 import { getFolders, getShoppingList } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
+import { setTheme } from "@/constants/functions";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -58,8 +61,22 @@ const ShoppingList: React.FC = () => {
       setRefreshing(false);
     }
   }, []);
+  const fetchFirst = useCallback(async () => {
+    setLoading(true);
+
+    try {
+      // call your data fetch function here
+      await handleFetchData(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
   useEffect(() => {
-    handleFetchData();
+    fetchFirst();
+    // handleFetchData();
   }, []);
 
   useEffect(() => {
@@ -100,7 +117,9 @@ const ShoppingList: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Shopping List
                 </ThemedText>
               </View>
@@ -109,7 +128,7 @@ const ShoppingList: React.FC = () => {
           headerShadowVisible: false,
         }}
       />
-
+      <FullScreenLoader visible={loading} theme={setTheme("CHORES").color} />
       {/* Existing return structure here */}
       {loading ? (
         <ActivityIndicator />
@@ -199,6 +218,7 @@ const ShoppingList: React.FC = () => {
             </View>
 
             <View style={styles.container}>
+              {refreshing && <Loader theme={setTheme("CHORES").color} />}
               <FlatList
                 showsVerticalScrollIndicator={false}
                 data={shoppingList}
@@ -211,7 +231,7 @@ const ShoppingList: React.FC = () => {
                 }}
                 refreshControl={
                   <RefreshControl
-                    refreshing={refreshing}
+                    refreshing={false}
                     onRefresh={onRefresh}
                   />
                 }

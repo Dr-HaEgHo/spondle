@@ -23,6 +23,7 @@ import { getUserProfile, loginUser } from "@/constants/authService";
 import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
 import { GlobalContext } from "@/context/context";
+import * as SecureStore from 'expo-secure-store'
 
 const Signin = () => {
   const colorScheme = useColorScheme();
@@ -73,6 +74,8 @@ const Signin = () => {
 
         login(user.email, response.user);
         getUserData();
+
+        SecureStore.setItem("Spondled", "true");
         // router.replace("/(dashboard)/home/home");
         // Toast.show({
         //   type: "success", // 'success' | 'error' | 'info'

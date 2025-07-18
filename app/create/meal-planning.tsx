@@ -19,10 +19,11 @@ import { NotificationModal } from "@/components/ui/NotificationModal";
 import { Input } from "@/components/ui/Input";
 import { GlobalContext } from "@/context/context";
 import { getMeals } from "@/constants/toolService";
-import { filterMealsByDay, mapMeals, MappedMeals } from "@/constants/functions";
+import { filterMealsByDay, mapMeals, MappedMeals, setTheme } from "@/constants/functions";
 import { ThemedText } from "@/components/ThemedText";
 import MealDayCard from "@/components/tools/meals/MealDayCard";
 import { MealDayLoader } from "@/components/tools/meals/MealDayLoader";
+import Loader from "@/components/ui/Loader";
 
 export const tabs = [
   { id: 1, name: "M", day: "MON" },
@@ -183,7 +184,8 @@ const MealPlanning: React.FC = () => {
 
         {load ? (
           <View>
-            <ActivityIndicator />
+            {/* <ActivityIndicator /> */}
+            <Loader theme={setTheme("CHORES").color}/>
             {/* {[...Array(3)].map((_, idx: number) => (<MealDayLoader key={idx} />))} */}
           </View>
         ) : dayMeals === null || dayMeals === undefined ? (

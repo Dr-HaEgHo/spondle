@@ -91,20 +91,20 @@ const InvviteSpouse = () => {
                 <AntDesign name="arrowleft" size={24} color="black" />
               </TouchableOpacity> */}
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Invite family</ThemedText>
+                <ThemedText style={s.headerText}>Invite household mambers</ThemedText>
                 <ThemedText style={s.subText}>
-                  Invite your family members to use ParentCo
+                  Invite others to use Spondle with you
                 </ThemedText>
               </View>
 
               <View>
                 <Input
                   id=""
-                  label="Email Address"
+                  label="Email address"
                   placeholder="Jossiejoe@gmail.com"
                 />
                 <Dropdown
-                  label="Family Member role"
+                  label="Household member role"
                   options={familyMembers}
                   value={member}
                   onSelect={setMember}

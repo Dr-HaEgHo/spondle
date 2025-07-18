@@ -5,7 +5,7 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
-  RefreshControl, 
+  RefreshControl,
 } from "react-native";
 import { router, Stack } from "expo-router";
 import { Colors } from "@/constants/Colors";
@@ -18,8 +18,10 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import StockCard from "@/components/tools/chores/StockCard";
 import { getFolders, getStock } from "@/constants/toolService";
 import { GlobalContext } from "@/context/context";
-import { formatMonth } from "@/constants/functions";
+import { formatMonth, setTheme } from "@/constants/functions";
 import { useToolStore } from "@/store/tools";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
+import Loader from "@/components/ui/Loader";
 
 const image = require("@/assets/icons/meal-planning.png");
 
@@ -28,8 +30,8 @@ const HomeStock: React.FC = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [reload, setReload ] = useState<boolean>(false); 
-  const { stock, setStock, count, setCount} = useToolStore();
+  const [reload, setReload] = useState<boolean>(false);
+  const { stock, setStock, count, setCount } = useToolStore();
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -46,18 +48,38 @@ const HomeStock: React.FC = () => {
     }
   }, []);
 
+  const fetchFirst = useCallback(async () => {
+    setLoading(true);
+
+    try {
+      // call your data fetch function here
+      await fetchStocks(); // or fetchDashboardData()
+      await fetchFolders(); // or fetchDashboardData()
+      // await fetchTasks();
+    } catch (error) {
+      console.error("Fetch failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const fetchStocks = async () => {
     try {
       const res = await getStock();
       if (res) {
         console.log("GET HOME STOCK FOLDERS SUCCESS::::::", res);
         const stockArray = [
-          { label: "Total Stock", point : "/stocks", count: res.total },
-          { label: "Low Stock", point : "/stocks/low", count: res.lowStock },
-          { label: "Out of Stock", point : "/stocks/out", count: res.outOfStock },
+          { label: "Total Stock", point: "/stocks", count: res.total },
+          { label: "Low Stock", point: "/stocks/low", count: res.lowStock },
+          {
+            label: "Out of Stock",
+            point: "/stocks/out",
+            count: res.outOfStock,
+          },
         ];
         setCount(stockArray);
       }
+      fetchFolders();
     } catch (err: any) {
       console.log("GET HOMESTOCK FOLDERS ERROR::::::", err);
     }
@@ -77,8 +99,9 @@ const HomeStock: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchStocks();
-    fetchFolders();
+    fetchFirst();
+    // fetchStocks();
+    // fetchFolders();
   }, []);
 
   useEffect(() => {
@@ -119,7 +142,9 @@ const HomeStock: React.FC = () => {
                 color={Colors["light"].dashHead}
               />
               <View style={{ paddingLeft: 0 }}>
-                <ThemedText style={{ fontSize: 14, fontWeight: 600, color: "black" }}>
+                <ThemedText
+                  style={{ fontSize: 14, fontWeight: 600, color: "black" }}
+                >
                   Home stock up list
                 </ThemedText>
               </View>
@@ -129,10 +154,14 @@ const HomeStock: React.FC = () => {
         }}
       />
 
+      <FullScreenLoader visible={loading} theme={setTheme("CHORES").color} />
+
       {/* Existing return structure here */}
-      {loading ? (
-        <ActivityIndicator />
-      ) : (
+      {
+      // loading ? (
+      //   <ActivityIndicator />
+      // ) : 
+      (
         <View style={styles.container}>
           {/* Header */}
           <View style={[styles.header]}>
@@ -188,19 +217,31 @@ const HomeStock: React.FC = () => {
               {count === null
                 ? stockCount.map((item, idx: number) => (
                     <View key={idx} style={styles.dashCountView}>
-                      <ThemedText style={styles.dashCountNum}>{item.count}</ThemedText>
-                      <ThemedText style={styles.dashCountLabel}>{item.label}</ThemedText>
+                      <ThemedText style={styles.dashCountNum}>
+                        {item.count}
+                      </ThemedText>
+                      <ThemedText style={styles.dashCountLabel}>
+                        {item.label}
+                      </ThemedText>
                     </View>
                   ))
                 : count.map((item, idx: number) => (
-                    <TouchableOpacity onPress={() => {
-                      router.push({
-                        pathname: "/create/stock-list",
-                        params: { route: item.point},
-                      });
-                    }} key={idx} style={styles.dashCountView}>
-                      <ThemedText style={styles.dashCountNum}>{item.count}</ThemedText>
-                      <ThemedText style={styles.dashCountLabel}>{item.label}</ThemedText>
+                    <TouchableOpacity
+                      onPress={() => {
+                        router.push({
+                          pathname: "/create/stock-list",
+                          params: { route: item.point },
+                        });
+                      }}
+                      key={idx}
+                      style={styles.dashCountView}
+                    >
+                      <ThemedText style={styles.dashCountNum}>
+                        {item.count}
+                      </ThemedText>
+                      <ThemedText style={styles.dashCountLabel}>
+                        {item.label}
+                      </ThemedText>
                     </TouchableOpacity>
                   ))}
             </View>
@@ -238,6 +279,7 @@ const HomeStock: React.FC = () => {
               />
             ) : (
               <View style={styles.container}>
+                {refreshing && <Loader theme={setTheme("CHORES").color} />}
                 <FlatList
                   showsVerticalScrollIndicator={false}
                   data={stock}
@@ -249,10 +291,7 @@ const HomeStock: React.FC = () => {
                     marginBottom: 10,
                   }}
                   refreshControl={
-                    <RefreshControl
-                      refreshing={refreshing}
-                      onRefresh={onRefresh}
-                    />
+                    <RefreshControl refreshing={false} onRefresh={onRefresh} />
                   }
                   scrollEnabled={true}
                   keyExtractor={(_, idx: number) => idx.toString()}
@@ -262,6 +301,7 @@ const HomeStock: React.FC = () => {
                       title={formatMonth(new Date(item.createdAt))}
                       item={item}
                       reload={reload}
+                      loading={refreshing} setLoading={setRefreshing}
                       onPress={() => {}}
                     />
                   )}
@@ -360,7 +400,6 @@ const styles = StyleSheet.create({
     lineHeight: 12,
     fontWeight: 400,
     color: Colors["light"].purple,
-    
   },
 });
 

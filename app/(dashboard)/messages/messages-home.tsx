@@ -31,6 +31,8 @@ import { useAblyMessage } from "@/hooks/useAblyMessage";
 import { Entypo } from "@expo/vector-icons";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { ThemedText } from "@/components/ThemedText";
+import Loader from "@/components/ui/Loader";
+import FullScreenLoader from "@/components/ui/FullScreenLoader";
 
 const dummy = require("@/assets/icons/Profile-lo.png");
 
@@ -111,6 +113,7 @@ const MessagesHome = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [openPopup, setOpenPopup] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [ loadingPrompt, setLoadingPrompt ] = useState<boolean>(false);
 
   const { setChat, setChatTheme, rmId, setUserMsg, messages } = useContext(GlobalContext);
   // const [ chatRooms, setChatRooms ] = useState([])
@@ -214,9 +217,13 @@ const MessagesHome = () => {
 
   return (
     <>
-      {loading && (
-        <View style={styles.loader}>{/* <Text>Hello World</Text> */}</View>
-      )}
+      {/* {loading && (
+        <View style={styles.loader}>
+        </View>
+      )
+      } */}
+      {/* <FullScreenLoader visible={loading} title="Spondle is loading your messages..."/> */}
+      <FullScreenLoader visible={loadingPrompt} title="Spondle is loading your chats..."/>
       <SafeAreaView style={styles.safeContainer}>
         <View style={styles.fabWrapper}>
           <TouchableOpacity
@@ -290,13 +297,14 @@ const MessagesHome = () => {
           }}
         /> */}
 
+          {refreshing && <Loader  />}
         {cat === "All" && rooms !== null && (
           <FlatList
             showsVerticalScrollIndicator={false}
             data={rooms}
             keyExtractor={(item, idx: any) => idx}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              <RefreshControl refreshing={false} onRefresh={onRefresh} />
             }
             renderItem={({ item }) => (
               <View>
@@ -307,7 +315,7 @@ const MessagesHome = () => {
                 )}
                 {item.type === "PROMPT" && (
                   <TouchableOpacity onPress={() => handlePrompts(item)}>
-                    <PromptCard setLoading={setLoading} item={item} />
+                    <PromptCard setLoading={setLoadingPrompt} item={item} />
                   </TouchableOpacity>
                 )}
                 {item.type === "CHAT" && (
@@ -397,6 +405,7 @@ const styles = StyleSheet.create({
     flexDirection: "row-reverse",
     alignItems: "flex-end",
     gap: 6,
+    display: "none"
   },
   fab: {
     width: 50,
