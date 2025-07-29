@@ -117,7 +117,6 @@ const Home = () => {
         // console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0].TaskUser[0].user.photoUrl);
         console.log("THESE ARE THE TASKS SUCCESS::::::", res.dailyTasks[0]);
         setUpcomingTasks(res.dailyTasks);
-        
       }
       setLoadingTasks(false);
       // setLoadingPrompt(false);
@@ -140,7 +139,7 @@ const Home = () => {
     // })
     fetchDailyPrompt();
     fetchTasks();
-    setIsReady(true)
+    setIsReady(true);
   }, []);
 
   return (
@@ -282,11 +281,16 @@ const Home = () => {
                         flexDirection: "row",
                         flexWrap: "wrap",
                         justifyContent: "space-between",
-                        gap: 14,
+                        width: "100%",
                       }}
                     >
                       {[...Array(4)].map((_, idx: number) => (
-                        <TaskCardLoader key={idx} />
+                        <TaskCardLoader
+                          containerStyle={{
+                            marginBottom: 16,
+                          }}
+                          key={idx}
+                        />
                       ))}
                     </View>
                   ) : upcomingTasks === null ? (

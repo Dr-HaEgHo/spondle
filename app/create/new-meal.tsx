@@ -186,7 +186,7 @@ const NewChore: React.FC = () => {
                 title="Cancel"
                 fullWidth={false}
                 disabled={formButtonDisabled}
-                onPress={() => router.back()}
+                onPress={() => goBack()}
                 variant="outline"
                 textStyle={{
                   color: Colors["light"].chorePurple,

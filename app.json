@@ -38,7 +38,7 @@
       "backgroundColor": "#ffffff"
     },
     "android": {
-      "package": "com.teem.dev.parentco",
+      "package": "com.parentco.spondle",
       "googleServicesFile": "./google-services.json",
       "intentFilters": [
         {
@@ -57,7 +57,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "ee439c1a-b7de-4d35-af34-26c88eaab1c7",
+        "projectId": "242b0eaa-189d-4ad5-aca4-62105fee7c2d",
         "baseUrl": "https://parentco-server-645adcf0e96f.herokuapp.com/api/v1"
       }
     },
@@ -78,7 +78,8 @@
     },
     "plugins": [
       "expo-web-browser",
-      [
+      [ 
+        "@react-native-google-signin/google-signin",
         "expo-splash-screen",
         {
           "backgroundColor": "#000000",
@@ -91,7 +92,7 @@
         }
       ]
     ],
-    "owner": "teem.dev",
+    "owner": "spondle",
     "slug": "parentco"
   }
 }

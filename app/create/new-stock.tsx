@@ -243,7 +243,7 @@ const NewStock: React.FC = () => {
               <Button
                 title="Cancel"
                 fullWidth={false}
-                onPress={() => router.back()}
+                onPress={() => goBack()}
                 variant="outline"
                 textStyle={{
                   color: Colors["light"].chorePurple,

@@ -21,6 +21,7 @@ import { debounce, setTheme } from "@/constants/functions";
 import { ThemedText } from "@/components/ThemedText";
 import { useGoBack } from "@/hooks/useGoBack";
 import Loader from "@/components/ui/Loader";
+import Toast from "react-native-toast-message";
 
 const image = require("@/assets/icons/shopping-list.png");
 
@@ -41,7 +42,7 @@ const FullShoppingList: React.FC = () => {
       const res = await getShoppingListById(id);
       if (res) {
         console.log(
-          "EACH LIST ITEM FULL SUCCESS ::::::",
+          "EACH LIST ITEM FULL SUCCESS ::::::", 
           res.data.shoppingList.shopItem
         );
         setListItems(res.data.shoppingList.shopItem);
@@ -72,17 +73,23 @@ const FullShoppingList: React.FC = () => {
       }
       setLoading(false);
     } catch (err: any) {
-      console.log("EACH LIST ITEM ERROR ::::::", err);
+      console.log("EACH LIST ITEM ERROR ::::::", err.message);
       setLoading(false);
+      Toast.show({
+        type: "error",
+        text1: "Error updating item",
+    })
     }
   };
 
-  const debouncedUpdate = useCallback(debounce(updateItem, 2000), []);
+  // const debouncedUpdate = useCallback(debounce(updateItem, 2000), []);
 
   const handleChange = (item: any, value: any) => {
     let newItem = { ...item, marked: value };
-    // console.log("THIS IS TEH NEW ITEM OHHHHH::::::", newItem)
-    debouncedUpdate(newItem);
+    console.log("THIS IS TEH NEW ITEM OHHHHH::::::", newItem)
+    // debouncedUpdate(newItem);
+    updateItem(newItem);
+    setChecked(value);
   };
 
   useEffect(() => {

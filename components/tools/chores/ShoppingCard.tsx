@@ -72,6 +72,7 @@ export const CheckBox: FC<CheckBoxProps> = ({ checked, setChecked, name }) => {
           fontWeight: 400,
           fontSize: 12,
           lineHeight: 12,
+          textDecorationLine: isChecked ? "line-through" : "none",
           // flex: 1
         }}
       >

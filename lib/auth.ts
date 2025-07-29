@@ -12,12 +12,11 @@ const auth0 = new Auth0({
   clientId: config.clientId,
 });
 
-
 GoogleSignin.configure({
   webClientId: '503198456089-02h32rc18rtd6g8hu086h86db0u6tgfg.apps.googleusercontent.com', 
   iosClientId: '503198456089-8qfs320kqg4m3he3b4an3q12kd6qnh9f.apps.googleusercontent.com', 
   offlineAccess: true, 
-});
+}); 
 
 export const nativeGoogleLogin = async () => {
   try {
@@ -54,7 +53,7 @@ export const nativeAppleLogin = async () => {
         AppleAuthentication.AppleAuthenticationScope.EMAIL,
         AppleAuthentication.AppleAuthenticationScope.FULL_NAME
       ]
-    });
+    }); 
 
     if (!identityToken) throw new Error('No Apple ID token received');
 
@@ -62,7 +61,7 @@ export const nativeAppleLogin = async () => {
     const credentials = await auth0.webAuth.authorize({
       connection: 'apple',
       scope: 'openid profile email',
-      additionalParameters: {
+      parameters: {
         id_token: identityToken,
         access_token: identityToken // Some Auth0 setups need this
       }
