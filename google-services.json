@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "929599062449",
+    "project_id": "parentco-co",
+    "storage_bucket": "parentco-co.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:929599062449:android:615218121584c10bbdfd90",
+        "android_client_info": {
+          "package_name": "com.parentco.spondle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsD51nE5Gl8wZY6I_uQCTaS6aXYG6ldgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

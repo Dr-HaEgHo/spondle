@@ -17,7 +17,7 @@ import * as SecureStore from "expo-secure-store";
 import { registerForPushNotificationsAsync } from "@/hooks/useNotification"; // path to your function
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "@/store/auth";
-import Premium from "@/components/ui/Premium";
+import { useAuth0, Auth0Provider } from "react-native-auth0";
 import PremiumOverlay from "@/components/global/PremuimOverlay";
 
 Notifications.setNotificationHandler({
@@ -26,7 +26,7 @@ Notifications.setNotificationHandler({
     shouldPlaySound: false,
     shouldSetBadge: false,
     shouldShowBanner: false,
-    shouldShowList: false
+    shouldShowList: false,
   }),
 });
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -39,8 +39,7 @@ export default function RootLayout() {
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
   const token = SecureStore.getItem("parentco-token");
-  const spondled = SecureStore.getItem("spondled")
-  
+  const spondled = SecureStore.getItem("spondled");
 
   const { setUserEmail, isReady } = useAuthStore();
 
@@ -85,42 +84,43 @@ export default function RootLayout() {
   useEffect(() => {
     console.log("this is our secure token:::::", token);
 
-    if(!loaded){
+    if (!loaded) {
       return;
     }
 
-    if(!spondled){
-      router.replace('/')
+    if (!spondled) {
+      router.replace("/");
+    } else if (loaded && spondled && token) {
+      router.replace("/(dashboard)/home/home");
+    } else {
+      router.replace("/(auth)/signin/login");
     }
-    else if(loaded && spondled && token){
-      router.replace('/(dashboard)/home/home')
-    }else{
-      router.replace('/(auth)/signin/login')
-    }
-    
   }, [token, loaded]);
 
   if (!loaded) {
     return null;
-  };
+  }
 
   return (
-    <GlobalContextProvider>
-      <ThemeProvider
-        value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
+    <Auth0Provider domain={"{yourDomain}"} clientId={"{yourClientId}"}>
+      <GlobalContextProvider>
+        <ThemeProvider
+          value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
         >
-        <PremiumOverlay/>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-          }}
-        >
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="+not-found" />
-        </Stack>
-        <Toast />
-        <StatusBar style="auto" />
-      </ThemeProvider>
-    </GlobalContextProvider>
+          {/* your application */}
+          <PremiumOverlay />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+            }}
+          >
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="+not-found" />
+          </Stack> 
+          <Toast />
+          <StatusBar style="auto" />
+        </ThemeProvider>
+      </GlobalContextProvider>
+    </Auth0Provider>
   );
 }

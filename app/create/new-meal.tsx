@@ -21,6 +21,7 @@ import { GlobalContext } from "@/context/context";
 import { addMeals, getFolders } from "@/constants/toolService";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const NewChore: React.FC = () => {
   const [category, setCategory] = useState<string>("");
@@ -30,6 +31,7 @@ const NewChore: React.FC = () => {
   const [formButtonDisabled, setFormButtonDisabled] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const { setMeals } = useToolStore();
+  const {goBack} = useGoBack()
 
   const { folderId } = useContext(GlobalContext);
 
@@ -69,7 +71,7 @@ const NewChore: React.FC = () => {
           type: "success",
           text1: "Meal Added",
         });
-        router.back();
+        goBack()
       }
       setLoading(false);
     } catch (err: any) {
@@ -110,7 +112,7 @@ const NewChore: React.FC = () => {
                 gap: 46,
               }}
               onPress={() => {
-                router.back();
+                goBack();
               }}
             >
               <Entypo

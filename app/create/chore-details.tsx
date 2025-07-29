@@ -33,6 +33,7 @@ import { Global, People } from "iconsax-react-native";
 import { GlobalContext } from "@/context/context";
 import Toast from "react-native-toast-message";
 import { useToolStore } from "@/store/tools";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const image = require("@/assets/images/chores.png");
 
@@ -58,6 +59,7 @@ const ChoreDetails: React.FC = () => {
 
   const { familyMembers } = useMessagesStore();
   const { folderId } = useContext(GlobalContext);
+  const  {goBack} = useGoBack()
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -80,7 +82,7 @@ const ChoreDetails: React.FC = () => {
         setChoreName("");
         setAssignees([]);
         setFreq("");
-        router.back();
+        goBack()
         // Toast.show({
         //   type: "success",
         //   text1: "Chore Added!",
@@ -163,7 +165,7 @@ const ChoreDetails: React.FC = () => {
                 gap: 46,
               }}
               onPress={() => {
-                router.back();
+                goBack();
               }}
             >
               <Entypo

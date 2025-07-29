@@ -78,7 +78,7 @@ export default function DashboardLayout() {
   };
 
   const getUserData = async () => {
-    if(userProfile !== null) return;
+    // if(userProfile !== null) return;
 
     // setLoadingProfile(true);
     try {

@@ -69,7 +69,7 @@ const MealPlanning: React.FC = () => {
 
   const handlePress = () => {
     console.log("BUTTON PRESS WORKING");
-    router.push("/chores/new-meal");
+    router.push("/create/new-meal");
   };
 
   const switchTab = (day: string) => {

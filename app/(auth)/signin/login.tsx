@@ -23,9 +23,10 @@ import { getUserProfile, loginUser } from "@/constants/authService";
 import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
 import { GlobalContext } from "@/context/context";
-import * as SecureStore from 'expo-secure-store'
+import * as SecureStore from "expo-secure-store";
+// import { nativeGoogleLogin } from "@/lib/auth";
 
-const Signin = () => {
+const Login = () => {
   const colorScheme = useColorScheme();
 
   const { setLoadingProfile, loadingProfile } = useContext(GlobalContext);
@@ -56,7 +57,7 @@ const Signin = () => {
       setLoadingProfile(false);
     }
   };
- 
+
   const onSubmit = async () => {
     setLoading(true);
     setUserEmail(values.email);
@@ -75,7 +76,7 @@ const Signin = () => {
         login(user.email, response.user);
         getUserData();
 
-        SecureStore.setItem("Spondled", "true");
+        SecureStore.setItem("spondled", "true");
         // router.replace("/(dashboard)/home/home");
         // Toast.show({
         //   type: "success", // 'success' | 'error' | 'info'
@@ -127,8 +128,8 @@ const Signin = () => {
   }, [values, errors, loading]);
 
   useEffect(() => {
-    getUserData()
-    setIsReady(true)
+    getUserData();
+    setIsReady(true);
   }, []);
 
   return (
@@ -196,7 +197,7 @@ const Signin = () => {
                 </View>
 
                 <Button
-                  title={loading  || loadingProfile ? "Loading..." : "Sign in"}
+                  title={loading || loadingProfile ? "Loading..." : "Sign in"}
                   disabled={loading || loadingProfile || !formButtonDisabled}
                   onPress={() => handleSubmit()}
                   buttonStyle={{
@@ -220,6 +221,9 @@ const Signin = () => {
                   <Button
                     title="Login With Google"
                     variant="outline"
+                    onPress={() => {
+                      // nativeGoogleLogin();
+                    }}
                     buttonStyle={{
                       paddingVertical: 12,
                       width: "100%",
@@ -240,6 +244,9 @@ const Signin = () => {
                   <Button
                     title="Login With Apple"
                     variant="outline"
+                    onPress={() => {
+                      console.log("Apple signed in");
+                    }}
                     buttonStyle={{
                       paddingVertical: 12,
                       width: "100%",
@@ -283,4 +290,4 @@ const Signin = () => {
   );
 };
 
-export default Signin;
+export default Login;

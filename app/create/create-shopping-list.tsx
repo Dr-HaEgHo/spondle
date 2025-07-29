@@ -153,7 +153,7 @@ const NewChore = () => {
         //   type: "success",
         //   text1: "List Added!",
         // });
-        router.back();
+        goBack()
       }
     } catch (err: any) {
       console.log("ADD SHOPPING LIST ERROR::::::", err);

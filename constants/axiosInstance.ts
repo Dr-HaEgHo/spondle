@@ -6,12 +6,11 @@ import navigationService from '@/constants/navigationService';
 import Toast from 'react-native-toast-message';
 import Constants from "expo-constants";
 
-// const { baseUrl } = Constants.expoConfig.extra;
+const  baseUrl  = Constants?.expoConfig?.extra?.BASE_URL;
 
 // Set up the axios instance with default settings
 const axiosInstance = axios.create({
   // baseURL: baseUrl, // Replace with your API base URL or use environment variable
-  // baseURL: process.env.BASE_URL, // Replace with your API base URL or use environment variable
   baseURL: 'https://parentco-server-645adcf0e96f.herokuapp.com/api/v1', // Replace with your API base URL or use environment variable
   timeout: 10000, // Optional, set a timeout for requests
   headers: {
