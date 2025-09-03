@@ -15,12 +15,13 @@ export default function AuthLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerLeft: () => (
-          <Image
-            source={require("@/assets/images/logo-hifi.png")}
-            style={{ width: 96, height: 22, resizeMode: "contain", marginLeft: 16 }}
-          />
-        ),
+        // headerLeft: () => (
+        //   <Image
+        //     source={require("@/assets/images/logo-hifi.png")}
+        //     style={{ width: 96, height: 22, resizeMode: "contain", marginLeft: 16 }}
+        //   />
+        // ),
+        
         headerShadowVisible: false,
         headerTitle: "",
         // headerShown: false,

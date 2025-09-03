@@ -3,4 +3,4 @@ const config = {
   domain: "spondle.eu.auth0.com"
 }
 
-export default config;
+export default config; 

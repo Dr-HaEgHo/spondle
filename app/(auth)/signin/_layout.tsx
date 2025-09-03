@@ -15,12 +15,13 @@ export default function SigninLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerLeft: () => (
-          <Image
-            source={require("@/assets/images/logo-hifi.png")}
-            style={{ width: 96, height: 16, resizeMode: "contain" }}
-          />
-        ),
+        headerLeft: () => null,
+        // headerLeft: () => (
+        //   <Image
+        //     source={require("@/assets/images/logo-hifi.png")}
+        //     style={{ width: 96, height: 16, resizeMode: "contain" }}
+        //   />
+        // ),
         headerShown: false,
         
         tabBarStyle: {

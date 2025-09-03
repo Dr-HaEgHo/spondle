@@ -383,7 +383,7 @@ const Home = () => {
                             if (userProfile.plan === "FREE") {
                               setOpenPremium(true);
                             } else {
-                              routeBasedOnType(item.taskType);
+                              // routeBasedOnType(item.taskType);
                             }
                           }}
                         />

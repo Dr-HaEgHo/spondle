@@ -24,6 +24,8 @@ import { useAuthStore } from "@/store/auth";
 import Toast from "react-native-toast-message";
 import { GlobalContext } from "@/context/context";
 import * as SecureStore from "expo-secure-store";
+import { loginWithAuth0 } from "@/lib/auth";
+import { useAuth } from "@/hooks/useAuth";
 // import { nativeGoogleLogin } from "@/lib/auth";
 
 const Login = () => {
@@ -36,6 +38,7 @@ const Login = () => {
   // const [userEmail, setUserEmail] = useState<string | null>(null);
 
   const { login, setUserEmail, setUserProfile, setIsReady } = useAuthStore();
+  const { loginWithApple, loginWithGoogle } = useAuth();
 
   const getUserData = async () => {
     setLoadingProfile(true);
@@ -140,10 +143,13 @@ const Login = () => {
           headerShadowVisible: false,
         }}
       />
-      <SafeAreaView
+      <View
         style={[
           s.safeContainer,
-          { backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff" },
+          {
+            backgroundColor: colorScheme === "dark" ? "#ffffff" : "#ffffff",
+            paddingVertical: 0,
+          },
         ]}
       >
         <KeyboardAvoidingView
@@ -154,9 +160,9 @@ const Login = () => {
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <View>
               <View style={s.headContent}>
-                <ThemedText style={s.headerText}>Welcome!</ThemedText>
+                <ThemedText style={s.headerText}>Log in to Spondle</ThemedText>
                 <ThemedText style={s.subText}>
-                  We're glad to have you back
+                  Enter your existing details below
                 </ThemedText>
               </View>
               <ScrollView
@@ -213,20 +219,23 @@ const Login = () => {
 
                 <View style={s.orLine}>
                   <View style={s.line} />
-                  <ThemedText style={s.or}>or</ThemedText>
+                  <ThemedText style={s.or}>or sign in with</ThemedText>
                   <View style={s.line} />
                 </View>
 
-                <View style={{ gap: 24 }}>
+                <View style={{ flexDirection: "row", gap: 16 }}>
                   <Button
-                    title="Login With Google"
+                    title="Google"
                     variant="outline"
                     onPress={() => {
                       // nativeGoogleLogin();
+                      loginWithAuth0();
+                      // loginWithGoogle();
                     }}
                     buttonStyle={{
                       paddingVertical: 12,
-                      width: "100%",
+                      borderRadius: 50,
+                      // width: "100%",
                     }}
                     textStyle={{
                       fontWeight: 500,
@@ -242,14 +251,16 @@ const Login = () => {
                     }
                   />
                   <Button
-                    title="Login With Apple"
+                    title="Apple"
                     variant="outline"
                     onPress={() => {
                       console.log("Apple signed in");
+                      // loginWithApple();
                     }}
                     buttonStyle={{
                       paddingVertical: 12,
-                      width: "100%",
+                      borderRadius: 50,
+                      // width: "100%",
                     }}
                     textStyle={{
                       fontWeight: 500,
@@ -285,7 +296,7 @@ const Login = () => {
             </View>
           </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </>
   );
 };

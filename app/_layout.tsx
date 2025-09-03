@@ -19,6 +19,7 @@ import Toast from "react-native-toast-message";
 import { useAuthStore } from "@/store/auth";
 import { useAuth0, Auth0Provider } from "react-native-auth0";
 import PremiumOverlay from "@/components/global/PremuimOverlay";
+import { AuthProvider } from "@/context/AuthContext";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -102,7 +103,7 @@ export default function RootLayout() {
   }
 
   return (
-    <Auth0Provider domain={"{yourDomain}"} clientId={"{yourClientId}"}>
+    // <AuthProvider>
       <GlobalContextProvider>
         <ThemeProvider
           value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
@@ -121,6 +122,6 @@ export default function RootLayout() {
           <StatusBar style="auto" />
         </ThemeProvider>
       </GlobalContextProvider>
-    </Auth0Provider>
+    // </AuthProvider>
   );
 }

@@ -6,26 +6,27 @@ export const s = StyleSheet.create({
     display: "flex",
     flex: 1,
     paddingHorizontal: 24,
-    paddingVertical: 18
+    backgroundColor: "orange"
+    // paddingVertical: 18
   },
   container: {
-    paddingBottom: 20
+    paddingBottom: 20,
   },
   headContent:{
     display :"flex",
     flexDirection: "column",
     gap: 8,
-    marginBottom: 40
+    marginBottom: 40,
   },
   headerText:{
     color: "black",
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: 600,
     lineHeight: 22
   },
   subText:{
     color: Colors["light"].text,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 500,
     lineHeight: 16
   },
